@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:fragment="header">
+  <!-- En-tête -->
+  <header class="header">
+    <div class="header__top">
+      <div class="container header__top-inner">
+        <a href="index.html" class="brand">
+          <img src="assets/images/logo-jb-securite.webp" alt="Logo JB Sécurité" class="brand__logo">
+          <span>
+            <span class="brand__name">JB Sécurité</span>
+            <span class="brand__tag">Société de Sécurité Privée &amp; Gardiennage</span>
+          </span>
+        </a>
+
+        <div class="header__actions">
+          <a href="tel:+33980265590" class="header__link">
+            <span class="mi mi-16 c-blue">call</span>
+            <span><span class="hide-until-2xl">Call center : </span>09 80 26 55 90</span>
+          </a>
+          <a href="devis-contact.html?urgence=1" class="btn btn--sm btn--orange">
+            <span class="mi mi-14">notifications_active</span>Alertes interventions
+          </a>
+          <a href="devis-contact.html" class="btn btn--sm btn--navy">
+            <span class="mi mi-14">headset_mic</span>Service clientèle &amp; Devis
+          </a>
+        </div>
+
+        <div class="header__mobile">
+          <a href="tel:+33762107418" class="icon-btn icon-btn--red" aria-label="Appeler l'astreinte"><span class="mi mi-18">call</span></a>
+          <button type="button" class="icon-btn" aria-label="Ouvrir le menu" data-menu-open><span class="mi">menu</span></button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="mainnav" aria-label="Navigation principale">
+      <div class="container">
+        <div class="mainnav__inner">
+          <a href="index.html" class="mainnav__link" data-nav="index.html">Accueil</a>
+
+          <div class="mainnav__item">
+            <a href="notre-equipe.html" class="mainnav__link">À propos <span class="mi">expand_more</span></a>
+            <div class="dropdown">
+              <div class="dropdown__panel">
+                <a href="notre-equipe.html" class="dropdown__link"><span class="mi dropdown__icon">groups</span><span><strong>Notre équipe</strong><small>Encadrement, valeurs et organigramme</small></span></a>
+                <a href="notre-equipe.html#deontologie" class="dropdown__link"><span class="mi dropdown__icon">gavel</span><span><strong>Déontologie CNAPS</strong><small>Cadre réglementaire du CSI</small></span></a>
+                <a href="notre-equipe.html#postuler" class="dropdown__link"><span class="mi dropdown__icon">badge</span><span><strong>Recrutement</strong><small>Rejoindre nos effectifs</small></span></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="mainnav__item">
+            <a href="nos-prestations.html" class="mainnav__link" data-nav="nos-prestations.html">Nos Prestations <span class="mi">expand_more</span></a>
+            <div class="dropdown">
+              <div class="dropdown__panel">
+                <a href="nos-prestations.html" class="dropdown__link"><span class="mi dropdown__icon">security</span><span><strong>Toutes les prestations</strong><small>Catalogue complet</small></span></a>
+                <a href="nos-prestations.html#methodologie" class="dropdown__link"><span class="mi dropdown__icon">checklist</span><span><strong>Méthodologie</strong><small>Notre protocole en 4 étapes</small></span></a>
+                <a href="nos-prestations.html#habilitations" class="dropdown__link"><span class="mi dropdown__icon">verified</span><span><strong>Habilitations</strong><small>Matrice technique des qualifications</small></span></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="mainnav__item">
+            <a href="nos-prestations.html?filtre=gardiennage" class="mainnav__link" data-nav="nos-prestations.html?filtre=gardiennage">Gardiennage &amp; Surveillance <span class="mi">expand_more</span></a>
+            <div class="dropdown">
+              <div class="dropdown__panel">
+                <a href="nos-prestations.html?filtre=gardiennage" class="dropdown__link"><span class="mi dropdown__icon">domain</span><span><strong>Gardiennage de sites</strong><small>Chantiers, entrepôts, usines</small></span></a>
+                <a href="nos-prestations.html?filtre=evenementiel" class="dropdown__link"><span class="mi dropdown__icon">how_to_reg</span><span><strong>Filtrage &amp; nuit</strong><small>Établissements de loisirs</small></span></a>
+                <a href="nos-prestations.html?filtre=protection" class="dropdown__link"><span class="mi dropdown__icon">directions_car</span><span><strong>Protection VIP</strong><small>Chauffeur &amp; accompagnement</small></span></a>
+              </div>
+            </div>
+          </div>
+
+          <a href="nos-prestations.html?filtre=evenementiel" class="mainnav__link" data-nav="nos-prestations.html?filtre=evenementiel">Sécurité Événementielle</a>
+          <a href="nos-prestations.html?filtre=cynophile" class="mainnav__link" data-nav="nos-prestations.html?filtre=cynophile">Maître-Chien</a>
+          <a href="notre-equipe.html" class="mainnav__link" data-nav="notre-equipe.html">Notre Équipe</a>
+          <a href="devis-contact.html" class="mainnav__link" data-nav="devis-contact.html">Devis &amp; Contact</a>
+          <span class="mainnav__indicator" aria-hidden="true"></span>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Menu mobile -->
+  <div class="drawer-overlay" data-menu-close></div>
+  <nav class="drawer" aria-label="Navigation mobile">
+    <div class="drawer__head">
+      <div class="row">
+        <img src="assets/images/logo-jb-securite.webp" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover">
+        <span class="title fw-800 c-navy">JB SÉCURITÉ</span>
+      </div>
+      <button type="button" class="icon-btn" aria-label="Fermer le menu" data-menu-close><span class="mi">close</span></button>
+    </div>
+    <ul class="drawer__list">
+      <li><a href="index.html" class="drawer__link" data-nav="index.html">Accueil</a></li>
+      <li class="acc">
+        <div class="drawer__row">
+          <a href="notre-equipe.html" class="drawer__link">À propos</a>
+          <button type="button" class="drawer__toggle acc__btn" style="width:40px" aria-label="Sous-menu À propos" data-sub-toggle><span class="mi acc__icon acc__icon--chev">expand_more</span></button>
+        </div>
+        <div class="acc__panel"><div class="drawer__sub">
+          <a href="notre-equipe.html"><span class="mi">groups</span>Notre équipe</a>
+          <a href="notre-equipe.html#deontologie"><span class="mi">gavel</span>Déontologie CNAPS</a>
+          <a href="notre-equipe.html#postuler"><span class="mi">badge</span>Recrutement</a>
+        </div></div>
+      </li>
+      <li class="acc">
+        <div class="drawer__row">
+          <a href="nos-prestations.html" class="drawer__link" data-nav="nos-prestations.html">Nos Prestations</a>
+          <button type="button" class="drawer__toggle acc__btn" style="width:40px" aria-label="Sous-menu Nos Prestations" data-sub-toggle><span class="mi acc__icon acc__icon--chev">expand_more</span></button>
+        </div>
+        <div class="acc__panel"><div class="drawer__sub">
+          <a href="nos-prestations.html#methodologie"><span class="mi">checklist</span>Méthodologie</a>
+          <a href="nos-prestations.html#habilitations"><span class="mi">verified</span>Habilitations</a>
+          <a href="nos-prestations.html?filtre=protection"><span class="mi">directions_car</span>Protection VIP</a>
+        </div></div>
+      </li>
+      <li><a href="nos-prestations.html?filtre=gardiennage" class="drawer__link" data-nav="nos-prestations.html?filtre=gardiennage">Gardiennage &amp; Surveillance</a></li>
+      <li><a href="nos-prestations.html?filtre=evenementiel" class="drawer__link" data-nav="nos-prestations.html?filtre=evenementiel">Sécurité Événementielle</a></li>
+      <li><a href="nos-prestations.html?filtre=cynophile" class="drawer__link" data-nav="nos-prestations.html?filtre=cynophile">Maître-Chien</a></li>
+      <li><a href="notre-equipe.html" class="drawer__link" data-nav="notre-equipe.html">Notre Équipe</a></li>
+      <li><a href="devis-contact.html" class="drawer__link" data-nav="devis-contact.html">Devis &amp; Contact</a></li>
+    </ul>
+    <div class="drawer__foot">
+      <a href="tel:+33762107418" class="btn btn--red btn--block"><span class="mi mi-18">call</span>Urgence : 07 62 10 74 18</a>
+      <a href="devis-contact.html" class="btn btn--navy btn--block"><span class="mi mi-18">headset_mic</span>Service clientèle &amp; Devis</a>
+    </div>
+  </nav>
+</th:block>
+</body>
+</html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/admin-head :: head('Tableau de bord – JB Sécurité')}"></head>
+<body class="bg-surface-canvas font-body-md text-body-md text-on-surface antialiased">
+<div th:replace="~{fragments/admin-sidebar :: sidebar('dashboard')}"></div>
+<div class="pl-72">
+  <div th:replace="~{fragments/admin-cms-topbar :: cmsTopbar}"></div>
+  <main class="relative pt-16 bg-surface-canvas min-h-screen">
+  <div class="flex flex-col w-full">
+
+    <!-- Bandeau d'état -->
+    <div class="bg-primary text-on-primary px-space-lg py-space-sm shadow-sm">
+      <div class="max-w-7xl mx-auto h-7"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto w-full px-space-lg py-space-xl flex flex-col gap-space-xl">
+
+      <!-- Titre -->
+      <div class="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-space-md">
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center gap-space-sm">
+            <span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">Portail Direction &amp; Gérance</span>
+            <span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-medium">Tableau de bord</span>
+          </div>
+          <h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Supervision Générale &amp; CMS</h1>
+          <p class="font-body-md text-body-md text-on-surface-variant">Demandes de devis, contenu du site et médiathèque, en un coup d'œil.</p>
+        </div>
+        <div class="flex items-center gap-space-sm bg-surface-card p-2 rounded-xl shadow-sm">
+          <div th:if="${pendingDrafts == 0}" class="flex items-center gap-space-xs px-3 py-1.5 bg-certified-green/10 rounded">
+            <span class="font-label-sm text-label-sm text-certified-green font-bold uppercase">Site à jour</span>
+          </div>
+          <a th:if="${pendingDrafts > 0}" href="/admin/pages" class="flex items-center gap-space-xs px-3 py-1.5 bg-badge-gold/10 rounded hover:bg-badge-gold/20 transition-colors">
+            <span class="font-label-sm text-label-sm text-badge-gold font-bold uppercase"
+                  th:text="${pendingDrafts} + (${pendingDrafts > 1} ? ' pages à publier' : ' page à publier')">1 page à publier</span>
+          </a>
+          <div class="h-6 w-px bg-surface-container"></div>
+          <span class="font-label-sm text-label-sm text-on-surface-variant px-2">Dernière publication : <strong th:text="${lastPublication}">—</strong></span>
+        </div>
+      </div>
+
+      <!-- 4 indicateurs -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
+        <!-- Devis -->
+        <a href="/admin/devis" class="bg-surface-card rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow relative overflow-hidden flex flex-col justify-between">
+          <div class="flex items-start justify-between">
+            <div class="flex flex-col">
+              <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Demandes Opérationnelles</span>
+              <span class="font-title-md text-title-md font-semibold text-primary">Devis non lus</span>
+            </div>
+            <div class="relative w-10 h-10 rounded-lg bg-emergency-bg flex items-center justify-center text-emergency-red">
+              <span class="material-symbols-outlined">pending_actions</span>
+            </div>
+          </div>
+          <div class="mt-space-md flex items-baseline gap-space-sm">
+            <span class="font-stat-counter text-stat-counter text-primary" th:text="${quoteStats.unread}">0</span>
+            <div th:if="${quoteStats.urgentUnread > 0}" class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-emergency-red text-on-primary font-label-sm text-label-sm font-bold uppercase animate-pulse">
+              <span class="material-symbols-outlined text-xs">warning</span>
+              <span th:text="${quoteStats.urgentUnread} + (${quoteStats.urgentUnread > 1} ? ' urgents' : ' urgent')">1 urgent</span>
+            </div>
+          </div>
+          <div class="mt-space-xs flex items-center justify-between font-body-sm text-body-sm">
+            <span th:if="${quoteStats.urgentUnread > 0}" class="text-emergency-red font-medium">Intervention &lt; 24 h demandée</span>
+            <span th:unless="${quoteStats.urgentUnread > 0}" class="text-on-surface-variant" th:text="${quoteStats.today} + ' reçu(s) aujourd’hui'">0 reçu aujourd'hui</span>
+            <span class="text-on-surface-variant" th:text="${quoteStats.total} + ' au total'">0 au total</span>
+          </div>
+          <div class="absolute bottom-0 left-0 right-0 h-1 bg-emergency-red"></div>
+        </a>
+        <!-- Lucie -->
+        <a href="/admin/lucie" class="bg-surface-card rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow relative overflow-hidden flex flex-col justify-between">
+          <div class="flex items-start justify-between">
+            <div class="flex flex-col">
+              <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Audience Publique</span>
+              <span class="font-title-md text-title-md font-semibold text-primary">Questions à Lucie</span>
+            </div>
+            <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+              <span class="material-symbols-outlined">support_agent</span>
+            </div>
+          </div>
+          <div class="mt-space-md flex items-baseline gap-space-sm">
+            <span class="font-stat-counter text-stat-counter text-primary" th:text="${unreadLucie}">0</span>
+            <span class="font-label-md text-label-md text-on-surface-variant font-semibold">non lue(s)</span>
+          </div>
+          <div class="mt-space-xs flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+            <span>Conversations du site</span>
+            <span class="font-semibold text-primary" th:text="${lucieTotal} + ' au total'">0 au total</span>
+          </div>
+          <div class="absolute bottom-0 left-0 right-0 h-1 bg-secondary"></div>
+        </a>
+        <!-- Pages -->
+        <a href="/admin/pages" class="bg-surface-card rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow relative overflow-hidden flex flex-col justify-between">
+          <div class="flex items-start justify-between">
+            <div class="flex flex-col">
+              <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Arborescence Web</span>
+              <span class="font-title-md text-title-md font-semibold text-primary">Pages en ligne</span>
+            </div>
+            <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+              <span class="material-symbols-outlined">feed</span>
+            </div>
+          </div>
+          <div class="mt-space-md flex items-baseline gap-space-sm">
+            <span class="font-stat-counter text-stat-counter text-primary"><span th:text="${#lists.size(pageCards)}">4</span><span class="text-on-surface-variant font-headline-md text-headline-md font-normal" th:text="'/' + ${#lists.size(pageCards)}">/4</span></span>
+            <span class="font-label-md text-label-md text-certified-green font-semibold">100% publiées</span>
+          </div>
+          <div class="mt-space-xs flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+            <span>Modifications en attente</span>
+            <span th:if="${pendingDrafts == 0}" class="text-certified-green font-medium flex items-center"><span class="material-symbols-outlined text-xs mr-1">check</span>Aucune</span>
+            <span th:if="${pendingDrafts > 0}" class="text-badge-gold font-semibold" th:text="${pendingDrafts} + ' page(s)'">1 page</span>
+          </div>
+          <div class="absolute bottom-0 left-0 right-0 h-1 bg-certified-green"></div>
+        </a>
+        <!-- Médias -->
+        <a href="/admin/medias" class="bg-surface-card rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow relative overflow-hidden flex flex-col justify-between">
+          <div class="flex items-start justify-between">
+            <div class="flex flex-col">
+              <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Médiathèque Terrain</span>
+              <span class="font-title-md text-title-md font-semibold text-primary">Médias hébergés</span>
+            </div>
+            <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+              <span class="material-symbols-outlined">photo_library</span>
+            </div>
+          </div>
+          <div class="mt-space-md flex items-baseline gap-space-sm">
+            <span class="font-stat-counter text-stat-counter text-primary" th:text="${mediaStats.total}">0</span>
+            <span class="font-label-md text-label-md text-on-surface-variant font-semibold"
+                  th:text="${mediaStats.photos} + ' photos · ' + ${mediaStats.videos} + ' vidéos'">photos</span>
+          </div>
+          <div class="mt-space-xs flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+            <span th:text="${mediaStats.inGallery} + ' dans la galerie'">dans la galerie</span>
+            <span class="font-semibold text-primary" th:text="'Stockage : ' + ${mediaStats.storageLabel}">Stockage</span>
+          </div>
+          <div class="absolute bottom-0 left-0 right-0 h-1 bg-badge-gold"></div>
+        </a>
+      </div>
+
+      <!-- Actions rapides -->
+      <div class="bg-primary-container text-on-primary rounded-xl p-space-lg shadow-md">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md mb-space-md">
+          <div class="flex items-center gap-space-sm">
+            <span class="material-symbols-outlined text-secondary-container">bolt</span>
+            <div>
+              <h3 class="font-headline-sm text-headline-sm text-on-primary font-bold">Actions Rapides &amp; Opérations Prioritaires</h3>
+              <p class="font-body-sm text-body-sm text-on-primary-container">Accès direct aux modifications les plus courantes du site.</p>
+            </div>
+          </div>
+          <div class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider">Accès Instantané Administrateur</div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+          <a href="/admin/pages" class="group bg-on-primary/10 hover:bg-secondary transition-all duration-200 text-left p-space-md rounded-lg flex items-center justify-between">
+            <div class="flex items-center gap-space-sm">
+              <div class="p-2 rounded bg-on-primary/10 group-hover:bg-on-primary/20 text-on-primary"><span class="material-symbols-outlined">home_work</span></div>
+              <div class="flex flex-col">
+                <span class="font-title-md text-title-md text-on-primary font-semibold">Modifier l'Accueil</span>
+                <span class="font-body-sm text-body-sm text-on-primary-container group-hover:text-on-primary/80">Bannière &amp; chiffres clés</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-on-primary-container group-hover:text-on-primary group-hover:translate-x-1 transition-transform">arrow_forward</span>
+          </a>
+          <a href="/admin/pages?onglet=prestations" class="group bg-on-primary/10 hover:bg-secondary transition-all duration-200 text-left p-space-md rounded-lg flex items-center justify-between">
+            <div class="flex items-center gap-space-sm">
+              <div class="p-2 rounded bg-on-primary/10 group-hover:bg-on-primary/20 text-on-primary"><span class="material-symbols-outlined">add_moderator</span></div>
+              <div class="flex flex-col">
+                <span class="font-title-md text-title-md text-on-primary font-semibold">Nos Prestations</span>
+                <span class="font-body-sm text-body-sm text-on-primary-container group-hover:text-on-primary/80">Gardiennage, cynophile…</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-on-primary-container group-hover:text-on-primary group-hover:translate-x-1 transition-transform">arrow_forward</span>
+          </a>
+          <a href="/admin/medias" class="group bg-on-primary/10 hover:bg-secondary transition-all duration-200 text-left p-space-md rounded-lg flex items-center justify-between">
+            <div class="flex items-center gap-space-sm">
+              <div class="p-2 rounded bg-on-primary/10 group-hover:bg-on-primary/20 text-on-primary"><span class="material-symbols-outlined">cloud_upload</span></div>
+              <div class="flex flex-col">
+                <span class="font-title-md text-title-md text-on-primary font-semibold">Publier une photo</span>
+                <span class="font-body-sm text-body-sm text-on-primary-container group-hover:text-on-primary/80">Galerie &amp; interventions</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-on-primary-container group-hover:text-on-primary group-hover:translate-x-1 transition-transform">arrow_forward</span>
+          </a>
+          <a href="/admin/pages?onglet=contact" class="group bg-emergency-red/80 hover:bg-emergency-red transition-all duration-200 text-left p-space-md rounded-lg flex items-center justify-between">
+            <div class="flex items-center gap-space-sm">
+              <div class="p-2 rounded bg-on-primary/20 text-on-primary"><span class="material-symbols-outlined">phone_in_talk</span></div>
+              <div class="flex flex-col">
+                <span class="font-title-md text-title-md text-on-primary font-semibold">Numéro d'urgence</span>
+                <span class="font-body-sm text-body-sm text-on-primary/80">Modifier l'astreinte 24h</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-on-primary group-hover:translate-x-1 transition-transform">edit</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Deux colonnes -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl">
+
+        <!-- Colonne gauche -->
+        <div class="lg:col-span-7 flex flex-col gap-space-xl">
+
+          <!-- État du site -->
+          <div class="bg-surface-card rounded-xl p-space-lg shadow-sm">
+            <div class="flex items-center justify-between pb-space-sm mb-space-md">
+              <div class="flex items-center gap-space-sm">
+                <div class="p-2 bg-secondary/10 rounded text-secondary"><span class="material-symbols-outlined">sync_alt</span></div>
+                <div>
+                  <h3 class="font-title-md text-title-md font-bold text-primary">État du site public</h3>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant">Version en ligne et modifications en attente</p>
+                </div>
+              </div>
+              <span class="font-label-sm text-label-sm px-2.5 py-1 bg-certified-green/10 text-certified-green font-bold rounded">EN LIGNE</span>
+            </div>
+            <div class="p-space-md bg-surface-slate rounded-lg flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+              <div class="flex items-center gap-space-sm">
+                <span class="material-symbols-outlined text-on-surface-variant">dns</span>
+                <div class="flex flex-col">
+                  <span class="font-label-sm text-label-sm uppercase text-on-surface-variant font-bold">Adresse du site</span>
+                  <a class="font-title-md text-title-md text-secondary font-bold hover:underline flex items-center gap-1" href="/" target="_blank">
+                    <span th:text="${siteUrl}">https://jb-securite.fr</span>
+                    <span class="material-symbols-outlined text-sm">open_in_new</span>
+                  </a>
+                </div>
+              </div>
+              <div class="flex items-center gap-space-sm">
+                <a href="/admin/pages" class="px-space-md py-2 rounded bg-surface-card hover:bg-surface-container text-on-surface font-label-md text-label-md font-semibold transition-colors flex items-center gap-1.5 shadow-sm">
+                  <span class="material-symbols-outlined text-base">publish</span>Publier des pages
+                </a>
+                <a href="/admin/pages/accueil/preview" target="_blank" class="px-space-md py-2 rounded bg-secondary hover:bg-primary-container text-on-primary font-label-md text-label-md font-semibold transition-colors flex items-center gap-1.5 shadow-sm">
+                  <span class="material-symbols-outlined text-base">preview</span>Prévisualiser l'accueil
+                </a>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-space-md mt-space-md pt-space-sm">
+              <div class="flex flex-col">
+                <span class="font-label-sm text-label-sm text-on-surface-variant">Dernière publication</span>
+                <span class="font-body-md text-body-md font-semibold text-primary" th:text="${lastPublication}">—</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-label-sm text-label-sm text-on-surface-variant">Modifications non publiées</span>
+                <span th:if="${pendingDrafts == 0}" class="font-body-md text-body-md font-semibold text-certified-green">Aucune</span>
+                <span th:if="${pendingDrafts > 0}" class="font-body-md text-body-md font-semibold text-badge-gold" th:text="${pendingDrafts} + ' page(s)'">1 page</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-label-sm text-label-sm text-on-surface-variant">Dernier devis reçu</span>
+                <span class="font-body-md text-body-md font-semibold text-primary" th:text="${lastQuote}">—</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Astreinte -->
+          <div class="bg-surface-card rounded-xl p-space-lg shadow-sm">
+            <div class="flex items-center justify-between pb-space-sm mb-space-md">
+              <div class="flex items-center gap-space-sm">
+                <div class="p-2 bg-emergency-bg rounded text-emergency-red"><span class="material-symbols-outlined">health_and_safety</span></div>
+                <div>
+                  <h3 class="font-title-md text-title-md font-bold text-primary">Astreintes &amp; Permanence Opérationnelle</h3>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant">Numéros affichés sur le site (page Devis &amp; Contact)</p>
+                </div>
+              </div>
+              <span class="font-label-sm text-label-sm px-2.5 py-1 bg-emergency-red text-on-primary font-bold rounded flex items-center gap-1">
+24H/24
+              </span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+              <div class="p-space-md bg-surface-slate rounded-lg flex flex-col justify-between">
+                <div class="flex items-center justify-between text-on-surface-variant">
+                  <span class="font-label-sm text-label-sm uppercase font-bold">Ligne d'urgence</span>
+                  <span class="material-symbols-outlined text-emergency-red">phone_forwarded</span>
+                </div>
+                <div class="my-space-xs font-headline-sm text-headline-sm font-bold text-primary tracking-tight" th:text="${phones['urgent']}">07 62 10 74 18</div>
+                <div class="font-label-sm text-label-sm text-certified-green flex items-center gap-1"><span class="material-symbols-outlined text-xs">check</span>Astreinte 24/7</div>
+              </div>
+              <div class="p-space-md bg-surface-slate rounded-lg flex flex-col justify-between">
+                <div class="flex items-center justify-between text-on-surface-variant">
+                  <span class="font-label-sm text-label-sm uppercase font-bold">Standard</span>
+                  <span class="material-symbols-outlined text-secondary">call</span>
+                </div>
+                <div class="my-space-xs font-headline-sm text-headline-sm font-bold text-primary tracking-tight" th:text="${phones['standard']}">09 80 26 55 90</div>
+                <div class="font-label-sm text-label-sm text-on-surface-variant">Heures de bureau</div>
+              </div>
+              <div class="p-space-md bg-surface-slate rounded-lg flex flex-col justify-between">
+                <div class="flex items-center justify-between text-on-surface-variant">
+                  <span class="font-label-sm text-label-sm uppercase font-bold">WhatsApp</span>
+                  <span class="material-symbols-outlined text-certified-green">chat</span>
+                </div>
+                <div class="my-space-xs font-headline-sm text-headline-sm font-bold text-primary tracking-tight" th:text="${phones['whatsapp']}">07 86 74 77 59</div>
+                <a href="/admin/pages?onglet=contact" class="font-label-sm text-label-sm text-secondary hover:underline">Modifier les numéros</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Flux d'activité -->
+          <div class="bg-surface-card rounded-xl p-space-lg shadow-sm">
+            <div class="flex items-center justify-between pb-space-sm mb-space-md">
+              <div class="flex items-center gap-space-sm">
+                <div class="p-2 bg-surface-container rounded text-secondary"><span class="material-symbols-outlined">notifications_active</span></div>
+                <div>
+                  <h3 class="font-title-md text-title-md font-bold text-primary">Flux d'Activité</h3>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant">Derniers devis, questions, publications et médias</p>
+                </div>
+              </div>
+              <a href="/admin/devis" class="text-secondary hover:text-primary font-label-sm text-label-sm font-bold uppercase transition-colors">Voir tous les devis</a>
+            </div>
+            <p th:if="${#lists.isEmpty(activity)}" class="font-body-sm text-body-sm text-on-surface-variant">Aucune activité pour l'instant.</p>
+            <div class="space-y-space-md">
+              <div th:each="e : ${activity}"
+                   th:class="${e.kind == 'quote-urgent'} ? 'p-space-md bg-emergency-bg rounded-lg flex items-start gap-space-md transition-all hover:translate-x-1' : 'p-space-md bg-surface-slate rounded-lg flex items-start gap-space-md transition-all hover:translate-x-1'">
+                <div th:class="'w-9 h-9 rounded-full text-on-primary flex items-center justify-center shrink-0 ' + (${e.kind == 'quote-urgent'} ? 'bg-emergency-red' : (${e.kind == 'media'} ? 'bg-badge-gold' : (${e.kind == 'lucie'} ? 'bg-certified-green' : 'bg-secondary')))">
+                  <span class="material-symbols-outlined text-base" th:text="${e.icon}">edit_note</span>
+                </div>
+                <div class="flex-1 flex flex-col min-w-0">
+                  <div class="flex items-center justify-between gap-space-sm">
+                    <span th:class="${e.kind == 'quote-urgent'} ? 'font-title-md text-title-md font-bold text-emergency-red' : 'font-title-md text-title-md font-semibold text-primary'" th:text="${e.title}">Titre</span>
+                    <span class="font-label-sm text-label-sm text-on-surface-variant whitespace-nowrap" th:text="${e.agoLabel}">il y a 8 min</span>
+                  </div>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 break-words" th:text="${e.text}">Texte</p>
+                  <div class="mt-space-sm flex items-center gap-space-sm flex-wrap">
+                    <a th:href="${e.link}"
+                       th:class="${e.kind == 'quote-urgent'} ? 'px-space-sm py-1 bg-emergency-red text-on-primary rounded font-label-sm text-label-sm font-semibold hover:bg-primary transition-colors' : 'font-label-sm text-label-sm text-secondary font-semibold hover:underline'"
+                       th:text="${e.linkLabel}">Ouvrir</a>
+                    <span class="font-label-sm text-label-sm text-on-surface-variant" th:text="${e.meta}">Réf.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colonne droite -->
+        <div class="lg:col-span-5 flex flex-col gap-space-md">
+          <div class="bg-surface-card rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+            <div class="flex items-center justify-between pb-space-xs">
+              <div class="flex items-center gap-space-sm">
+                <div class="p-2 bg-surface-container rounded text-secondary"><span class="material-symbols-outlined">auto_stories</span></div>
+                <div>
+                  <h3 class="font-title-md text-title-md font-bold text-primary">Les 4 pages du site</h3>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant">Accès direct à l'éditeur de chaque page</p>
+                </div>
+              </div>
+              <span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-certified-green/10 text-certified-green font-bold"
+                    th:text="${#lists.size(pageCards)} + ' publiées'">4 publiées</span>
+            </div>
+
+            <div th:each="p : ${pageCards}" class="p-space-md bg-surface-slate rounded-lg flex flex-col gap-space-sm hover:bg-surface-container/60 transition-colors">
+              <div class="flex items-center justify-between gap-space-sm">
+                <div class="flex items-center gap-2">
+                  <span class="font-title-md text-title-md font-bold text-primary" th:text="${p.number} + '. ' + ${p.label}">Accueil</span>
+                </div>
+                <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary" th:href="${p.publicPath}" target="_blank" th:text="${p.publicPath}">/</a>
+              </div>
+              <div class="flex gap-space-md items-center mt-1">
+                <div class="w-20 h-14 rounded overflow-hidden shrink-0 relative bg-primary-container">
+                  <img th:if="${p.thumbnailUrl != null}" class="w-full h-full object-cover" th:src="${p.thumbnailUrl}" alt="" loading="lazy"/>
+                  <div th:if="${p.thumbnailUrl == null}" class="w-full h-full flex items-center justify-center text-on-primary">
+                    <span class="material-symbols-outlined text-2xl" th:text="${p.icon}">contact_phone</span>
+                  </div>
+                </div>
+                <div class="flex flex-col flex-1 min-w-0">
+                  <span class="font-body-sm text-body-sm text-on-surface-variant truncate" th:text="${p.summary}">Résumé</span>
+                  <span class="font-label-sm text-label-sm text-on-surface-variant mt-1" th:text="${p.updatedLabel}">Publiée hier</span>
+                  <span th:if="${p.pendingDraft}" class="font-label-sm text-label-sm text-badge-gold mt-0.5">Modifications non publiées</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-end gap-space-sm mt-space-xs">
+                <a th:href="${p.editUrl}" class="px-space-sm py-1.5 rounded bg-surface-card hover:bg-secondary hover:text-on-primary text-secondary font-label-md text-label-md font-semibold transition-colors flex items-center gap-1 shadow-sm">
+                  <span class="material-symbols-outlined text-sm">edit</span>Éditer le contenu
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-surface-card rounded-xl p-space-md shadow-sm flex items-center gap-space-md">
+            <div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-secondary shrink-0">
+              <span class="material-symbols-outlined text-2xl">gavel</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-title-md text-title-md font-bold text-primary">Mention Légale Obligatoire CNAPS</span>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">L’autorisation d’exercice ne confère aucune prérogative de puissance publique à l’entreprise ou aux personnes qui en bénéficient. (Art. L612-14 CSI).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </main>
+</div>
+</body>
+</html>

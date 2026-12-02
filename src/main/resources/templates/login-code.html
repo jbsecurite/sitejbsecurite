@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/admin-head :: head('Code de connexion – JB Sécurité')}"></head>
+<body class="min-h-screen flex flex-col justify-between bg-surface-canvas font-body-md text-body-md text-on-surface">
+<div th:replace="~{fragments/admin-topbar :: topbar}"></div>
+<main class="w-full flex-1 flex flex-col justify-center items-center px-margin-mobile md:px-margin py-space-xl">
+<div class="w-full max-w-md mx-auto py-space-lg">
+  <div class="bg-surface-card rounded-2xl shadow-xl border border-border-subtle/50 p-space-xl">
+    <div class="flex flex-col items-center text-center mb-space-lg">
+      <div class="w-16 h-16 rounded-full bg-surface-canvas shadow-sm border border-border-subtle mb-space-md flex items-center justify-center text-secondary">
+        <span class="material-symbols-outlined text-[32px]">mark_email_read</span>
+      </div>
+      <h1 class="font-headline-md text-headline-md text-primary font-bold tracking-tight">Vérification en deux étapes</h1>
+      <p class="font-body-sm text-body-sm text-on-surface-variant mt-2">
+        Un code à 6 chiffres vient d'être envoyé à
+        <strong class="text-on-surface" th:text="${recipient}">jo•••@gmail.com</strong>.
+        Il est valable <span th:text="${validityMinutes}">10</span> minutes.
+      </p>
+    </div>
+
+    <div th:if="${error}" class="mb-space-md p-space-sm rounded-lg bg-[#FEF3F2] border border-[#D92D20]/30 flex items-center gap-2 text-[#D92D20] font-label-md text-label-md">
+      <span class="material-symbols-outlined text-[18px]">error</span>
+      <span th:text="${error}">Code incorrect.</span>
+    </div>
+    <div th:if="${success}" class="mb-space-md p-space-sm rounded-lg bg-surface-slate border border-border-subtle flex items-center gap-2 text-on-surface-variant font-label-md text-label-md">
+      <span class="material-symbols-outlined text-[18px] text-certified-green">check_circle</span>
+      <span th:text="${success}">Un nouveau code vient d'être envoyé.</span>
+    </div>
+
+    <form class="space-y-space-md" method="post" th:action="@{/login/code}">
+      <div>
+        <label class="block font-label-md text-label-md text-on-surface mb-1.5" for="code-input">Code reçu par e-mail</label>
+        <input autocomplete="one-time-code" autofocus="" inputmode="numeric" maxlength="6" pattern="[0-9]{6}"
+               class="w-full px-space-md py-3 bg-surface-canvas border border-border-subtle rounded-xl text-center text-2xl font-bold tracking-[0.5em] text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-card focus:border-secondary transition-all"
+               id="code-input" name="code" placeholder="••••••" required="" type="text"/>
+      </div>
+      <button class="w-full bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg py-3.5 px-space-lg rounded-xl shadow-md transition-all duration-200 flex items-center justify-center gap-2" type="submit">
+        <span class="material-symbols-outlined text-[18px]">verified_user</span><span>Valider le code</span>
+      </button>
+    </form>
+
+    <div class="mt-space-lg pt-space-md border-t border-border-subtle/60 flex items-center justify-between gap-2 font-label-md text-label-md">
+      <form method="post" th:action="@{/login/code/renvoyer}">
+        <button class="text-secondary hover:underline flex items-center gap-1" type="submit">
+          <span class="material-symbols-outlined text-[16px]">refresh</span>Renvoyer un code
+        </button>
+      </form>
+      <form method="post" th:action="@{/logout}">
+        <button class="text-on-surface-variant hover:underline" type="submit">Annuler</button>
+      </form>
+    </div>
+    <p class="mt-space-md font-label-sm text-label-sm text-outline text-center">Pensez à regarder dans les courriers indésirables.</p>
+  </div>
+</div>
+</main>
+<div th:replace="~{fragments/admin-footer :: footer}"></div>
+</body>
+</html>

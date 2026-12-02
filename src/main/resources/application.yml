@@ -1,0 +1,84 @@
+spring:
+  application:
+    name: front-office
+  thymeleaf:
+    cache: false
+  datasource:
+    url: jdbc:h2:file:./data/jb-securite;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  h2:
+    console:
+      enabled: false
+  servlet:
+    multipart:
+      # Large pour laisser passer les vidéos de la galerie ; les images restent
+      # limitées à app.media.max-size-bytes et les vidéos à max-video-size-bytes.
+      max-file-size: 110MB
+      max-request-size: 110MB
+  # Serveur d'envoi des e-mails (notification « nouveau devis »). Tant que
+  # MAIL_HOST est vide, les devis sont enregistrés et signalés sous la cloche,
+  # mais aucun e-mail ne part. Exemple Gmail : MAIL_HOST=smtp.gmail.com,
+  # MAIL_PORT=587, MAIL_USERNAME=adresse, MAIL_PASSWORD=mot de passe d'application.
+  mail:
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+      mail.smtp.connectiontimeout: 10000
+      mail.smtp.timeout: 10000
+      mail.smtp.writetimeout: 10000
+
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+    session:
+      timeout: 2h
+      cookie:
+        http-only: true
+        same-site: lax
+
+# Compte unique du gérant (voir AdminAccountSeeder). En production, ADMIN_EMAIL
+# et ADMIN_PASSWORD_HASH DOIVENT être fournis par l'environnement (docker-compose).
+# Les valeurs ci-dessous ne sont que des valeurs de repli pour le développement
+# local : mot de passe de dev "ChangeMoiMaintenant2024!" (voir GenerateHashTest
+# pour générer votre propre hash). Ne jamais mettre le hash réel du gérant ici.
+app:
+  admin:
+    email: ${ADMIN_EMAIL:admin@jb-securite.fr}
+    password-hash: ${ADMIN_PASSWORD_HASH:$2a$10$mKCHmy.FzhXPN8k0RusSvOOGW9jh235NNBcRrwtcGdQQdwMscEX6u}
+  # Double authentification : après le mot de passe, un code à 6 chiffres est
+  # envoyé à cette adresse (nécessite MAIL_HOST, sinon le code s'affiche dans
+  # la console du serveur). TWO_FACTOR_ENABLED=false la désactive.
+  two-factor:
+    enabled: ${TWO_FACTOR_ENABLED:true}
+    email: ${TWO_FACTOR_EMAIL:contact@jbsecurite.fr}
+  # Dossier des fichiers de la médiathèque (hors classpath, monté en volume
+  # Docker aux côtés de la base H2 — voir docker-compose.yml).
+  media:
+    upload-dir: ./data/media
+    max-size-bytes: 8388608 # 8 Mo
+    max-video-size-bytes: 104857600 # 100 Mo (MP4, MOV, WEBM — galerie uniquement)
+  # Alertes e-mail (devis, candidatures RH, questions à Lucie) : destinataire,
+  # expéditeur affiché et adresse du back-office citée dans l'e-mail.
+  devis:
+    notify-email: ${DEVIS_NOTIFY_EMAIL:contact@jbsecurite.fr}
+    mail-from: ${MAIL_FROM:${spring.mail.username:}}
+    admin-url: ${APP_PUBLIC_URL:http://localhost:8080}
+  # Chatbot « Lucie » (widget en bas à droite du site public). Tant qu'aucune
+  # IA n'est branchée (voir LucieAssistant), Lucie donne des réponses préparées.
+  lucie:
+    enabled: ${LUCIE_ENABLED:true}
+    max-questions: 5          # questions par visiteur et par session
+    max-message-length: 500   # caractères par question

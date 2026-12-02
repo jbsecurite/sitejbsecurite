@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/admin-head :: head('Conversation Lucie – JB Sécurité')}"></head>
+<body class="bg-surface-canvas font-body-md text-body-md text-on-surface antialiased">
+<div th:replace="~{fragments/admin-sidebar :: sidebar('lucie')}"></div>
+<div class="pl-72">
+<div th:replace="~{fragments/admin-cms-topbar :: cmsTopbar}"></div>
+<main class="relative pt-16 bg-surface-canvas min-h-screen px-margin-mobile md:px-margin py-space-xl">
+  <div class="max-w-3xl mx-auto pt-space-lg">
+    <a class="inline-flex items-center gap-space-xs text-on-surface-variant hover:text-secondary transition-colors font-label-md text-label-md mb-space-md" href="/admin/lucie">
+      <span class="material-symbols-outlined text-[16px]">arrow_back</span><span>Retour aux conversations</span>
+    </a>
+
+    <div class="bg-surface-card rounded-2xl shadow-sm border border-border-subtle/60 p-space-xl">
+      <p class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant"
+         th:text="'Conversation n° ' + ${conversation.id} + ' · commencée le ' + ${conversation.createdAtLabel}">Conversation n° 1</p>
+      <h1 class="font-headline-md text-headline-md text-primary font-bold tracking-tight mt-1 mb-space-lg" th:text="${conversation.firstQuestion}">Question</h1>
+
+      <p class="whitespace-pre-line bg-surface-slate rounded-xl p-space-md border border-border-subtle/60 leading-relaxed" th:text="${conversation.transcript}">Visiteur : …</p>
+
+      <p class="mt-space-lg font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+        <span class="material-symbols-outlined text-base" th:text="${conversation.emailSent} ? 'mark_email_read' : 'unsubscribe'">mail</span>
+        <span th:text="${conversation.emailSent} ? 'Alerte e-mail envoyée au gérant.' : 'Aucune alerte e-mail envoyée (serveur e-mail non configuré ou envoi en échec).'">-</span>
+      </p>
+    </div>
+  </div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/admin-head :: head('Changer le mot de passe – JB Sécurité')}"></head>
+<body class="bg-surface-canvas font-body-md text-body-md text-on-surface antialiased">
+<div th:replace="~{fragments/admin-sidebar :: sidebar('')}"></div>
+<div class="pl-72">
+<div th:replace="~{fragments/admin-cms-topbar :: cmsTopbar}"></div>
+<main class="relative pt-16 bg-surface-canvas min-h-screen flex flex-col justify-center items-center px-margin-mobile md:px-margin py-space-xl">
+<div class="flex flex-col w-full">
+<div class="w-full max-w-md mb-space-md">
+  <a class="inline-flex items-center gap-space-xs text-on-surface-variant hover:text-secondary transition-colors font-label-md text-label-md" href="/admin">
+    <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+    <span>Retour au tableau de bord</span>
+  </a>
+</div>
+<div class="w-full max-w-md mx-auto">
+  <div class="bg-surface-card rounded-2xl shadow-xl border border-border-subtle/50 p-space-xl">
+    <div class="flex flex-col items-center text-center mb-space-lg">
+      <h1 class="font-headline-md text-headline-md text-primary font-bold tracking-tight">Changer le mot de passe</h1>
+      <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">14 caractères minimum</p>
+    </div>
+
+    <div th:if="${error}" class="mb-space-md p-space-sm rounded-lg bg-[#FEF3F2] border border-[#D92D20]/30 flex items-center gap-2 text-[#D92D20] font-label-md text-label-md">
+      <span class="material-symbols-outlined text-[18px]">error</span>
+      <span th:text="${error}">Erreur</span>
+    </div>
+    <div th:if="${success}" class="mb-space-md p-space-sm rounded-lg bg-surface-slate border border-border-subtle flex items-center gap-2 text-certified-green font-label-md text-label-md">
+      <span class="material-symbols-outlined text-[18px]">check_circle</span>
+      <span th:text="${success}">Succès</span>
+    </div>
+
+    <form class="space-y-space-md" method="post" th:action="@{/admin/mot-de-passe}">
+      <div>
+        <label class="block font-label-md text-label-md text-on-surface mb-1.5" for="currentPassword">Mot de passe actuel</label>
+        <input autocomplete="current-password" class="w-full px-space-md py-3 bg-surface-canvas border border-border-subtle rounded-xl font-body-md text-body-md text-on-surface focus:outline-none focus:bg-surface-card focus:border-secondary transition-all" id="currentPassword" name="currentPassword" required="" type="password"/>
+      </div>
+      <div>
+        <label class="block font-label-md text-label-md text-on-surface mb-1.5" for="newPassword">Nouveau mot de passe</label>
+        <input autocomplete="new-password" class="w-full px-space-md py-3 bg-surface-canvas border border-border-subtle rounded-xl font-body-md text-body-md text-on-surface focus:outline-none focus:bg-surface-card focus:border-secondary transition-all" id="newPassword" minlength="14" name="newPassword" required="" type="password"/>
+      </div>
+      <div>
+        <label class="block font-label-md text-label-md text-on-surface mb-1.5" for="confirmPassword">Confirmer le nouveau mot de passe</label>
+        <input autocomplete="new-password" class="w-full px-space-md py-3 bg-surface-canvas border border-border-subtle rounded-xl font-body-md text-body-md text-on-surface focus:outline-none focus:bg-surface-card focus:border-secondary transition-all" id="confirmPassword" minlength="14" name="confirmPassword" required="" type="password"/>
+      </div>
+      <div class="pt-2">
+        <button class="w-full bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg py-3.5 px-space-lg rounded-xl shadow-md transition-all duration-200 flex items-center justify-center gap-2" type="submit">
+          <span class="material-symbols-outlined text-[18px]">save</span>
+          <span>Mettre à jour le mot de passe</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+</div>
+</main>
+</div>
+</body>
+</html>

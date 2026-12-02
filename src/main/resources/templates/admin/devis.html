@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/admin-head :: head('Devis &amp; Alertes – JB Sécurité')}"></head>
+<body class="bg-surface-canvas font-body-md text-body-md text-on-surface antialiased">
+<div th:replace="~{fragments/admin-sidebar :: sidebar('devis')}"></div>
+<div class="pl-72">
+<div th:replace="~{fragments/admin-cms-topbar :: cmsTopbar}"></div>
+<main class="relative pt-16 bg-surface-canvas min-h-screen px-margin-mobile md:px-margin py-space-xl">
+  <div class="max-w-6xl mx-auto pt-space-lg">
+    <div class="mb-space-md">
+      <h1 class="font-headline-md text-headline-md text-primary font-bold tracking-tight">Devis &amp; Alertes</h1>
+      <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+        Demandes de devis (page « Devis &amp; Contact ») et candidatures (formulaire RH de la page « Notre équipe »).
+      </p>
+    </div>
+
+    <!-- Onglets -->
+    <div class="flex gap-1 border-b border-border-subtle mb-space-lg">
+      <a href="/admin/devis"
+         th:class="${tab == 'devis'} ? 'inline-flex items-center gap-2 px-space-md py-2.5 -mb-px border-b-2 border-secondary text-secondary font-label-lg text-label-lg' : 'inline-flex items-center gap-2 px-space-md py-2.5 -mb-px border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg'">
+        <span class="material-symbols-outlined text-base">request_quote</span>Demandes de devis
+        <span th:if="${unreadQuotes > 0}" class="min-w-[1.25rem] h-5 px-1.5 rounded-full bg-[#D92D20] text-white text-[11px] font-bold leading-5 text-center" th:text="${unreadQuotes}">3</span>
+      </a>
+      <a href="/admin/devis?onglet=candidatures"
+         th:class="${tab == 'candidatures'} ? 'inline-flex items-center gap-2 px-space-md py-2.5 -mb-px border-b-2 border-secondary text-secondary font-label-lg text-label-lg' : 'inline-flex items-center gap-2 px-space-md py-2.5 -mb-px border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg'">
+        <span class="material-symbols-outlined text-base">badge</span>Candidatures RH
+        <span th:if="${unreadApplications > 0}" class="min-w-[1.25rem] h-5 px-1.5 rounded-full bg-[#D92D20] text-white text-[11px] font-bold leading-5 text-center" th:text="${unreadApplications}">1</span>
+      </a>
+    </div>
+
+    <!-- ===================== Devis ===================== -->
+    <th:block th:if="${tab == 'devis'}">
+    <div class="flex items-center justify-between gap-space-md mb-space-md">
+      <p class="font-body-sm text-body-sm text-on-surface-variant">
+        <span th:text="${#lists.size(quotes)} + ' demande' + (${#lists.size(quotes) > 1} ? 's' : '')">3 demandes</span><span th:if="${unreadQuotes > 0}" class="font-semibold text-[#D92D20]" th:text="' · ' + ${unreadQuotes} + ' non lue' + (${unreadQuotes > 1} ? 's' : '')"> · 3 non lues</span>
+      </p>
+      <form th:if="${unreadQuotes > 0}" th:action="@{/admin/devis/tout-lu}" method="post">
+        <button type="submit" class="inline-flex items-center gap-space-xs px-space-md py-2 rounded-lg bg-surface-card border border-border-subtle text-on-surface hover:bg-surface-slate transition-colors font-label-md text-label-md">
+          <span class="material-symbols-outlined text-base">done_all</span>Tout marquer comme lu
+        </button>
+      </form>
+    </div>
+
+    <div class="bg-surface-card rounded-2xl border border-border-subtle/60 shadow-sm overflow-hidden">
+      <div th:if="${#lists.isEmpty(quotes)}" class="p-space-xl text-center text-on-surface-variant">
+        <span class="material-symbols-outlined text-4xl block mb-2">inbox</span>
+        Aucune demande de devis pour le moment.
+      </div>
+      <table th:unless="${#lists.isEmpty(quotes)}" class="w-full text-left">
+        <thead class="bg-surface-slate font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">
+          <tr>
+            <th class="px-space-md py-3">Reçue le</th>
+            <th class="px-space-md py-3">Client</th>
+            <th class="px-space-md py-3">Mission</th>
+            <th class="px-space-md py-3">Échéance</th>
+            <th class="px-space-md py-3">Contact</th>
+            <th class="px-space-md py-3"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="q : ${quotes}" class="border-t border-border-subtle/60 hover:bg-surface-slate/60 transition-colors"
+              th:classappend="${q.unread} ? 'bg-[#EFF6FF]/60'">
+            <td class="px-space-md py-3 whitespace-nowrap font-body-sm text-body-sm">
+              <span th:text="${q.createdAtLabel}">27/11/2026 10:00</span>
+            </td>
+            <td class="px-space-md py-3">
+              <div th:class="${q.unread} ? 'font-bold' : 'font-medium'" th:text="${q.nom}">Nom</div>
+              <div th:if="${q.societe}" class="font-body-sm text-body-sm text-on-surface-variant" th:text="${q.societe}">Société</div>
+            </td>
+            <td class="px-space-md py-3 font-body-sm text-body-sm" th:text="${q.mission}">Mission</td>
+            <td class="px-space-md py-3">
+              <span th:if="${q.urgent}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FEF3F2] text-[#D92D20] text-[12px] font-semibold">
+                <span class="material-symbols-outlined text-[14px]">priority_high</span>Urgent
+              </span>
+              <span th:unless="${q.urgent}" class="font-body-sm text-body-sm text-on-surface-variant" th:text="${q.urgence}">Ponctuel</span>
+            </td>
+            <td class="px-space-md py-3 font-body-sm text-body-sm">
+              <a class="block text-secondary hover:underline" th:href="'tel:' + ${q.telephone}" th:text="${q.telephone}">06</a>
+              <a class="block text-secondary hover:underline" th:href="'mailto:' + ${q.email}" th:text="${q.email}">mail</a>
+            </td>
+            <td class="px-space-md py-3 text-right">
+              <a th:href="@{/admin/devis/{id}(id=${q.id})}" class="inline-flex items-center gap-1 px-space-sm py-1.5 rounded-lg bg-primary-container text-on-primary hover:bg-primary transition-colors font-label-md text-label-md">
+                Ouvrir<span class="material-symbols-outlined text-base">chevron_right</span>
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    </th:block>
+
+    <!-- ===================== Candidatures RH ===================== -->
+    <th:block th:if="${tab == 'candidatures'}">
+    <div class="flex items-center justify-between gap-space-md mb-space-md">
+      <p class="font-body-sm text-body-sm text-on-surface-variant">
+        <span th:text="${#lists.size(applications)} + ' candidature' + (${#lists.size(applications) > 1} ? 's' : '')">2 candidatures</span><span th:if="${unreadApplications > 0}" class="font-semibold text-[#D92D20]" th:text="' · ' + ${unreadApplications} + ' non lue' + (${unreadApplications > 1} ? 's' : '')"> · 1 non lue</span>
+      </p>
+      <form th:if="${unreadApplications > 0}" th:action="@{/admin/devis/candidatures/tout-lu}" method="post">
+        <button type="submit" class="inline-flex items-center gap-space-xs px-space-md py-2 rounded-lg bg-surface-card border border-border-subtle text-on-surface hover:bg-surface-slate transition-colors font-label-md text-label-md">
+          <span class="material-symbols-outlined text-base">done_all</span>Tout marquer comme lu
+        </button>
+      </form>
+    </div>
+
+    <div class="bg-surface-card rounded-2xl border border-border-subtle/60 shadow-sm overflow-hidden">
+      <div th:if="${#lists.isEmpty(applications)}" class="p-space-xl text-center text-on-surface-variant">
+        <span class="material-symbols-outlined text-4xl block mb-2">inbox</span>
+        Aucune candidature pour le moment.
+      </div>
+      <table th:unless="${#lists.isEmpty(applications)}" class="w-full text-left">
+        <thead class="bg-surface-slate font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">
+          <tr>
+            <th class="px-space-md py-3">Reçue le</th>
+            <th class="px-space-md py-3">Candidat</th>
+            <th class="px-space-md py-3">Spécialité</th>
+            <th class="px-space-md py-3">Disponibilités</th>
+            <th class="px-space-md py-3">Contact</th>
+            <th class="px-space-md py-3"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="a : ${applications}" class="border-t border-border-subtle/60 hover:bg-surface-slate/60 transition-colors"
+              th:classappend="${a.unread} ? 'bg-[#EFF6FF]/60'">
+            <td class="px-space-md py-3 whitespace-nowrap font-body-sm text-body-sm" th:text="${a.createdAtLabel}">27/11/2026 10:00</td>
+            <td class="px-space-md py-3">
+              <div th:class="${a.unread} ? 'font-bold' : 'font-medium'" th:text="${a.nom}">Nom</div>
+              <div class="font-body-sm text-body-sm text-on-surface-variant" th:text="'Carte pro : ' + ${a.cartePro}">Carte pro</div>
+            </td>
+            <td class="px-space-md py-3 font-body-sm text-body-sm" th:text="${a.specialite}">Spécialité</td>
+            <td class="px-space-md py-3 font-body-sm text-body-sm text-on-surface-variant" th:text="${a.disponibilites}">Temps plein</td>
+            <td class="px-space-md py-3 font-body-sm text-body-sm">
+              <a class="block text-secondary hover:underline whitespace-nowrap" th:href="'tel:' + ${a.telephone}" th:text="${a.telephone}">06</a>
+              <a th:if="${a.email}" class="block text-secondary hover:underline" th:href="'mailto:' + ${a.email}" th:text="${a.email}">mail</a>
+            </td>
+            <td class="px-space-md py-3 text-right">
+              <a th:href="@{/admin/devis/candidatures/{id}(id=${a.id})}" class="inline-flex items-center gap-1 px-space-sm py-1.5 rounded-lg bg-primary-container text-on-primary hover:bg-primary transition-colors font-label-md text-label-md">
+                Ouvrir<span class="material-symbols-outlined text-base">chevron_right</span>
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    </th:block>
+  </div>
+</main>
+</div>
+</body>
+</html>

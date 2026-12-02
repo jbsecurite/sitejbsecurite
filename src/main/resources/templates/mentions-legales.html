@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mentions légales – JB Sécurité</title>
+  <meta name="description" content="Mentions légales, autorisation CNAPS et politique de confidentialité de JB Sécurité.">
+  <th:block th:replace="~{fragments/head-assets :: assets}"></th:block>
+</head>
+<body>
+  <a href="#contenu" class="sr-only">Aller au contenu</a>
+
+  <div class="progress" aria-hidden="true"></div>
+
+  <th:block th:replace="~{fragments/header :: header}"></th:block>
+
+  <main class="main" id="contenu">
+    <section class="bg-navy" style="padding:4rem 0">
+      <div class="container stack-sm">
+        <span class="label-sm upper c-blue-fixed tracking" data-reveal>Informations Réglementaires</span>
+        <h1 class="display" data-words="0.1">Mentions légales &amp; confidentialité</h1>
+      </div>
+    </section>
+    <section class="section container">
+      <!-- Textes modifiables dans le back-office : Gestion des Pages > onglet « Infos légales & Réseaux ». -->
+      <div class="grid md-2" data-stagger="0.1">
+        <div class="card card--pad stack-sm">
+          <div class="row" style="gap:.5rem"><span class="icon-box icon-box--sm bg-slate c-blue"><span class="mi">business</span></span><h2 class="h4 c-navy">Éditeur du site</h2></div>
+          <p class="small c-muted"><th:block th:text="${t.companyName}">JB Sécurité</th:block> – <th:block th:text="${t.legalForm}">Société par Actions Simplifiée Unipersonnelle (SASU)</th:block> au capital de <th:block th:text="${t.capital}">1 000 euros</th:block>, société de sécurité privée.</p>
+          <p class="small c-muted">Siège social : <th:block th:text="${t.headOffice}">53 avenue de l'Europe, Bureau 4 bis, 80080 Amiens</th:block>.</p>
+          <p class="small c-muted">SIREN : <th:block th:text="${t.siren}">931 108 823</th:block> – SIRET : <th:block th:text="${t.siret}">931 108 823 00028</th:block>.</p>
+          <p class="small c-muted">Immatriculation : <th:block th:text="${t.rcs}">R.C.S. d'Amiens 931 108 823</th:block>.</p>
+          <p class="small c-muted">Téléphone : 09 80 26 55 90 (standard) / 07 62 10 74 18 (astreinte 24/7) – WhatsApp : 07 86 74 77 59 – Courriel : contact@jbsecurite.fr.</p>
+          <p class="small c-muted">Directeur de la publication : <th:block th:text="${t.director}">[nom du dirigeant à compléter]</th:block>.</p>
+        </div>
+        <div class="card card--pad stack-sm">
+          <div class="row" style="gap:.5rem"><span class="icon-box icon-box--sm bg-slate c-blue"><span class="mi">verified_user</span></span><h2 class="h4 c-navy">Autorisation d'exercer (CNAPS)</h2></div>
+          <p class="small c-muted">Autorisation d'exercice délivrée par le Conseil National des Activités Privées de Sécurité : autorisation d'exercer numéro <th:block th:text="${t.authorization}">AUT-080-2123-10-29-20240955140</th:block>.</p>
+          <p class="small c-muted">L'autorisation d'exercice ne confère aucune prérogative de puissance publique à l'entreprise ou aux personnes qui en bénéficient (article L612-14 du Code de la Sécurité Intérieure).</p>
+        </div>
+        <div class="card card--pad stack-sm">
+          <div class="row" style="gap:.5rem"><span class="icon-box icon-box--sm bg-slate c-blue"><span class="mi">dns</span></span><h2 class="h4 c-navy">Hébergement</h2></div>
+          <p class="small c-muted">Hébergeur : <th:block th:text="${t.host}">[nom, adresse et téléphone de l'hébergeur à compléter]</th:block>.</p>
+        </div>
+        <div class="card card--pad stack-sm">
+          <div class="row" style="gap:.5rem"><span class="icon-box icon-box--sm bg-slate c-blue"><span class="mi">shield_lock</span></span><h2 class="h4 c-navy">Données personnelles (RGPD)</h2></div>
+          <p class="small c-muted">Les informations transmises via les formulaires (devis, audit, candidature) sont utilisées uniquement pour répondre à votre demande et ne sont jamais cédées à des tiers.</p>
+          <p class="small c-muted">Conformément au RGPD, vous disposez d'un droit d'accès, de rectification, d'effacement et d'opposition. Pour l'exercer, écrivez à contact@jbsecurite.fr.</p>
+          <p class="small c-muted">Les données des demandes de devis sont conservées au maximum 3 ans après le dernier contact ; celles des candidatures au maximum 2 ans.</p>
+        </div>
+        <div class="card card--pad stack-sm">
+          <div class="row" style="gap:.5rem"><span class="icon-box icon-box--sm bg-slate c-blue"><span class="mi">copyright</span></span><h2 class="h4 c-navy">Propriété intellectuelle</h2></div>
+          <p class="small c-muted">L'ensemble des contenus (textes, photographies, logo) est la propriété de <th:block th:text="${t.companyName}">JB Sécurité</th:block>. Toute reproduction sans autorisation écrite préalable est interdite.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pied de page -->
+  <th:block th:replace="~{fragments/footer :: footer}"></th:block>
+</body>
+</html>

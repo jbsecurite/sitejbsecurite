@@ -1,0 +1,10 @@
+target/
+*.class
+.idea/
+*.iml
+.mvn/wrapper/maven-wrapper.jar
+data/
+.env
+config/
+.impeccable/
+_alt_test*.txt

@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/admin-head :: head('Médiathèque – JB Sécurité')}"></head>
+<body class="bg-surface-canvas font-body-md text-body-md text-on-surface antialiased">
+<div th:replace="~{fragments/admin-sidebar :: sidebar('medias')}"></div>
+<div class="pl-72">
+<div th:replace="~{fragments/admin-cms-topbar :: cmsTopbar}"></div>
+<main class="relative pt-16 bg-surface-canvas min-h-screen">
+<div class="px-margin-mobile md:px-margin py-space-xl">
+<div class="max-w-7xl mx-auto">
+
+  <div th:if="${error}" class="mb-space-md p-space-sm rounded-lg bg-[#FEF3F2] border border-[#D92D20]/30 flex items-center gap-2 text-[#D92D20] font-label-md text-label-md">
+    <span class="material-symbols-outlined text-[18px]">error</span>
+    <span th:text="${error}">Erreur</span>
+  </div>
+  <div th:if="${success}" class="mb-space-md p-space-sm rounded-lg bg-surface-slate border border-border-subtle flex items-center gap-2 text-certified-green font-label-md text-label-md">
+    <span class="material-symbols-outlined text-[18px]">check_circle</span>
+    <span th:text="${success}">Succès</span>
+  </div>
+
+  <!-- Bandeau stockage -->
+  <div class="mb-space-lg rounded-2xl bg-primary-container text-on-primary p-space-md flex items-center justify-between flex-wrap gap-space-md">
+    <div class="flex items-center gap-space-sm">
+      <span class="font-label-md text-label-md uppercase tracking-wider">Stockage médiathèque : actif</span>
+      <span class="text-on-primary-container hidden sm:inline">·</span>
+      <span class="font-body-sm text-body-sm text-on-primary-container hidden sm:inline">Dossier dédié (app.media.upload-dir)</span>
+    </div>
+    <div class="flex items-center gap-space-sm min-w-[240px]">
+      <span class="font-label-sm text-label-sm whitespace-nowrap" th:text="${usedMb} + ' Mo / ' + ${quotaMb} + ' Mo'">0 Mo / 0 Mo</span>
+      <div class="w-40 h-1.5 rounded-full bg-white/15 overflow-hidden">
+        <div class="h-full bg-secondary" th:style="'width:' + ${usedPercent} + '%'"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- En-tête -->
+  <div class="mb-space-lg flex items-start justify-between flex-wrap gap-space-md">
+    <div>
+      <a class="inline-flex items-center gap-space-xs text-on-surface-variant hover:text-secondary transition-colors font-label-md text-label-md" href="/admin">
+        <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+        <span>Retour au tableau de bord</span>
+      </a>
+      <h1 class="mt-space-xs text-3xl text-primary font-extrabold tracking-tight">Médiathèque &amp; Photos Agents</h1>
+      <p class="font-body-sm text-body-sm text-on-surface-variant max-w-2xl">Supervisez, référencez (balises ALT) et remplacez les photographies terrain des agents utilisées sur le site public.</p>
+    </div>
+    <a href="#televerser" class="inline-flex items-center gap-space-xs bg-secondary hover:bg-secondary-container text-on-secondary font-label-md text-label-md py-2.5 px-space-md rounded-lg transition-all">
+      <span class="material-symbols-outlined text-[18px]">cloud_upload</span>
+      <span>Téléverser de nouvelles photos</span>
+    </a>
+  </div>
+
+  <!-- Téléversement -->
+  <section id="televerser" class="mb-space-xl bg-surface-card rounded-2xl shadow-md border border-border-subtle/50 p-space-lg">
+    <div class="flex items-start gap-space-sm mb-space-sm">
+      <span class="material-symbols-outlined text-secondary text-2xl">add_photo_alternate</span>
+      <div>
+        <h2 class="font-bold text-on-surface">Glissez-déposez vos clichés terrain</h2>
+        <p class="font-body-sm text-body-sm text-on-surface-variant" th:text="'Photos : WEBP, JPEG, PNG, GIF — ' + ${maxSizeMb} + ' Mo max. Vidéos : MP4, MOV, WEBM — ' + ${maxVideoSizeMb} + ' Mo max.'">Formats autorisés</p>
+      </div>
+    </div>
+    <form class="space-y-space-md" enctype="multipart/form-data" method="post" th:action="@{/admin/medias/televerser}">
+      <div class="flex flex-wrap items-start gap-space-lg">
+        <div class="flex-1 min-w-[280px] space-y-space-sm">
+          <div>
+            <label class="block font-label-sm text-label-sm mb-1" for="upload-file">Fichier</label>
+            <input accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm" class="w-full text-body-sm" id="upload-file" name="file" required="" type="file"/>
+          </div>
+          <div>
+            <label class="block font-label-sm text-label-sm mb-1" for="upload-alt">Texte alternatif (SEO / RGAA)</label>
+            <input class="w-full px-space-sm py-2 bg-surface-canvas border border-border-subtle rounded-lg font-body-sm text-body-sm" id="upload-alt" name="altText" required="" type="text" placeholder="Ex : Agent JB Sécurité en poste, oreillette radio"/>
+          </div>
+          <div>
+            <label class="block font-label-sm text-label-sm mb-1" for="upload-category">Catégorie</label>
+            <input class="w-full px-space-sm py-2 bg-surface-canvas border border-border-subtle rounded-lg font-body-sm text-body-sm" id="upload-category" name="category" type="text" placeholder="Ex : Sécurité VIP &amp; Nuit"/>
+          </div>
+          <label class="flex items-center gap-2 font-label-sm text-label-sm text-on-surface-variant">
+            <input type="checkbox" name="gallery" value="true" class="rounded"/>
+            Ajouter à la galerie photo publique (page d'accueil)
+          </label>
+        </div>
+        <!-- Cadrage rectangulaire réglé avant l'ajout : le cadre reprend le
+             format exact des tuiles de la galerie publique. -->
+        <div th:replace="~{fragments/admin-cropper :: rect('4 / 3', 'Choisissez un fichier : vous réglerez ici ce qui sera visible sur le site.', null, 50, 50, 1)}"></div>
+      </div>
+      <button class="bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md py-2.5 px-space-md rounded-lg transition-all flex items-center gap-2" type="submit">
+        <span class="material-symbols-outlined text-[16px]">upload</span>
+        <span>Téléverser</span>
+      </button>
+    </form>
+  </section>
+
+
+  <!-- Recherche / tri -->
+  <div class="mb-space-sm flex flex-wrap items-center gap-space-sm justify-between">
+    <div class="relative flex-1 min-w-[260px]">
+      <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+      <input id="media-search" type="text" placeholder="Rechercher par balise ALT, catégorie ou nom de fichier…"
+             class="w-full pl-10 pr-space-sm py-2.5 bg-surface-card border border-border-subtle rounded-lg font-body-sm text-body-sm"/>
+    </div>
+    <select id="media-sort" class="px-space-sm py-2.5 bg-surface-card border border-border-subtle rounded-lg font-label-sm text-label-sm text-on-surface-variant">
+      <option value="recent">Trier par : Plus récent</option>
+      <option value="name">Trier par : Nom (A → Z)</option>
+      <option value="size">Trier par : Poids (Ko)</option>
+    </select>
+  </div>
+
+  <!-- Filtres catégories -->
+  <div class="mb-space-lg flex flex-wrap gap-2" id="media-filters">
+    <button type="button" data-filter="all" class="media-chip is-active px-space-sm py-1.5 rounded-lg font-label-sm text-label-sm bg-primary-container text-on-primary"
+            th:text="'Toutes les photos (' + ${mediaAssets.size()} + ')'">Toutes</button>
+    <button type="button" th:each="entry : ${categoryCounts}" th:data-filter="${entry.key}"
+            class="media-chip px-space-sm py-1.5 rounded-lg font-label-sm text-label-sm bg-surface-card border border-border-subtle text-on-surface-variant"
+            th:text="${entry.key} + ' (' + ${entry.value} + ')'">Catégorie</button>
+  </div>
+
+  <style>
+    .media-card.is-dragging { opacity: 0.4; }
+    .featured-slot.is-dragover { outline: 3px solid var(--secondary, #2d4add); outline-offset: 2px; }
+    .featured-slot.is-dragover .featured-empty { border-color: #2d4add; background: #EEF2F8; }
+  </style>
+
+  <!-- Photos mises en avant -->
+  <section class="mb-space-xl bg-surface-card rounded-2xl shadow-md border border-border-subtle/50 p-space-lg">
+    <h2 class="font-bold text-on-surface">
+      Photos mises en avant dans la galerie
+      <span id="featured-count" class="font-label-sm text-label-sm text-on-surface-variant" th:text="'(' + ${featuredAssets.size()} + '/' + ${maxFeatured} + ')'">(0/10)</span>
+    </h2>
+    <p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">Glissez une photo ou une vidéo depuis « Toutes les photos » ci-dessous dans un emplacement (10 au total). Une photo retirée ou supprimée laisse son emplacement vide : déposez-en une autre au même endroit. Déposée sur un emplacement occupé, elle prend sa place ; entre deux emplacements, les photos s'échangent.</p>
+    <div id="featured-zone" class="grid gap-space-md" th:attr="data-max=${maxFeatured}" style="grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); align-content: start; padding: 1.25rem; border: 2px dashed var(--border-subtle, #D8DEE9); border-radius: 1rem;">
+      <div th:each="asset, slotIter : ${featuredSlots}" class="featured-slot relative rounded-2xl" th:attr="data-slot=${slotIter.index}">
+      <div class="featured-empty h-full flex flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-border-subtle bg-surface-canvas text-on-surface-variant text-center p-space-md"
+           th:classappend="${asset != null} ? 'hidden'" style="min-height: 260px;">
+        <span class="material-symbols-outlined text-[28px] opacity-60">add_photo_alternate</span>
+        <span class="font-label-sm text-label-sm uppercase tracking-wider" th:text="'Emplacement ' + ${slotIter.count}">Emplacement 1</span>
+        <span class="font-body-sm text-body-sm">Emplacement vide : déposez une photo ici</span>
+      </div>
+      <article th:if="${asset != null}"
+                class="media-card group relative bg-surface-card rounded-2xl shadow-md border border-border-subtle/50 overflow-hidden transition-all hover:shadow-xl"
+                draggable="true"
+                th:attr="data-id=${asset.id},
+                         data-file=${asset.storedFileName},
+                         data-category=${categoryLabels.get(asset.id)},
+                         data-size=${asset.sizeKb},
+                         data-search=${#strings.toLowerCase(asset.originalFileName + ' ' + asset.altText + ' ' + categoryLabels.get(asset.id))}">
+        <div class="relative overflow-hidden">
+          <img th:unless="${asset.video}" class="w-full h-36 object-cover is-framed" th:src="@{${assetUrls.get(asset.id)}}" th:alt="${asset.altText}" th:style="${asset.cropStyle}"/>
+          <video th:if="${asset.video}" class="w-full h-36 object-cover is-framed" th:src="@{${assetUrls.get(asset.id)}} + '#t=0.1'" th:style="${asset.cropStyle}" muted playsinline preload="metadata"></video>
+          <span th:if="${asset.video}" class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/70 text-white font-label-sm text-label-sm flex items-center gap-1">
+            <span class="material-symbols-outlined text-[14px]">play_circle</span>Vidéo
+          </span>
+          <span class="absolute top-2 left-2 px-2 py-0.5 rounded font-label-sm text-label-sm uppercase tracking-wider"
+                th:class="'absolute top-2 left-2 px-2 py-0.5 rounded font-label-sm text-label-sm uppercase tracking-wider ' + ${categoryColors.get(asset.id)}"
+                th:text="${categoryLabels.get(asset.id)}">Catégorie</span>
+          <button type="button" class="featured-remove absolute top-2 right-2 w-7 h-7 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-[#D92D20] transition-colors" title="Retirer de la mise en avant">
+            <span class="material-symbols-outlined text-[16px]">close</span>
+          </button>
+        </div>
+        <div class="p-space-sm">
+          <p class="font-label-sm text-label-sm text-outline" th:text="'Réf : IMG-' + ${asset.id} + ' · ' + ${asset.sizeKb} + ' Ko'">Réf</p>
+          <p class="font-bold text-on-surface text-sm truncate" th:text="${asset.originalFileName}">fichier.webp</p>
+          <p class="font-body-sm text-body-sm text-on-surface-variant truncate" th:text="${categoryLabels.get(asset.id)}">Catégorie</p>
+          <div class="mt-space-xs flex items-center gap-1">
+            <a class="flex-1 text-center flex items-center justify-center gap-1 py-1.5 rounded-lg bg-surface-canvas border border-border-subtle text-secondary font-label-sm text-label-sm hover:bg-secondary hover:text-on-secondary transition-colors"
+               target="_blank" th:href="@{${assetUrls.get(asset.id)}}">
+              <span class="material-symbols-outlined text-[14px]">open_in_new</span>Lien
+            </a>
+            <a class="p-1.5 rounded-lg bg-surface-canvas border border-border-subtle text-on-surface-variant hover:text-secondary transition-colors" title="Télécharger"
+               th:href="@{${assetUrls.get(asset.id)}}" download>
+              <span class="material-symbols-outlined text-[16px]">download</span>
+            </a>
+            <form th:action="@{/admin/medias/{id}/galerie(id=${asset.id})}" method="post">
+              <button type="submit" class="p-1.5 rounded-lg border transition-colors"
+                      th:classappend="${galleryFlags.get(asset.id)} ? 'bg-certified-green text-white border-certified-green' : 'bg-surface-canvas border-border-subtle text-on-surface-variant hover:text-secondary'"
+                      th:title="${galleryFlags.get(asset.id)} ? 'Masquer : retirer de la galerie photo publique' : 'Afficher dans la galerie photo publique'">
+                <span class="material-symbols-outlined text-[16px]" th:text="${galleryFlags.get(asset.id)} ? 'visibility' : 'visibility_off'">visibility</span>
+              </button>
+            </form>
+            <!-- Ici, « supprimer » sort seulement la photo de la mise en avant : le fichier
+                 reste dans la médiathèque et les autres pages qui l'utilisent ne changent pas. -->
+            <form th:action="@{/admin/medias/{id}/sortir-vedette(id=${asset.id})}" method="post">
+              <button type="submit" class="p-1.5 rounded-lg bg-surface-canvas border border-border-subtle text-on-surface-variant hover:bg-[#FEF3F2] hover:text-[#D92D20] transition-colors"
+                      title="Retirer de la mise en avant (la photo reste dans la médiathèque et sur les autres pages)">
+                <span class="material-symbols-outlined text-[16px]">delete</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </article>
+      </div>
+    </div>
+  </section>
+
+
+  <p th:if="${#lists.isEmpty(mediaAssets)}" class="font-body-sm text-body-sm text-on-surface-variant">Aucune image dans la bibliothèque pour le moment.</p>
+
+  <div th:unless="${#lists.isEmpty(mediaAssets)}">
+
+    <!-- Grille -->
+    <div id="media-grid" class="grid gap-space-md" style="grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); align-content:start">
+      <article th:each="asset, iter : ${mediaAssets}" th:unless="${asset.featured and asset.inGallery}"
+                class="media-card group relative bg-surface-card rounded-2xl shadow-md border border-border-subtle/50 overflow-hidden transition-all hover:shadow-xl"
+                draggable="true"
+                th:attr="data-id=${asset.id},
+                         data-file=${asset.storedFileName},
+                         data-category=${categoryLabels.get(asset.id)},
+                         data-size=${asset.sizeKb},
+                         data-search=${#strings.toLowerCase(asset.originalFileName + ' ' + asset.altText + ' ' + categoryLabels.get(asset.id))}">
+        <div class="relative overflow-hidden">
+          <img th:unless="${asset.video}" class="w-full h-36 object-cover is-framed" th:src="@{${assetUrls.get(asset.id)}}" th:alt="${asset.altText}" th:style="${asset.cropStyle}"/>
+          <video th:if="${asset.video}" class="w-full h-36 object-cover is-framed" th:src="@{${assetUrls.get(asset.id)}} + '#t=0.1'" th:style="${asset.cropStyle}" muted playsinline preload="metadata"></video>
+          <span th:if="${asset.video}" class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/70 text-white font-label-sm text-label-sm flex items-center gap-1">
+            <span class="material-symbols-outlined text-[14px]">play_circle</span>Vidéo
+          </span>
+          <span class="absolute top-2 left-2 px-2 py-0.5 rounded font-label-sm text-label-sm uppercase tracking-wider"
+                th:class="'absolute top-2 left-2 px-2 py-0.5 rounded font-label-sm text-label-sm uppercase tracking-wider ' + ${categoryColors.get(asset.id)}"
+                th:text="${categoryLabels.get(asset.id)}">Catégorie</span>
+          <span th:if="${usageCounts.get(asset.id)} > 0" class="absolute top-2 right-2 px-2 py-0.5 rounded bg-black/60 text-white font-label-sm text-label-sm"
+                th:text="${usageBadges.get(asset.id)}">1 Page</span>
+          <span th:if="${galleryFlags.get(asset.id)}" class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-certified-green text-white font-label-sm text-label-sm flex items-center gap-1">
+            <span class="material-symbols-outlined text-[14px]">photo_library</span>Galerie
+          </span>
+        </div>
+        <div class="p-space-sm">
+          <p class="font-label-sm text-label-sm text-outline" th:text="'Réf : IMG-' + ${asset.id} + ' · ' + ${asset.sizeKb} + ' Ko'">Réf</p>
+          <p class="font-bold text-on-surface text-sm truncate" th:text="${asset.originalFileName}">fichier.webp</p>
+          <p class="font-body-sm text-body-sm text-on-surface-variant truncate" th:text="${categoryLabels.get(asset.id)}">Catégorie</p>
+          <div class="mt-space-xs flex items-center gap-1">
+            <a class="flex-1 text-center flex items-center justify-center gap-1 py-1.5 rounded-lg bg-surface-canvas border border-border-subtle text-secondary font-label-sm text-label-sm hover:bg-secondary hover:text-on-secondary transition-colors"
+               target="_blank" th:href="@{${assetUrls.get(asset.id)}}">
+              <span class="material-symbols-outlined text-[14px]">open_in_new</span>Lien
+            </a>
+            <form th:action="@{/admin/medias/{id}/promouvoir(id=${asset.id})}" method="post">
+              <button type="submit" class="p-1.5 rounded-lg bg-surface-canvas border border-border-subtle text-on-surface-variant hover:text-secondary transition-colors"
+                      title="Promouvoir : ajouter aux photos mises en avant dans la galerie" aria-label="Promouvoir dans les photos mises en avant">
+                <span class="material-symbols-outlined text-[16px]">campaign</span>
+              </button>
+            </form>
+            <form th:action="@{/admin/medias/{id}/galerie(id=${asset.id})}" method="post">
+              <button type="submit" class="p-1.5 rounded-lg border transition-colors"
+                      th:classappend="${galleryFlags.get(asset.id)} ? 'bg-certified-green text-white border-certified-green' : 'bg-surface-canvas border-border-subtle text-on-surface-variant hover:text-secondary'"
+                      th:title="${galleryFlags.get(asset.id)} ? 'Masquer : retirer de la galerie photo publique' : 'Afficher dans la galerie photo publique'">
+                <span class="material-symbols-outlined text-[16px]" th:text="${galleryFlags.get(asset.id)} ? 'visibility' : 'visibility_off'">visibility</span>
+              </button>
+            </form>
+            <form th:action="@{/admin/medias/{id}/supprimer(id=${asset.id})}" method="post"
+                  onsubmit="return confirm('Supprimer définitivement cette image ? Si c\'est une photo du fonds d\'origine, elle disparaîtra de tout le site.')">
+              <button th:if="${usageCounts.get(asset.id)} == 0" type="submit" class="p-1.5 rounded-lg bg-surface-canvas border border-border-subtle text-on-surface-variant hover:bg-[#FEF3F2] hover:text-[#D92D20] transition-colors" title="Supprimer">
+                <span class="material-symbols-outlined text-[16px]">delete</span>
+              </button>
+              <span th:if="${usageCounts.get(asset.id)} > 0" class="p-1.5 rounded-lg bg-surface-slate border border-dashed border-border-subtle opacity-40 cursor-not-allowed" title="Utilisée par une page active : retirez-la d'abord">
+                <span class="material-symbols-outlined text-[16px]">block</span>
+              </span>
+            </form>
+          </div>
+          <!-- Reprendre le cadrage d'une photo déjà ajoutée : ouvre une fenêtre,
+               la carte garde sa hauteur. -->
+          <button type="button" aria-haspopup="dialog"
+                  class="mt-space-xs inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary hover:underline"
+                  th:attr="data-slot-open=${'media-modal-' + asset.id}">
+            <span class="material-symbols-outlined text-[16px]">crop</span>Recadrer
+          </button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Fenêtres de recadrage, hors des cartes pour ne pas gêner le glisser-déposer. -->
+    <th:block th:each="asset : ${mediaAssets}" th:unless="${asset.featured and asset.inGallery}">
+      <dialog class="slot-modal" th:id="${'media-modal-' + asset.id}"
+              th:attr="aria-labelledby=${'media-modal-title-' + asset.id}">
+        <div class="slot-modal__inner">
+          <header class="slot-modal__head">
+            <div class="min-w-0 flex-1">
+              <p class="font-label-sm text-label-sm uppercase tracking-wider text-secondary"
+                 th:text="'Réf : IMG-' + ${asset.id} + ' · ' + ${categoryLabels.get(asset.id)}">Réf</p>
+              <h2 class="text-xl font-extrabold text-primary tracking-tight truncate"
+                  th:id="${'media-modal-title-' + asset.id}" th:text="${asset.originalFileName}">fichier.webp</h2>
+            </div>
+            <button type="button" class="slot-modal__close" data-slot-close aria-label="Fermer">
+              <span class="material-symbols-outlined">close</span>
+            </button>
+          </header>
+          <section class="slot-modal__panel" data-slot-panel="cadrage">
+            <form method="post" class="slot-modal__grid"
+                  th:action="@{/admin/medias/{id}/cadrage(id=${asset.id})}">
+              <div th:replace="~{fragments/admin-cropper :: rect('4 / 3', '', @{${assetUrls.get(asset.id)}}, ${asset.cropFocusX}, ${asset.cropFocusY}, ${asset.cropZoom})}"></div>
+              <div class="slot-modal__side">
+                <p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Le cadre reprend le format des vignettes de la galerie publique.
+                  Déplacez l'image et ajustez le zoom, puis enregistrez.
+                </p>
+                <p class="font-body-sm text-body-sm text-on-surface-variant" th:text="${asset.altText}">Texte alternatif</p>
+                <button type="submit" class="slot-modal__submit bg-primary-container hover:bg-primary text-on-primary">
+                  <span class="material-symbols-outlined text-[18px]">check</span>
+                  <span>Enregistrer le cadrage</span>
+                </button>
+              </div>
+            </form>
+          </section>
+          <footer class="slot-modal__foot">
+            <button type="button" data-slot-close
+                    class="ml-auto py-2 px-space-md rounded-lg border border-border-subtle bg-surface-card hover:bg-surface-slate font-label-md text-label-md text-on-surface transition-colors">
+              Fermer
+            </button>
+          </footer>
+        </div>
+      </dialog>
+    </th:block>
+    <link href="/assets/css/admin-slot-modal.css" rel="stylesheet"/>
+    <script defer src="/assets/js/admin-slot-modal.js"></script>
+
+    <div id="media-more" class="mt-space-md text-center" th:if="${mediaAssets.size()} > 10">
+      <button type="button" id="media-more-btn" class="inline-flex items-center gap-space-xs bg-surface-card border border-border-subtle hover:bg-surface-slate text-on-surface font-label-md text-label-md py-2.5 px-space-lg rounded-lg transition-all">
+        <span class="material-symbols-outlined text-[18px]">expand_more</span>
+        <span id="media-more-label">Voir la suite</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Conformité -->
+  <div class="mt-space-xl p-space-md rounded-2xl bg-surface-card border border-border-subtle/50 flex items-start gap-space-sm">
+    <span class="material-symbols-outlined text-primary">shield</span>
+    <div>
+      <p class="font-bold text-on-surface">Protocole Droit à l'Image &amp; Port d'Insignes</p>
+      <p class="font-body-sm text-body-sm text-on-surface-variant">Toute image publiée doit faire l'objet d'une décharge écrite de l'agent concerné, conformément aux dispositions CNAPS L612-20 et au code de déontologie de la sécurité privée.</p>
+    </div>
+  </div>
+
+</div>
+</div>
+</main>
+</div>
+<script th:inline="javascript">
+  (function () {
+    var grid = document.getElementById('media-grid');
+    if (!grid) return;
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.media-card'));
+    var search = document.getElementById('media-search');
+    var sort = document.getElementById('media-sort');
+    var filters = document.getElementById('media-filters');
+    var moreWrap = document.getElementById('media-more');
+    var moreBtn = document.getElementById('media-more-btn');
+    var moreLabel = document.getElementById('media-more-label');
+    var activeFilter = 'all';
+    var PAGE = 10;
+    var revealed = false;
+
+    function matching() {
+      var term = (search.value || '').toLowerCase().trim();
+      return cards.filter(function (card) {
+        var matchesFilter = activeFilter === 'all' || card.dataset.category === activeFilter;
+        var matchesSearch = !term || card.dataset.search.indexOf(term) !== -1;
+        return matchesFilter && matchesSearch;
+      });
+    }
+
+    function render() {
+      var matched = matching();
+      var shown = revealed ? matched : matched.slice(0, PAGE);
+      var shownSet = new Set(shown);
+      cards.forEach(function (card) {
+        card.style.display = shownSet.has(card) ? '' : 'none';
+      });
+      if (moreWrap) {
+        var remaining = matched.length - shown.length;
+        moreWrap.style.display = remaining > 0 ? '' : 'none';
+        if (moreLabel) moreLabel.textContent = 'Voir la suite (' + remaining + ')';
+      }
+    }
+
+    search.addEventListener('input', function () {
+      revealed = false;
+      render();
+    });
+
+    filters.addEventListener('click', function (e) {
+      var btn = e.target.closest('.media-chip');
+      if (!btn) return;
+      activeFilter = btn.dataset.filter;
+      filters.querySelectorAll('.media-chip').forEach(function (c) {
+        c.classList.remove('is-active', 'bg-primary-container', 'text-on-primary');
+        c.classList.add('bg-surface-card', 'border', 'border-border-subtle', 'text-on-surface-variant');
+      });
+      btn.classList.add('is-active', 'bg-primary-container', 'text-on-primary');
+      btn.classList.remove('bg-surface-card', 'border', 'border-border-subtle', 'text-on-surface-variant');
+      revealed = false;
+      render();
+    });
+
+    sort.addEventListener('change', function () {
+      cards = cards.slice().sort(function (a, b) {
+        if (sort.value === 'name') return a.dataset.file.localeCompare(b.dataset.file);
+        if (sort.value === 'size') return Number(b.dataset.size) - Number(a.dataset.size);
+        return Number(b.dataset.id) - Number(a.dataset.id);
+      });
+      cards.forEach(function (card) { grid.appendChild(card); });
+      revealed = false;
+      render();
+    });
+
+    if (moreBtn) {
+      moreBtn.addEventListener('click', function () {
+        revealed = true;
+        render();
+      });
+    }
+
+    render();
+
+    /* ---------------------------------------------------------------------
+       Photos mises en avant : glisser-déposer
+       --------------------------------------------------------------------- */
+    var featuredZone = document.getElementById('featured-zone');
+    var featuredCountEl = document.getElementById('featured-count');
+    if (featuredZone) {
+      var maxFeatured = Number(featuredZone.dataset.max || 10);
+      var csrfMeta = document.querySelector('meta[name="_csrf"]');
+      var csrfHeaderMeta = document.querySelector('meta[name="_csrf_header"]');
+
+      var post = function (url) {
+        var headers = {};
+        if (csrfMeta && csrfHeaderMeta) headers[csrfHeaderMeta.content] = csrfMeta.content;
+        return fetch(url, { method: 'POST', headers: headers });
+      };
+
+      var featuredCount = function () {
+        return featuredZone.querySelectorAll('.media-card').length;
+      };
+
+      // Emplacements fixes : chaque .featured-slot contient soit une carte, soit
+      // son encart « Emplacement vide ». Retirer une carte laisse l'emplacement vide.
+      var slots = Array.prototype.slice.call(featuredZone.querySelectorAll('.featured-slot'));
+
+      var updatePlaceholder = function () {
+        slots.forEach(function (slot) {
+          var empty = slot.querySelector('.featured-empty');
+          if (empty) empty.classList.toggle('hidden', !!slot.querySelector('.media-card'));
+        });
+        if (featuredCountEl) featuredCountEl.textContent = '(' + featuredCount() + '/' + maxFeatured + ')';
+      };
+
+      var backToLibrary = function (card) {
+        grid.insertBefore(card, grid.firstChild);
+        if (cards.indexOf(card) < 0) cards.push(card);
+      };
+
+      var enableDrag = function (card) {
+        card.setAttribute('draggable', 'true');
+        card.addEventListener('dragstart', function (e) {
+          e.dataTransfer.setData('text/plain', card.dataset.id);
+          e.dataTransfer.effectAllowed = 'move';
+          card.classList.add('is-dragging');
+        });
+        card.addEventListener('dragend', function () {
+          card.classList.remove('is-dragging');
+        });
+      };
+
+      Array.prototype.slice.call(document.querySelectorAll('.media-card')).forEach(enableDrag);
+
+      slots.forEach(function (slot) {
+        slot.addEventListener('dragover', function (e) {
+          e.preventDefault();
+          slot.classList.add('is-dragover');
+        });
+        slot.addEventListener('dragleave', function (e) {
+          if (!slot.contains(e.relatedTarget)) slot.classList.remove('is-dragover');
+        });
+        slot.addEventListener('drop', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          slot.classList.remove('is-dragover');
+          var id = e.dataTransfer.getData('text/plain');
+          var card = document.querySelector('.media-card[data-id="' + id + '"]');
+          if (!card) return;
+          var fromSlot = card.closest('.featured-slot');
+          if (fromSlot === slot) return;
+
+          // Emplacement occupé : échange si la photo venait d'un autre emplacement,
+          // sinon l'ancienne repart dans « Toutes les photos ».
+          var occupant = slot.querySelector('.media-card');
+          if (occupant) {
+            if (fromSlot) fromSlot.appendChild(occupant); else backToLibrary(occupant);
+          }
+          slot.appendChild(card);
+          cards = cards.filter(function (c) { return c !== card; });
+          updatePlaceholder();
+          render();
+
+          post('/admin/medias/vedette/emplacement?id=' + encodeURIComponent(id) + '&slot=' + slot.dataset.slot)
+            .then(function (resp) {
+              if (!resp.ok) {
+                alert('Impossible de placer cette photo dans cet emplacement.');
+                window.location.reload();
+              }
+            });
+        });
+      });
+
+      grid.addEventListener('dragover', function (e) { e.preventDefault(); });
+      grid.addEventListener('drop', function (e) {
+        e.preventDefault();
+        var id = e.dataTransfer.getData('text/plain');
+        var card = document.querySelector('.media-card[data-id="' + id + '"]');
+        if (!card || !featuredZone.contains(card)) return;
+        backToLibrary(card);
+        updatePlaceholder();
+        post('/admin/medias/' + id + '/retirer-vedette');
+        render();
+      });
+
+      featuredZone.addEventListener('click', function (e) {
+        var btn = e.target.closest('.featured-remove');
+        if (!btn) return;
+        var card = btn.closest('.media-card');
+        if (!card) return;
+        var id = card.dataset.id;
+        backToLibrary(card);
+        updatePlaceholder();
+        post('/admin/medias/' + id + '/retirer-vedette');
+        render();
+      });
+
+      updatePlaceholder();
+    }
+  })();
+</script>
+</body>
+</html>

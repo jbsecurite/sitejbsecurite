@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!--
+  Cadre de prévisualisation rectangulaire, à insérer DANS le formulaire
+  d'ajout : il récupère de lui-même l'<input type="file"> du formulaire et
+  ajoute les trois champs cropFocusX / cropFocusY / cropZoom.
+
+  ratio  : format exact de la vignette publique, ex. '3 / 2' ou '3 / 4'
+  hint   : phrase d'invite affichée tant qu'aucun fichier n'est choisi
+  src    : image déjà en place (null pour un simple ajout)
+  focusX, focusY, zoom : cadrage courant (50, 50, 1 par défaut)
+-->
+<div th:fragment="rect(ratio, hint, src, focusX, focusY, zoom)" class="rcrop" data-rcrop>
+  <p class="rcrop__label">Cadrage de la photo</p>
+  <div class="rcrop__frame" th:classappend="${src == null} ? 'is-empty' : ''"
+       th:with="srcIsVideo=${src != null and src.matches('(?i).*\.(mp4|mov|webm)$')}"
+       th:style="'aspect-ratio:' + ${ratio}" data-rcrop-frame>
+    <img th:src="${srcIsVideo} ? null : ${src}" alt="Aperçu du cadrage" data-rcrop-image/>
+    <!-- Vidéo de la galerie : même cadrage que pour une photo. -->
+    <video th:src="${srcIsVideo} ? ${src} + '#t=0.1' : null" th:hidden="${!srcIsVideo}"
+           muted playsinline preload="metadata" data-rcrop-video></video>
+    <span class="rcrop__empty" th:text="${hint}">Choisissez un fichier pour régler le cadrage.</span>
+    <span class="rcrop__guides" aria-hidden="true"></span>
+  </div>
+  <p class="rcrop__hint">
+    Faites glisser l'image dans le cadre pour choisir ce qui sera visible sur le site.
+  </p>
+  <!-- La ligne passe au besoin sur deux lignes : les cartes de section sont
+       étroites et le curseur ne doit jamais déborder hors de la carte. -->
+  <div class="rcrop__row">
+    <span class="rcrop__label">Zoom</span>
+    <input class="rcrop__range" type="range" name="cropZoom" step="0.02"
+           th:min="${minZoom}" th:max="${maxZoom}" th:value="${zoom}" data-rcrop-zoom/>
+    <button type="button" class="rcrop__reset" data-rcrop-reset>Recentrer</button>
+  </div>
+  <input type="hidden" name="cropFocusX" th:value="${focusX}" data-rcrop-x/>
+  <input type="hidden" name="cropFocusY" th:value="${focusY}" data-rcrop-y/>
+</div>
+
+</body>
+</html>

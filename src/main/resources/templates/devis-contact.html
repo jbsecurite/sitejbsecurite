@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base th:if="${previewMode}" href="/">
+  <title>Devis &amp; contact – JB Sécurité</title>
+  <meta name="description" content="Demandez un devis de sécurité privée gratuit sous 2h. Astreinte 24/7 au 07 62 10 74 18, intervention en Hauts-de-France et Île-de-France.">
+  <th:block th:replace="~{fragments/head-assets :: assets}"></th:block>
+</head>
+<body>
+  <a href="#contenu" class="sr-only">Aller au contenu</a>
+
+  <div class="progress" aria-hidden="true"></div>
+
+  <th:block th:replace="~{fragments/header :: header}"></th:block>
+
+  <main class="main" id="contenu">
+    <section class="ribbon">
+      <div class="container ribbon__inner" style="min-height:30px"></div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="page-intro" style="padding:2.5rem 0">
+      <div class="container" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.5rem">
+        <div class="mw-3xl stack-xs">
+          <h1 class="display c-navy" data-words="0.2"><th:block th:text="${t.introTitle}">Demande de Devis Personnalisé</th:block> <span class="hl-blue" th:text="${t.introHighlight}">&amp; Contact Rapide</span></h1>
+          <p class="lead c-muted mw-2xl" data-reveal data-delay="0.5" th:text="${t.introLead}">Sécurisation de sites sensibles, gardiennage d'infrastructures ou filtrage événementiel. Évaluation technique immédiate avec engagement de réponse garantie sous 2h ouvrées.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulaire en 3 étapes -->
+    <section class="container" style="padding-top:2.5rem;padding-bottom:2.5rem" id="formulaire">
+      <div class="grid gap-xl lg-12 items-start" data-wizard>
+        <div class="span-8 wizard" data-reveal>
+          <div data-wizard-body>
+            <div class="stepper">
+              <div class="stepper__item is-current">
+                <span class="stepper__dot"><span class="stepper__n">1</span><span class="mi">check</span></span>
+                <span class="stepper__text"><span class="label-sm upper c-navy">Type de Mission</span><span class="small c-muted">Prestation ciblée</span></span>
+              </div>
+              <span class="stepper__bar"><span></span></span>
+              <div class="stepper__item">
+                <span class="stepper__dot"><span class="stepper__n">2</span><span class="mi">check</span></span>
+                <span class="stepper__text"><span class="label-sm upper c-navy">Période &amp; Cadre</span><span class="small c-muted">Dates et volume</span></span>
+              </div>
+              <span class="stepper__bar"><span></span></span>
+              <div class="stepper__item">
+                <span class="stepper__dot"><span class="stepper__n">3</span><span class="mi">check</span></span>
+                <span class="stepper__text"><span class="label-sm upper c-navy">Coordonnées</span><span class="small c-muted">Transmission</span></span>
+              </div>
+            </div>
+
+            <form th:action="@{/devis}" method="post">
+              <!-- Champ piège anti-robots : invisible pour les visiteurs. -->
+              <div style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden" aria-hidden="true">
+                <label>Site web <input type="text" name="site_web" tabindex="-1" autocomplete="off"></label>
+              </div>
+              <!-- Étape 1 -->
+              <div class="wstep stack-lg">
+                <div>
+                  <h2 class="h3 c-navy">1. Nature de l'Intervention ou Surveillance</h2>
+                  <p class="small c-muted">Sélectionnez la catégorie principale correspondant à votre cahier des charges opérationnel.</p>
+                </div>
+                <div class="choices" data-stagger="0.07" data-delay="0.3">
+                  <label class="choice">
+                    <input class="sr-only" type="radio" name="mission" value="gardiennage" data-label="Gardiennage &amp; Surveillance" checked>
+                    <span class="mi c-blue" style="margin-bottom:.25rem">shield</span>
+                    <span class="title fw-700 c-navy" style="padding-right:1.5rem">Gardiennage &amp; Surveillance</span>
+                    <span class="small c-muted mt-xs">Sites industriels, entrepôts logistiques, bureaux et chantiers sensibles.</span>
+                    <span class="choice__check"><span class="mi mi-14">check</span></span>
+                  </label>
+                  <label class="choice">
+                    <input class="sr-only" type="radio" name="mission" value="evenementiel" data-label="Sécurité Événementielle">
+                    <span class="mi c-blue" style="margin-bottom:.25rem">festival</span>
+                    <span class="title fw-700 c-navy" style="padding-right:1.5rem">Sécurité Événementielle &amp; Soirée</span>
+                    <span class="small c-muted mt-xs">Festivals, soirées privées, inaugurations, filtrage et gestion de flux foule.</span>
+                    <span class="choice__check"><span class="mi mi-14">check</span></span>
+                  </label>
+                  <label class="choice">
+                    <input class="sr-only" type="radio" name="mission" value="maitre_chien" data-label="Maître-Chien Cynophile">
+                    <span class="mi c-blue" style="margin-bottom:.25rem">pets</span>
+                    <span class="title fw-700 c-navy" style="padding-right:1.5rem">Binôme Cynophile / Maître-Chien</span>
+                    <span class="small c-muted mt-xs">Dissuasion renforcée, rondes périmétriques étendues et sites isolés.</span>
+                    <span class="choice__check"><span class="mi mi-14">check</span></span>
+                  </label>
+                  <label class="choice">
+                    <input class="sr-only" type="radio" name="mission" value="controle_acces" data-label="Contrôle d'Accès &amp; Filtrage">
+                    <span class="mi c-blue" style="margin-bottom:.25rem">badge</span>
+                    <span class="title fw-700 c-navy" style="padding-right:1.5rem">Contrôle d'Accès &amp; Filtrage</span>
+                    <span class="small c-muted mt-xs">Accueil VIP, palpations de sécurité, contrôle de badges et loges techniques.</span>
+                    <span class="choice__check"><span class="mi mi-14">check</span></span>
+                  </label>
+                </div>
+                <div class="wizard__nav wizard__nav--end">
+                  <button type="button" class="btn btn--blue" data-go="2">Poursuivre vers l'Échéancier<span class="mi mi-16 mi-arrow">arrow_forward</span></button>
+                </div>
+              </div>
+
+              <!-- Étape 2 -->
+              <div class="wstep stack-lg" hidden>
+                <div>
+                  <h2 class="h3 c-navy">2. Cadre d'Engagement &amp; Localisation</h2>
+                  <p class="small c-muted">Précisez l'urgence de déploiement et l'effectif prévisionnel d'agents.</p>
+                </div>
+                <div class="choices choices--3">
+                  <label class="choice">
+                    <input class="sr-only" type="radio" name="urgence" value="urgence_24h" data-label="Intervention Immédiate (&lt;24h)">
+                    <span class="row gap-xs label-sm upper c-red" style="margin-bottom:.25rem"><span class="mi mi-14">bolt</span>Intervention Immédiate</span>
+                    <span class="title fw-700 c-navy">Moins de 24h</span>
+                    <span class="small c-muted mt-xs">Poste d'astreinte alerté en priorité instantanée.</span>
+                    <span class="choice__check"><span class="mi mi-14">check</span></span>
+                  </label>
+                  <label class="choice">
+                    <input class="sr-only" type="radio" name="urgence" value="ponctuel" data-label="Mission Ponctuelle" checked>
+                    <span class="row gap-xs label-sm upper c-blue" style="margin-bottom:.25rem"><span class="mi mi-14">event</span>Mission Ponctuelle</span>
+                    <span class="title fw-700 c-navy">Date programmée</span>
+                    <span class="small c-muted mt-xs">Événement, relève temporaire ou chantier.</span>
+                    <span class="choice__check"><span class="mi mi-14">check</span></span>
+                  </label>
+                  <label class="choice">
+                    <input class="sr-only" type="radio" name="urgence" value="contrat_annuel" data-label="Contrat Cadre / Annuel">
+                    <span class="row gap-xs label-sm upper c-green" style="margin-bottom:.25rem"><span class="mi mi-14">autorenew</span>Contrat Cadre</span>
+                    <span class="title fw-700 c-navy">Longue Durée</span>
+                    <span class="small c-muted mt-xs">Surveillance continue, rondes régulières et astreinte.</span>
+                    <span class="choice__check"><span class="mi mi-14">check</span></span>
+                  </label>
+                </div>
+                <div class="form-grid form-grid--2">
+                  <div>
+                    <label class="field-label" for="zone">Zone Géographique de la Mission *</label>
+                    <select id="zone" name="zone" class="field">
+                      <option value="Amiens Métropole">Amiens Métropole (Somme - 80)</option>
+                      <option value="Hauts-de-France">Hauts-de-France (Somme, Oise, Aisne, Pas-de-Calais, Nord)</option>
+                      <option value="Île-de-France">Région Île-de-France (Paris &amp; Couronnes)</option>
+                      <option value="Autre secteur">Autre Secteur (Mission Spécifique)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label" for="effectif">Effectif Estimé (Nombre d'agents) *</label>
+                    <select id="effectif" name="effectif" class="field">
+                      <option value="1 agent">1 agent (Surveillance standard)</option>
+                      <option value="2 à 4 agents" selected>2 à 4 agents (Dispositif équipe standard)</option>
+                      <option value="5 à 10 agents">5 à 10 agents (Événement moyen / site complexe)</option>
+                      <option value="+10 agents">+10 agents (Dispositif complet avec chef de poste)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-grid form-grid--2">
+                  <div><label class="field-label" for="date_debut">Date de Début Souhaitée *</label><input id="date_debut" name="date_debut" type="date" class="field" data-min-today required></div>
+                  <div><label class="field-label" for="date_fin">Date de Fin Souhaitée *</label><input id="date_fin" name="date_fin" type="date" class="field" data-min-today data-min-from="date_debut" required></div>
+                </div>
+                <div class="form-grid form-grid--2">
+                  <div><label class="field-label" for="heure_debut">Heure de Début *</label><input id="heure_debut" name="heure_debut" type="time" class="field" required></div>
+                  <div><label class="field-label" for="heure_fin">Heure de Fin *</label><input id="heure_fin" name="heure_fin" type="time" class="field" required></div>
+                </div>
+                <div class="wizard__nav">
+                  <button type="button" class="btn btn--slate" data-go="1"><span class="mi mi-16">arrow_back</span>Retour</button>
+                  <button type="button" class="btn btn--blue" data-go="3">Finaliser avec vos Coordonnées<span class="mi mi-16 mi-arrow">arrow_forward</span></button>
+                </div>
+              </div>
+
+              <!-- Étape 3 -->
+              <div class="wstep stack-lg" hidden>
+                <div>
+                  <h2 class="h3 c-navy">3. Vos Coordonnées Directes</h2>
+                  <p class="small c-muted">L'offre chiffrée et la documentation d'agrément vous seront adressées à cette adresse.</p>
+                </div>
+                <div class="form-grid form-grid--2">
+                  <div><label class="field-label" for="client_nom">Nom &amp; Prénom *</label><input id="client_nom" name="nom" class="field" placeholder="Ex: Jean Dupont" required></div>
+                  <div><label class="field-label" for="client_societe">Société ou Organisation (optionnel)</label><input id="client_societe" name="societe" class="field" placeholder="Ex: Logistique SAS, Mairie, Particulier..."></div>
+                </div>
+                <div class="form-grid form-grid--2">
+                  <div><label class="field-label" for="client_tel">Numéro de Téléphone Direct *</label><input id="client_tel" name="telephone" type="tel" class="field" placeholder="Ex: 06 12 34 56 78" required></div>
+                  <div><label class="field-label" for="client_email">Adresse Courriel *</label><input id="client_email" name="email" type="email" class="field" placeholder="Ex: contact@entreprise.fr" required></div>
+                </div>
+                <div><label class="field-label" for="client_details">Besoins Spécifiques &amp; Consignes Particulières</label><textarea id="client_details" name="details" rows="4" class="field" placeholder="Précisez le contexte (accès parking, palpation, présence de chien, rondes ponctuelles, public attendu...)"></textarea></div>
+                <label class="check check--boxed"><input type="checkbox" name="consentement_rgpd" required>J'accepte que les informations saisies soient exploitées par JB Sécurité pour l'établissement de la cotation conformément aux obligations de discrétion professionnelle et de protection des données (RGPD). Devis gratuit et sans engagement.</label>
+                <div class="wizard__nav wizard__nav--stack">
+                  <button type="button" class="btn btn--slate" data-go="2"><span class="mi mi-16">arrow_back</span>Retour</button>
+                  <button type="submit" class="btn btn--blue" style="padding:1rem 2.5rem">
+                    <span class="btn__label row"><span class="mi mi-18">send</span>Transmettre la Demande Officielle</span>
+                    <span class="btn__loading"><span class="spinner"></span>Transmission en cours…</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <div class="wizard__success stack-md" data-wizard-success hidden role="status">
+            <div class="wizard__success-icon"><span class="mi mi--fill mi-48">check_circle</span></div>
+            <h2 class="h3 c-navy">Demande enregistrée au Poste Central</h2>
+            <p class="c-muted mw-xl mx-auto">Votre dossier technique a été indexé. Notre coordinateur opérationnel prépare votre chiffrage sur-mesure sous 2h ouvrées. Pour les urgences immédiates, contactez le <a href="tel:+33762107418" th:href="${urgentPhoneHref}" class="fw-700 c-blue" th:text="${t.urgentPhone}">07 62 10 74 18</a>.</p>
+            <button type="button" class="btn btn--slate" data-wizard-reset><span class="mi mi-16">refresh</span>Nouvelle demande</button>
+          </div>
+        </div>
+
+        <!-- Colonne latérale -->
+        <div class="span-4 aside-sticky stack-lg">
+          <div class="summary stack-md" data-reveal="left">
+            <div class="row between">
+              <span class="label-sm upper c-gold">Récapitulatif Dossier</span>
+              <span class="summary__state" style="display:none"><span class="live live--gold" data-sum="state-dot"></span><span data-sum="state">En cours</span></span>
+            </div>
+            <dl class="stack-sm" style="margin:0">
+              <div class="summary__row"><dt>Pôle :</dt><dd data-sum="mission">Gardiennage &amp; Surveillance</dd></div>
+              <div class="summary__row"><dt>Régime :</dt><dd data-sum="urgence">Mission Ponctuelle</dd></div>
+              <div class="summary__row"><dt>Secteur :</dt><dd data-sum="zone">Amiens Métropole</dd></div>
+              <div class="summary__row"><dt>Ressources :</dt><dd data-sum="effectif">2 à 4 agents</dd></div>
+            </dl>
+            <div class="summary__progress"><span data-sum="progress"></span></div>
+            <p class="summary__note row gap-xs label-sm" data-sum="note" style="display:none"><span class="mi mi-14 c-gold" data-sum="note-icon">bolt</span><span data-sum="note-text">Priorité assignée automatiquement selon votre sélection.</span></p>
+          </div>
+
+          <div class="card card--pad stack-md" data-reveal="left" data-delay="0.1">
+            <div class="row" style="gap:.5rem">
+              <span class="icon-box icon-box--sm icon-box--round c-blue" style="background:rgba(45,74,221,.1)"><span class="mi">support_agent</span></span>
+              <div><h3 class="title fw-700 c-navy">Astreinte &amp; Permanence</h3><p class="small c-muted">Ligne directe coordination</p></div>
+            </div>
+            <div class="stack-sm">
+              <a href="tel:+33762107418" th:href="${urgentPhoneHref}" class="contact-tile"><span class="mi c-red">call</span><span><span class="label-sm upper c-muted" style="display:block">Téléphone d'Urgence (24/7)</span><span class="h4 fw-800 c-navy" th:text="${t.urgentPhone}">07 62 10 74 18</span></span></a>
+              <a href="tel:+33980265590" th:href="${standardPhoneHref}" class="contact-tile"><span class="mi c-blue">call</span><span><span class="label-sm upper c-muted" style="display:block">Ligne Standard</span><span class="label-lg c-navy" th:text="${t.standardPhone}">09 80 26 55 90</span></span></a>
+              <a href="https://wa.me/33786747759" th:href="${whatsappHref}" target="_blank" rel="noopener" class="contact-tile"><span class="mi c-blue">chat</span><span><span class="label-sm upper c-muted" style="display:block">WhatsApp</span><span class="label-lg c-navy" th:text="${t.whatsappPhone}">07 86 74 77 59</span></span></a>
+              <a href="mailto:contact@jbsecurite.fr" th:href="${emailHref}" class="contact-tile"><span class="mi c-blue">mail</span><span><span class="label-sm upper c-muted" style="display:block">Courriel Professionnel</span><span class="label-lg c-navy" th:text="${t.email}">contact@jbsecurite.fr</span></span></a>
+              <div class="contact-tile"><span class="mi c-muted">location_on</span><span><span class="label-sm upper c-muted" style="display:block">Base Opérationnelle</span><span class="small c-navy" th:text="${t.address}">53 avenue de l'Europe, Bureau 4 bis, 80080 Amiens</span></span></div>
+            </div>
+          </div>
+
+          <div class="card card--pad stack-sm" data-reveal="left" data-delay="0.2">
+            <h4 class="label-sm upper c-muted" th:text="${t.guaranteesTitle}">Garanties &amp; Conformité</h4>
+            <ul class="small stack-xs" data-stagger="0.08" data-delay="0.3">
+              <li class="row gap-xs"><span class="mi mi--fill mi-16 c-green">verified</span><th:block th:text="${t.guarantee1}">Agrément CNAPS N° AUT-080-2123-10-29-20240955140</th:block></li>
+              <li class="row gap-xs"><span class="mi mi--fill mi-16 c-green">verified</span><th:block th:text="${t.guarantee2}">Cartes Professionnelles CQP/APS à jour</th:block></li>
+              <li class="row gap-xs"><span class="mi mi--fill mi-16 c-green">verified</span><th:block th:text="${t.guarantee3}">Assurance RC Pro Sécurité Privée</th:block></li>
+              <li class="row gap-xs"><span class="mi mi--fill mi-16 c-green">verified</span><th:block th:text="${t.guarantee4}">Devis gratuit sous 2h et sans engagement</th:block></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zone d'intervention -->
+    <section class="section bg-card" id="zone" style="margin:1.5rem 0">
+      <div class="container">
+        <div class="mw-2xl mb-xl" data-reveal>
+          <span class="eyebrow" th:text="${t.zoneEyebrow}">Rayonnement Territorial</span>
+          <h2 class="h2 c-navy mt-xs" th:text="${t.zoneTitle}">Zone d'Intervention Rapide</h2>
+          <p class="c-muted mt-sm" th:text="${t.zoneLead}">Depuis notre siège opérationnel basé à Amiens, nos patrouilles et équipes d'astreinte rayonnent sur l'ensemble des Hauts-de-France et assurent des missions régulières en Île-de-France.</p>
+        </div>
+        <div class="grid lg-12 items-stretch">
+          <div class="span-7 zone-map" data-reveal="right">
+            <div class="row wrap between relative">
+              <span class="pill pill--navy pill--lg">Poste de Commandement Amiens</span>
+              <span class="pill bg-card c-navy" style="text-transform:none;letter-spacing:0;font-weight:600">Déploiement Hauts-de-France / IdF</span>
+            </div>
+            <svg class="radar" viewBox="0 0 400 320" role="img" aria-label="Carte de la zone d'intervention autour d'Amiens" data-observe>
+              <defs>
+                <radialGradient id="sweep" cx="0" cy="0" r="1"><stop offset="0%" stop-color="#4b65f7" stop-opacity=".45"/><stop offset="100%" stop-color="#4b65f7" stop-opacity="0"/></radialGradient>
+              </defs>
+              <clipPath id="mapclip"><rect width="400" height="320" rx="8"/></clipPath>
+              <g class="radar__map" clip-path="url(#mapclip)">
+                <image href="assets/images/carte-zone-intervention.webp" x="0" y="0" width="400" height="320"/>
+              </g>
+              <text class="radar__credit" x="396" y="316" text-anchor="end">© OpenStreetMap</text>
+              <circle class="radar__ring" cx="157" cy="140" r="60"/>
+              <circle class="radar__ring" cx="157" cy="140" r="110"/>
+              <circle class="radar__ring" cx="157" cy="140" r="160"/>
+              <path class="radar__sweep" d="M157 140 L327 140 A170 170 0 0 0 304 55 Z" fill="url(#sweep)"/>
+              <line class="radar__line" data-city="abbeville" x1="157" y1="140" x2="108.2" y2="105.3" pathLength="1" style="transition-delay:.6s"/>
+              <line class="radar__line" data-city="arras" x1="157" y1="140" x2="207.9" y2="74.7" pathLength="1" style="transition-delay:.7s"/>
+              <line class="radar__line" data-city="lille" x1="157" y1="140" x2="237.4" y2="18.6" pathLength="1" style="transition-delay:.8s"/>
+              <line class="radar__line" data-city="saint-quentin" x1="157" y1="140" x2="261.7" y2="147.8" pathLength="1" style="transition-delay:.9s"/>
+              <line class="radar__line" data-city="beauvais" x1="157" y1="140" x2="134.3" y2="215.8" pathLength="1" style="transition-delay:1s"/>
+              <line class="radar__line" data-city="compiegne" x1="157" y1="140" x2="213" y2="217.7" pathLength="1" style="transition-delay:1.1s"/>
+              <line class="radar__line" data-city="roissy" x1="157" y1="140" x2="183.6" y2="283.6" pathLength="1" style="transition-delay:1.2s"/>
+              <line class="radar__line" data-city="paris" x1="157" y1="140" x2="163" y2="308.3" pathLength="1" style="transition-delay:1.3s"/>
+              <g class="radar__city" data-city="abbeville" style="transition-delay:1s"><circle cx="108.2" cy="105.3" r="5"/><text x="117.2" y="109.3">Abbeville</text></g>
+              <g class="radar__city" data-city="arras" style="transition-delay:1.1s"><circle cx="207.9" cy="74.7" r="5"/><text x="216.9" y="78.7">Arras</text></g>
+              <g class="radar__city" data-city="lille" style="transition-delay:1.2s"><circle cx="237.4" cy="18.6" r="5"/><text x="246.4" y="22.6">Lille</text></g>
+              <g class="radar__city" data-city="saint-quentin" style="transition-delay:1.3s"><circle cx="261.7" cy="147.8" r="5"/><text x="270.7" y="151.8" text-anchor="start">St-Quentin</text></g>
+              <g class="radar__city" data-city="beauvais" style="transition-delay:1.4s"><circle cx="134.3" cy="215.8" r="5"/><text x="143.3" y="219.8">Beauvais</text></g>
+              <g class="radar__city" data-city="compiegne" style="transition-delay:1.5s"><circle cx="213" cy="217.7" r="5"/><text x="222.0" y="221.7">Compiègne</text></g>
+              <g class="radar__city" data-city="roissy" style="transition-delay:1.6s"><circle cx="183.6" cy="283.6" r="5"/><text x="192.6" y="287.6">Roissy-CDG</text></g>
+              <g class="radar__city" data-city="paris" style="transition-delay:1.7s"><circle cx="163" cy="308.3" r="5"/><text x="172.0" y="312.3">Paris</text></g>
+              <circle class="radar__ripple" cx="157" cy="140" r="10" fill="#d92d20"/>
+              <circle cx="157" cy="140" r="8" fill="#d92d20" stroke="#fff" stroke-width="2"/>
+              <text class="radar__hq-label" x="139" y="126">AMIENS</text>
+            </svg>
+            <div class="zone-map__legend relative">
+              <h4 class="title fw-700 c-navy" th:text="${t.zoneLegendTitle}">Rayon d'action immédiat</h4>
+              <p class="small c-muted mt-xs" th:text="${t.zoneLegendText}">Amiens, Beauvais, Compiègne, Abbeville, Saint-Quentin, Arras, Lille, Roissy-CDG et première couronne parisienne.</p>
+            </div>
+          </div>
+          <div class="span-5 card card--pad col between" style="border:1px solid rgba(216,222,233,.6)" data-reveal="left" data-delay="0.15">
+            <div class="stack-md">
+              <div class="row between"><span class="label-sm upper c-blue">Agents en Situation Réelle</span><span class="row gap-xs label-sm c-green">Contrôle continu</span></div>
+              <div class="zoom relative" style="height:300px;border-radius:8px">
+                <img class="cover cover-top" src="assets/images/agents-nuit-rue.webp" alt="Deux agents JB Sécurité en poste de nuit devant un établissement" th:src="${contactAgentsImage.url}" th:alt="${contactAgentsImage.altText}" th:classappend="${contactAgentsImage.cropStyle != defaultCropStyle} ? 'is-framed'" th:style="${contactAgentsImage.cropStyle != defaultCropStyle} ? ${contactAgentsImage.cropStyle}" loading="lazy">
+                <div style="position:absolute;inset:0;display:flex;align-items:flex-end;padding:1rem;background:linear-gradient(to top,rgba(13,27,62,.8),transparent 60%)"><span class="label fw-700 c-white" th:text="${t.zonePhotoCaption}">Agents JB Sécurité en poste filtrage &amp; surveillance</span></div>
+              </div>
+              <p class="small c-muted" th:text="${t.zoneSideText}">Nos agents sont équipés de tenues réglementaires homologuées, de systèmes de communication sécurisés et de matériels de ronde avec rapports informatisés.</p>
+            </div>
+            <a href="tel:+33762107418" th:href="${urgentPhoneHref}" class="btn btn--slate btn--block mt-md" th:text="${t.zoneCta}">Mobiliser une patrouille maintenant</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section container" id="faq">
+      <div class="mw-3xl mb-xl" data-reveal>
+        <span class="eyebrow" th:text="${t.faqEyebrow}">Questions Fréquentes &amp; Cadre Légal</span>
+        <h2 class="h2 c-navy mt-xs" th:text="${t.faqTitle}">Tout Savoir sur nos Prestations</h2>
+        <p class="c-muted mt-sm" th:text="${t.faqLead}">La sécurité privée est soumise à une réglementation rigoureuse du Code de la Sécurité Intérieure (CSI). Voici les réponses transparentes à vos interrogations opérationnelles.</p>
+      </div>
+      <div class="grid md-2 items-start" data-accordion="single" data-stagger="0.1">
+        <div class="faq-item acc is-open">
+          <button type="button" class="acc__btn">
+            <span class="row gap-xs c-blue"><span class="mi mi-18">timer</span><span class="label-sm upper" th:text="${t.faq1Tag}">Délai d'intervention</span></span>
+            <span class="row between" style="gap:1rem;align-items:flex-start"><span class="h4 c-navy" th:text="${t.faq1Question}">En combien de temps pouvez-vous déployer des agents ?</span><span class="acc__chev"><span class="mi acc__icon acc__icon--chev">expand_more</span></span></span>
+          </button>
+          <div class="acc__panel"><div><p class="small c-muted" style="padding:0 1.5rem 1.5rem" th:text="${t.faq1Answer}">Pour les situations d'urgence (effraction, panne de système d'alarme, sinistre, alerte intrusion), notre service d'astreinte est capable de positionner un agent ou un binôme cynophile en moins de 2 heures sur la zone d'Amiens et ses environs. Pour les événements planifiés, nous recommandons une notification sous 48 à 72 heures.</p></div></div>
+        </div>
+        <div class="faq-item acc">
+          <button type="button" class="acc__btn">
+            <span class="row gap-xs c-blue"><span class="mi mi-18">policy</span><span class="label-sm upper" th:text="${t.faq2Tag}">Réglementation CNAPS</span></span>
+            <span class="row between" style="gap:1rem;align-items:flex-start"><span class="h4 c-navy" th:text="${t.faq2Question}">Vos agents disposent-ils tous d'un agrément officiel ?</span><span class="acc__chev"><span class="mi acc__icon acc__icon--chev">expand_more</span></span></span>
+          </button>
+          <div class="acc__panel"><div><p class="small c-muted" style="padding:0 1.5rem 1.5rem" th:text="${t.faq2Answer}">Absolument. Chaque intervenant JB Sécurité détient obligatoirement une carte professionnelle délivrée par le CNAPS en cours de validité (CQP-APS, Agent Cynophile, ou diplôme SSIAP pour la sécurité incendie). Nous tenons nos registres et numéros d'agrément à disposition de vos services de contrôle.</p></div></div>
+        </div>
+        <div class="faq-item acc">
+          <button type="button" class="acc__btn">
+            <span class="row gap-xs c-blue"><span class="mi mi-18">payments</span><span class="label-sm upper" th:text="${t.faq3Tag}">Tarification &amp; Devis</span></span>
+            <span class="row between" style="gap:1rem;align-items:flex-start"><span class="h4 c-navy" th:text="${t.faq3Question}">Comment est calculé le tarif horaire d'une prestation ?</span><span class="acc__chev"><span class="mi acc__icon acc__icon--chev">expand_more</span></span></span>
+          </button>
+          <div class="acc__panel"><div><p class="small c-muted" style="padding:0 1.5rem 1.5rem" th:text="${t.faq3Answer}">Nos devis sont strictement transparents et conformes à la convention collective nationale des entreprises de prévention et de sécurité. Le coût dépend de la qualification requise (agent de surveillance, maître-chien, chef d'équipe), des horaires (jour, nuit, dimanche, jours fériés) et de la durée de l'engagement.</p></div></div>
+        </div>
+        <div class="faq-item acc">
+          <button type="button" class="acc__btn">
+            <span class="row gap-xs c-blue"><span class="mi mi-18">lock</span><span class="label-sm upper" th:text="${t.faq4Tag}">Discrétion &amp; Confidentialité</span></span>
+            <span class="row between" style="gap:1rem;align-items:flex-start"><span class="h4 c-navy" th:text="${t.faq4Question}">Quelles garanties de confidentialité offrez-vous ?</span><span class="acc__chev"><span class="mi acc__icon acc__icon--chev">expand_more</span></span></span>
+          </button>
+          <div class="acc__panel"><div><p class="small c-muted" style="padding:0 1.5rem 1.5rem" th:text="${t.faq4Answer}">Tous nos contrats intègrent une clause de confidentialité stricte. Les plans de vos locaux, codes d'accès, rapports de main courante et protocoles internes demeurent strictement confidentiels et sont archivés conformément au RGPD.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Appel direct -->
+    <section class="bg-slate" style="padding:2.5rem 0;margin-bottom:1.5rem">
+      <div class="container">
+        <div class="cta-box" data-reveal>
+          <div class="glow" style="right:-5rem;bottom:-5rem;width:16rem;height:16rem;background:rgba(217,45,32,.2)" aria-hidden="true"></div>
+          <div class="relative stack-xs mw-xl">
+            <span class="row gap-xs c-gold label-sm upper"><span class="mi mi-14">notifications_active</span><th:block th:text="${t.ctaKicker}">Besoin d'un déploiement dans l'heure ?</th:block></span>
+            <h3 class="h3" th:text="${t.ctaTitle}">Ne perdez pas de temps avec un formulaire.</h3>
+            <p class="c-sch" th:text="${t.ctaText}">Contactez immédiatement le poste de coordination opérationnelle pour une sécurisation sans délai de votre périmètre.</p>
+          </div>
+          <div class="relative row wrap gap-md">
+            <a href="tel:+33762107418" th:href="${urgentPhoneHref}" class="btn btn--red" style="padding:1rem 2.5rem;font-weight:700"><span class="mi mi-20">phone_in_talk</span><th:block th:text="${t.urgentPhone}">07 62 10 74 18</th:block></a>
+            <a href="mailto:contact@jbsecurite.fr" th:href="${emailHref}" class="btn btn--white" style="padding:1rem 1.5rem;font-weight:700"><span class="mi mi-18">mail</span><th:block th:text="${t.email}">contact@jbsecurite.fr</th:block></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pied de page -->
+  <th:block th:replace="~{fragments/footer :: footer}"></th:block>
+</body>
+</html>

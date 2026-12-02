@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/admin-head :: head('Partenaires – JB Sécurité')}"></head>
+<body class="bg-surface-canvas font-body-md text-body-md text-on-surface antialiased">
+<div th:replace="~{fragments/admin-sidebar :: sidebar(${activeKey})}"></div>
+<div class="pl-72">
+<div th:replace="~{fragments/admin-cms-topbar :: cmsTopbar}"></div>
+<main class="relative pt-16 bg-surface-canvas min-h-screen">
+<div class="px-margin-mobile md:px-margin py-space-xl">
+<div class="max-w-7xl mx-auto">
+
+  <div th:if="${error}" class="mb-space-md p-space-sm rounded-lg bg-[#FEF3F2] border border-[#D92D20]/30 flex items-center gap-2 text-[#D92D20] font-label-md text-label-md">
+    <span class="material-symbols-outlined text-[18px]">error</span>
+    <span th:text="${error}">Erreur</span>
+  </div>
+  <div th:if="${success}" class="mb-space-md p-space-sm rounded-lg bg-surface-slate border border-border-subtle flex items-center gap-2 text-certified-green font-label-md text-label-md">
+    <span class="material-symbols-outlined text-[18px]">check_circle</span>
+    <span th:text="${success}">Succès</span>
+  </div>
+
+  <!-- En-tête -->
+  <div class="mb-space-lg flex items-start justify-between flex-wrap gap-space-md">
+    <div>
+      <a class="inline-flex items-center gap-space-xs text-on-surface-variant hover:text-secondary transition-colors font-label-md text-label-md" href="/admin/medias">
+        <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+        <span>Retour à la médiathèque</span>
+      </a>
+      <h1 class="mt-space-xs text-3xl text-primary font-extrabold tracking-tight">Partenaires</h1>
+      <p class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">« Ils nous font confiance » – bandeau défilant</p>
+      <p class="mt-space-xs font-body-sm text-body-sm text-on-surface-variant max-w-2xl">
+        Les logos ajoutés ici défilent en pastilles rondes juste avant le pied de page de l'accueil.
+        Le cadrage rond est un recadrage d'affichage : le fichier téléversé n'est jamais retouché,
+        vous pouvez le réajuster autant de fois que vous le souhaitez.
+      </p>
+    </div>
+    <a href="/index.html#partenaires" target="_blank" class="inline-flex items-center gap-space-xs bg-surface-card border border-border-subtle hover:bg-surface-slate text-on-surface font-label-md text-label-md py-2.5 px-space-md rounded-lg transition-all">
+      <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+      <span>Voir sur le site</span>
+    </a>
+  </div>
+
+  <style>
+    .slot-input{width:100%;padding:0.55rem 0.8rem;background:#F8FAFD;border:1px solid #D8DEE9;border-radius:0.75rem;font-size:13px;color:#161b2c}
+    .slot-input:focus{outline:none;background:#fff;border-color:#2d4add;box-shadow:0 0 0 3px rgba(45,74,221,.12)}
+    /* Pastille de cadrage : le logo est déplaçable à la souris, la zone ronde est le cadre final. */
+    .crop{position:relative;width:200px;height:200px;border-radius:50%;overflow:hidden;background:#fff;
+          border:1px solid #D8DEE9;box-shadow:0 2px 8px rgba(13,27,62,.08);cursor:grab;touch-action:none;flex:none}
+    .crop:active{cursor:grabbing}
+    .crop img{width:100%;height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none;padding:6px}
+    .crop__hint{position:absolute;inset:auto 0 0 0;padding:.25rem;text-align:center;font-size:11px;
+                background:rgba(13,27,62,.6);color:#fff;pointer-events:none}
+    .crop--empty img{display:none}
+    .crop__empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+                 font-size:12px;color:#7784ad;text-align:center;padding:1rem}
+    .crop:not(.crop--empty) .crop__empty{display:none}
+    .crop-range{width:100%;accent-color:#2d4add}
+  </style>
+
+  <div class="grid gap-space-lg" style="grid-template-columns: minmax(360px, 460px) 1fr;">
+
+    <!-- Ajouter un partenaire -->
+    <section class="bg-surface-card rounded-2xl shadow-md border border-border-subtle/50 p-space-md">
+      <h2 class="font-bold text-on-surface flex items-center gap-2">
+        <span class="material-symbols-outlined text-secondary">add_circle</span>
+        <span>Ajouter un partenaire</span>
+      </h2>
+
+      <!-- th:action (et non action) : c'est lui qui déclenche l'ajout automatique
+           du jeton CSRF caché par Thymeleaf, sans quoi l'envoi est rejeté en 403. -->
+      <form method="post" enctype="multipart/form-data" th:action="@{/admin/medias/partenaires/ajouter}"
+            class="mt-space-md space-y-space-sm" data-cropper>
+        <div>
+          <label class="block font-label-sm text-label-sm mb-1" for="partner-name">Nom du partenaire *</label>
+          <input class="slot-input" id="partner-name" type="text" name="name" maxlength="120" placeholder="MOON Nightclub Amiens" required=""/>
+        </div>
+        <div>
+          <label class="block font-label-sm text-label-sm mb-1" for="partner-site">Site internet (facultatif)</label>
+          <input class="slot-input" id="partner-site" type="url" name="websiteUrl" maxlength="300" placeholder="https://exemple.fr"/>
+        </div>
+        <div>
+          <label class="block font-label-sm text-label-sm mb-1" for="partner-logo">Logo *</label>
+          <input class="slot-input" id="partner-logo" type="file" name="file" data-crop-file
+                 accept="image/jpeg,image/png,image/webp,image/gif" required=""/>
+          <p class="mt-1 font-label-sm text-label-sm text-outline">
+            JPEG, PNG, WEBP ou GIF – <span th:text="${maxSizeMb}">8</span> Mo maximum.
+          </p>
+        </div>
+
+        <!-- Cadrage rond -->
+        <div class="pt-space-sm border-t border-border-subtle">
+          <p class="font-label-sm text-label-sm text-outline uppercase tracking-wider mb-space-sm">Cadrage rond</p>
+          <div class="flex items-start gap-space-md flex-wrap">
+            <div class="crop crop--empty" data-crop-zone>
+              <img alt="" data-crop-image/>
+              <span class="crop__empty">Choisissez un logo pour prévisualiser la pastille ronde</span>
+              <span class="crop__hint">Glissez pour déplacer</span>
+            </div>
+            <div class="flex-1 min-w-[160px] space-y-space-sm">
+              <label class="block font-label-sm text-label-sm">
+                Zoom
+                <input class="crop-range" type="range" name="zoom" data-crop-zoom
+                       th:min="${minZoom}" th:max="${maxZoom}" step="0.02" value="1"/>
+              </label>
+              <label class="block font-label-sm text-label-sm">
+                Horizontal
+                <input class="crop-range" type="range" name="offsetX" data-crop-x
+                       th:min="${minOffset}" th:max="${maxOffset}" step="0.5" value="0"/>
+              </label>
+              <label class="block font-label-sm text-label-sm">
+                Vertical
+                <input class="crop-range" type="range" name="offsetY" data-crop-y
+                       th:min="${minOffset}" th:max="${maxOffset}" step="0.5" value="0"/>
+              </label>
+              <button type="button" data-crop-reset
+                      class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px]">restart_alt</span>
+                <span>Recentrer</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full bg-secondary hover:bg-secondary-container text-on-secondary font-label-md text-label-md py-2.5 px-space-md rounded-lg transition-all flex items-center justify-center gap-1">
+          <span class="material-symbols-outlined text-[18px]">save</span>
+          <span>Ajouter le partenaire</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Partenaires existants -->
+    <section>
+      <div class="flex items-baseline justify-between mb-space-sm">
+        <h2 class="font-bold text-on-surface">Partenaires affichés</h2>
+        <span class="font-label-sm text-label-sm text-outline"
+              th:text="${#lists.size(partners)} + ' partenaire(s)'">0 partenaire(s)</span>
+      </div>
+
+      <p th:if="${#lists.isEmpty(partners)}" class="p-space-md rounded-2xl bg-surface-card border border-border-subtle/50 font-body-sm text-body-sm text-on-surface-variant">
+        Aucun partenaire pour le moment. La section « Ils nous font confiance » n'apparaît pas encore
+        sur la page d'accueil : elle s'affichera dès le premier partenaire ajouté.
+      </p>
+
+      <div class="grid gap-space-md" style="grid-template-columns: repeat(auto-fill, minmax(300px,1fr));">
+        <article th:each="partner : ${partners}" class="bg-surface-card rounded-2xl shadow-md border border-border-subtle/50 p-space-md flex flex-col gap-space-sm">
+          <div class="flex items-start gap-space-sm">
+            <div class="crop" style="width:96px;height:96px;cursor:default">
+              <img th:src="${partner.logoUrl}" th:alt="${partner.altText}" th:style="${partner.logoStyle}"/>
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="font-bold text-on-surface truncate" th:text="${partner.name}">Partenaire</p>
+              <a th:if="${partner.hasWebsite()}" th:href="${partner.websiteUrl}" target="_blank" rel="noopener"
+                 class="font-label-sm text-label-sm text-secondary hover:underline break-all" th:text="${partner.websiteUrl}">site</a>
+              <p th:unless="${partner.hasWebsite()}" class="font-label-sm text-label-sm text-outline">Pas de site renseigné</p>
+            </div>
+          </div>
+
+          <details class="border-t border-border-subtle pt-space-sm">
+            <summary class="font-label-sm text-label-sm text-secondary cursor-pointer select-none">Modifier le nom, le site ou le cadrage</summary>
+            <form method="post" class="mt-space-sm space-y-space-sm" data-cropper
+                  th:action="@{/admin/medias/partenaires/{id}/modifier(id=${partner.id})}">
+              <input class="slot-input" type="text" name="name" maxlength="120" th:value="${partner.name}" required=""/>
+              <input class="slot-input" type="url" name="websiteUrl" maxlength="300" placeholder="https://exemple.fr" th:value="${partner.websiteUrl}"/>
+              <div class="flex items-start gap-space-sm flex-wrap">
+                <div class="crop" style="width:140px;height:140px" data-crop-zone>
+                  <img th:src="${partner.logoUrl}" th:alt="${partner.altText}" th:style="${partner.logoStyle}" data-crop-image/>
+                  <span class="crop__empty">—</span>
+                  <span class="crop__hint">Glissez pour déplacer</span>
+                </div>
+                <div class="flex-1 min-w-[140px] space-y-1">
+                  <label class="block font-label-sm text-label-sm">Zoom
+                    <input class="crop-range" type="range" name="zoom" data-crop-zoom
+                           th:min="${minZoom}" th:max="${maxZoom}" step="0.02" th:value="${partner.zoom}"/>
+                  </label>
+                  <label class="block font-label-sm text-label-sm">Horizontal
+                    <input class="crop-range" type="range" name="offsetX" data-crop-x
+                           th:min="${minOffset}" th:max="${maxOffset}" step="0.5" th:value="${partner.offsetX}"/>
+                  </label>
+                  <label class="block font-label-sm text-label-sm">Vertical
+                    <input class="crop-range" type="range" name="offsetY" data-crop-y
+                           th:min="${minOffset}" th:max="${maxOffset}" step="0.5" th:value="${partner.offsetY}"/>
+                  </label>
+                  <button type="button" data-crop-reset
+                          class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[16px]">restart_alt</span>
+                    <span>Recentrer</span>
+                  </button>
+                </div>
+              </div>
+              <button type="submit" class="bg-primary-container hover:bg-primary text-on-primary font-label-sm text-label-sm py-2 px-space-md rounded-lg transition-all flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px]">check</span>
+                <span>Enregistrer</span>
+              </button>
+            </form>
+          </details>
+
+          <form method="post" class="mt-auto"
+                th:action="@{/admin/medias/partenaires/{id}/supprimer(id=${partner.id})}"
+                onsubmit="return confirm('Supprimer définitivement ce partenaire du bandeau ?')">
+            <button type="submit" class="font-label-sm text-label-sm text-on-surface-variant hover:text-[#D92D20] transition-colors flex items-center gap-1">
+              <span class="material-symbols-outlined text-[16px]">delete</span>
+              <span>Supprimer ce partenaire</span>
+            </button>
+          </form>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    /* Cadrage rond : les trois curseurs (zoom, horizontal, vertical) SONT les champs
+       envoyés au serveur ; le glisser-déposer sur la pastille ne fait que les piloter.
+       Rien n'est appliqué au fichier : seule une transformation CSS est enregistrée. */
+    (function () {
+      var MAX_OFFSET = 50;
+
+      function initCropper(form) {
+        var zone = form.querySelector('[data-crop-zone]');
+        var image = form.querySelector('[data-crop-image]');
+        var zoom = form.querySelector('[data-crop-zoom]');
+        var offsetX = form.querySelector('[data-crop-x]');
+        var offsetY = form.querySelector('[data-crop-y]');
+        var fileInput = form.querySelector('[data-crop-file]');
+        var reset = form.querySelector('[data-crop-reset]');
+        if (!zone || !image || !zoom || !offsetX || !offsetY) { return; }
+
+        function clamp(value) { return Math.max(-MAX_OFFSET, Math.min(MAX_OFFSET, value)); }
+
+        function apply() {
+          image.style.transform = 'translate(' + offsetX.value + '%, ' + offsetY.value + '%) scale(' + zoom.value + ')';
+        }
+
+        [zoom, offsetX, offsetY].forEach(function (input) {
+          input.addEventListener('input', apply);
+        });
+
+        if (reset) {
+          reset.addEventListener('click', function () {
+            zoom.value = '1';
+            offsetX.value = '0';
+            offsetY.value = '0';
+            apply();
+          });
+        }
+
+        if (fileInput) {
+          fileInput.addEventListener('change', function () {
+            var file = fileInput.files && fileInput.files[0];
+            if (!file) {
+              zone.classList.add('crop--empty');
+              return;
+            }
+            if (image.dataset.objectUrl) { URL.revokeObjectURL(image.dataset.objectUrl); }
+            var url = URL.createObjectURL(file);
+            image.dataset.objectUrl = url;
+            image.src = url;
+            zone.classList.remove('crop--empty');
+            apply();
+          });
+        }
+
+        // Glisser-déposer : 1 px parcouru = 1/largeur de la pastille en pourcentage.
+        var dragging = false;
+        var startX = 0;
+        var startY = 0;
+        var baseX = 0;
+        var baseY = 0;
+
+        zone.addEventListener('pointerdown', function (event) {
+          if (zone.classList.contains('crop--empty') || zone.style.cursor === 'default') { return; }
+          dragging = true;
+          startX = event.clientX;
+          startY = event.clientY;
+          baseX = parseFloat(offsetX.value) || 0;
+          baseY = parseFloat(offsetY.value) || 0;
+          zone.setPointerCapture(event.pointerId);
+        });
+
+        zone.addEventListener('pointermove', function (event) {
+          if (!dragging) { return; }
+          var rect = zone.getBoundingClientRect();
+          offsetX.value = clamp(baseX + (event.clientX - startX) / rect.width * 100).toFixed(1);
+          offsetY.value = clamp(baseY + (event.clientY - startY) / rect.height * 100).toFixed(1);
+          apply();
+        });
+
+        ['pointerup', 'pointercancel'].forEach(function (type) {
+          zone.addEventListener(type, function () { dragging = false; });
+        });
+
+        apply();
+      }
+
+      document.querySelectorAll('[data-cropper]').forEach(initCropper);
+    })();
+  </script>
+
+</div>
+</div>
+</main>
+</div>
+</body>
+</html>

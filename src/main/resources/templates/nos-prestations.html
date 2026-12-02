@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base th:if="${previewMode}" href="/">
+  <title>Nos prestations – JB Sécurité</title>
+  <meta name="description" content="Sécurité événementielle, gardiennage, maître-chien, filtrage de nuit et protection VIP : les prestations de JB Sécurité, agréée CNAPS.">
+  <th:block th:replace="~{fragments/head-assets :: assets}"></th:block>
+</head>
+<body>
+  <a href="#contenu" class="sr-only">Aller au contenu</a>
+
+  <div class="progress" aria-hidden="true"></div>
+
+  <th:block th:replace="~{fragments/header :: header}"></th:block>
+
+  <!-- Les textes viennent de l'Éditeur Front-End (onglet « Nos Prestations »). -->
+  <main class="main" id="contenu">
+    <section class="ribbon">
+      <div class="container ribbon__inner">
+        <div class="ribbon__group c-sch">
+          <strong class="c-white label-sm upper" th:text="${t.ribbonTitle}">Dispositif Opérationnel Actif</strong>
+          <span class="hide-until-md c-navy-muted">|</span>
+          <span class="hide-until-md label-sm" th:text="${t.ribbonText}">Habilitation Préfectorale &amp; CNAPS Art. L612-14 CSI</span>
+        </div>
+        <div class="ribbon__group hide-until-sm c-variant label-sm">
+          <span class="row gap-xs"><span class="mi mi-14 c-blue-fixed">verified</span><th:block th:text="${t.ribbonBadge}">Agents Certifiés CQP-APS / SSIAP / Cynophile</th:block></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="page-intro">
+      <div class="container page-intro__inner">
+        <div class="stack-sm mw-3xl">
+          <h1 class="h2 h1-alt c-navy" data-words="0.15"><th:block th:text="${t.introTitle}">Nos Solutions de</th:block> <span class="hl-blue" th:text="${t.introHighlight}">Sécurité Intégrale</span></h1>
+          <p class="lead c-muted" data-reveal data-delay="0.4" th:text="${t.introLead}">Dispositifs humains et cynophiles conformes aux standards stricts du CNAPS.</p>
+        </div>
+        <div class="quick-box" data-reveal="left" data-delay="0.3">
+          <div class="row between"><span class="label-sm upper c-muted" th:text="${t.quickLabel}">Cellule Devis</span></div>
+          <a href="tel:+33980265590" class="h4 c-navy" th:href="${quickPhoneHref}" th:text="${t.quickPhone}">09 80 26 55 90</a>
+          <p class="small c-muted" th:text="${t.quickText}">Permanence technique &amp; régulation opérationnelle 24/7</p>
+          <a href="#demande-audit" class="btn btn--blue mt-xs" style="padding:.5rem 1rem;font-size:12px" th:text="${t.quickCta}">Demande d'Étude &amp; Tarification</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Barre de filtres -->
+    <section class="filterbar" data-filters>
+      <div class="container filterbar__inner">
+        <div class="filters" role="tablist" aria-label="Filtrer les prestations">
+          <span class="filters__pill" aria-hidden="true"></span>
+          <button type="button" class="filter is-active" role="tab" data-filter="all">Tous les Domaines</button>
+          <button type="button" class="filter" role="tab" data-filter="gardiennage">Surveillance &amp; Gardiennage</button>
+          <button type="button" class="filter" role="tab" data-filter="evenementiel">Événementiel &amp; Nuit</button>
+          <button type="button" class="filter" role="tab" data-filter="cynophile">Pôle Cynophile</button>
+          <button type="button" class="filter" role="tab" data-filter="protection">Protection &amp; Accès</button>
+        </div>
+        <div class="row hide-until-lg label-sm c-muted nowrap"><span data-filter-count>5 Prestations Habilitées</span></div>
+      </div>
+    </section>
+
+    <!-- Prestations -->
+    <section class="container" style="padding-top:2.5rem;padding-bottom:2.5rem">
+      <div class="pgrid" data-filter-grid data-stagger="0.08">
+        <article class="pcard" data-category="evenementiel">
+          <div class="grid gap-xl lg-12 items-center">
+            <div class="span-7 stack-md">
+              <div class="row wrap"><span class="label-sm upper c-muted" th:text="${t.p1Eyebrow}">Festivals, Salons, Soirées Privées</span></div>
+              <h2 class="h3 c-navy" th:text="${t.p1Title}">Sécurité Événementielle &amp; Gestion de Foule</h2>
+              <p class="c-muted" th:text="${t.p1Text}">Protection intégrale de vos rassemblements publics et privés.</p>
+              <div class="grid gap-md sm-2">
+                <div class="tile stack-xs"><div class="row title fw-700 c-navy"><span class="mi mi-18 c-blue">groups</span><th:block th:text="${t.p1Item1Title}">Filtrage &amp; Palpation</th:block></div><p class="small c-muted" th:text="${t.p1Item1Text}">Inspection visuelle des bagages.</p></div>
+                <div class="tile stack-xs"><div class="row title fw-700 c-navy"><span class="mi mi-18 c-blue">crisis_alert</span><th:block th:text="${t.p1Item2Title}">Gestion des Incidents</th:block></div><p class="small c-muted" th:text="${t.p1Item2Text}">Isolement immédiat des perturbateurs.</p></div>
+              </div>
+              <div class="row wrap gap-md label">
+                <span class="row gap-xs"><span class="mi mi-16 c-green">check_circle</span><th:block th:text="${t.p1Check1}">Badges CNAPS visibles &amp; gilets d'identification</th:block></span>
+                <span class="row gap-xs"><span class="mi mi-16 c-green">check_circle</span><th:block th:text="${t.p1Check2}">Briefing tactique avant événement</th:block></span>
+              </div>
+            </div>
+            <div class="span-5 pcard__feature zoom">
+              <div class="pcard__feature-img"><img class="cover" src="assets/images/equipe-evenement-barnum.webp" alt="Équipe JB Sécurité sous un barnum lors d'un événement de plein air" th:src="${prestaEvenementielImage.url}" th:alt="${prestaEvenementielImage.altText}" th:classappend="${prestaEvenementielImage.cropStyle != defaultCropStyle} ? 'is-framed'" th:style="${prestaEvenementielImage.cropStyle != defaultCropStyle} ? ${prestaEvenementielImage.cropStyle}" loading="lazy"></div>
+              <div class="pcard__feature-bar"><span th:text="${t.p1BarLeft}">Dispositif Extérieur &amp; Barriérage</span><span class="c-blue-fixed" th:text="${t.p1BarRight}">Maintien de l'Ordre Privé</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="pcard pcard--half" data-category="gardiennage">
+          <div class="stack-md">
+            <div class="pcard__head"><span class="mi c-blue">domain_verification</span></div>
+            <h2 class="h3 c-navy" th:text="${t.p2Title}">Gardiennage &amp; Surveillance Fixe</h2>
+            <p class="c-muted" th:text="${t.p2Text}">Sécurisation permanente des sites sensibles.</p>
+            <div class="stack-sm">
+              <div class="iconrow"><span class="mi">location_searching</span><div><strong th:text="${t.p2Item1Title}">Rondes de surveillance pointées</strong><span th:text="${t.p2Item1Text}">Pointeaux NFC géolocalisés horodatés.</span></div></div>
+              <div class="iconrow"><span class="mi">notification_important</span><div><strong th:text="${t.p2Item2Title}">Levée de doute &amp; Télésurveillance</strong><span th:text="${t.p2Item2Text}">Intervention sur déclenchement d'alarme 24/7.</span></div></div>
+              <div class="iconrow"><span class="mi">fire_extinguisher</span><div><strong th:text="${t.p2Item3Title}">Sécurité Incendie SSIAP</strong><span th:text="${t.p2Item3Text}">Vérification technique des organes de secours.</span></div></div>
+            </div>
+          </div>
+          <div class="pcard__foot"><span class="label-sm upper c-muted" th:text="${t.p2Foot}">Postes fixes de jour &amp; nuit</span><a href="#demande-audit" class="link-arrow label"><th:block th:text="${t.p2Link}">Devis Site Fixe</th:block><span class="mi mi-14">arrow_forward</span></a></div>
+        </article>
+
+        <article class="pcard pcard--half" data-category="cynophile">
+          <div class="stack-md">
+            <div class="pcard__head"><span class="mi c-blue">pets</span></div>
+            <h2 class="h3 c-navy" th:text="${t.p3Title}">Sécurité Cynophile (Maître-Chien)</h2>
+            <p class="c-muted" th:text="${t.p3Text}">Le binôme conducteur et chien constitue le moyen dissuasif le plus efficace.</p>
+            <div class="pcard__split">
+              <div class="pcard__thumb zoom"><img class="cover cover-top" style="object-fit:contain;background:var(--slate)" src="assets/images/maitre-chien.webp" alt="Agent maître-chien JB Sécurité avec son chien muselé" th:src="${prestaCynophileImage.url}" th:alt="${prestaCynophileImage.altText}" th:classappend="${prestaCynophileImage.cropStyle != defaultCropStyle} ? 'is-framed'" th:style="'object-fit:contain;background:var(--slate)' + (${prestaCynophileImage.cropStyle != defaultCropStyle} ? ';' + ${prestaCynophileImage.cropStyle} : '')" loading="lazy"></div>
+              <div class="stack-sm">
+                <div class="minibox"><strong th:text="${t.p3Item1Title}">Dissuasion Supérieure</strong><span th:text="${t.p3Item1Text}">Capacité olfactive et auditive décuplée.</span></div>
+                <div class="minibox"><strong th:text="${t.p3Item2Title}">Carnet Vétérinaire à Jour</strong><span th:text="${t.p3Item2Text}">Chiens vaccinés, assurés, déclarés au CNAPS.</span></div>
+                <div class="minibox"><strong th:text="${t.p3Item3Title}">Cadre Légal Strict</strong><span th:text="${t.p3Item3Text}">Muselière réglementaire.</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="pcard__foot"><span class="label-sm upper c-muted" th:text="${t.p3Foot}">Agrément Cynophile Spécifique</span><a href="#demande-audit" class="link-arrow label"><th:block th:text="${t.p3Link}">Réserver un Binôme</th:block><span class="mi mi-14">arrow_forward</span></a></div>
+        </article>
+
+        <article class="pcard pcard--half" data-category="evenementiel">
+          <div class="stack-md">
+            <div class="pcard__head"><span class="mi c-blue">badge</span></div>
+            <h2 class="h3 c-navy" th:text="${t.p4Title}">Filtrage, Nuit &amp; Établissements de Loisirs</h2>
+            <p class="c-muted" th:text="${t.p4Text}">Gestion des files d'attente, contrôle des accréditations.</p>
+            <div class="pcard__split">
+              <div class="pcard__thumb zoom"><img class="cover" style="object-position:center 20%" src="assets/images/mission-23.webp" alt="Binôme JB Sécurité en poste à l'entrée d'un établissement de nuit" th:src="${prestaFiltrageImage.url}" th:alt="${prestaFiltrageImage.altText}" th:classappend="${prestaFiltrageImage.cropStyle != defaultCropStyle} ? 'is-framed'" th:style="${prestaFiltrageImage.cropStyle != defaultCropStyle} ? ${prestaFiltrageImage.cropStyle} : 'object-position:center 20%'" loading="lazy"></div>
+              <div class="stack-sm w-full">
+                <div class="iconrow"><span class="mi">how_to_reg</span><div><strong th:text="${t.p4Item1Title}">Vérification de Pièces &amp; Billetterie</strong><span th:text="${t.p4Item1Text}">Contrôle strict des titres d'accès.</span></div></div>
+                <div class="iconrow"><span class="mi">no_drinks</span><div><strong th:text="${t.p4Item2Title}">Prévention des Conflits &amp; Ébriété</strong><span th:text="${t.p4Item2Text}">Désamorçage verbal calme et méthodique.</span></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="pcard__foot"><span class="label-sm upper c-muted" th:text="${t.p4Foot}">Service Nuit &amp; Weekend</span><a href="#demande-audit" class="link-arrow label"><th:block th:text="${t.p4Link}">Dispositif Nuit</th:block><span class="mi mi-14">arrow_forward</span></a></div>
+        </article>
+
+        <article class="pcard pcard--half" data-category="protection">
+          <div class="stack-md">
+            <div class="pcard__head"><span class="mi c-blue">directions_car</span></div>
+            <h2 class="h3 c-navy" th:text="${t.p5Title}">Chauffeur de Sécurité &amp; Accompagnement VIP</h2>
+            <p class="c-muted" th:text="${t.p5Text}">Transport discret et protection rapprochée.</p>
+            <div class="pcard__split">
+              <div class="pcard__thumb zoom"><img class="cover" src="assets/images/vip-van-artiste.webp" alt="Agent JB Sécurité en accompagnement d'artiste" th:src="${prestaVipImage.url}" th:alt="${prestaVipImage.altText}" th:classappend="${prestaVipImage.cropStyle != defaultCropStyle} ? 'is-framed'" th:style="${prestaVipImage.cropStyle != defaultCropStyle} ? ${prestaVipImage.cropStyle}" loading="lazy"></div>
+              <div class="stack-sm w-full">
+                <div class="minibox"><strong th:text="${t.p5Item1Title}">Conduite Défensive &amp; Antifilature</strong><span th:text="${t.p5Item1Text}">Chauffeurs entraînés à la conduite sécuritaire.</span></div>
+                <div class="minibox"><strong th:text="${t.p5Item2Title}">Discrétion &amp; Secret Professionnel</strong><span th:text="${t.p5Item2Text}">Protocole d'escorte personnalisé.</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="pcard__foot"><span class="label-sm upper c-muted" th:text="${t.p5Foot}">Véhicules &amp; Berlines Disponibles</span><a href="#demande-audit" class="link-arrow label"><th:block th:text="${t.p5Link}">Étude Protection VIP</th:block><span class="mi mi-14">arrow_forward</span></a></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Méthodologie -->
+    <section class="section bg-card" id="methodologie">
+      <div class="container">
+        <div class="section-head--center" data-reveal>
+          <span class="pill pill--slate" th:text="${t.methodPill}">Protocole d'Exécution Qualité</span>
+          <h2 class="h2 c-navy" th:text="${t.methodTitle}">Méthodologie Opérationnelle en 4 Étapes</h2>
+          <p class="c-muted" th:text="${t.methodLead}">Chaque mission confiée à JB Sécurité respecte un processus rigoureux.</p>
+        </div>
+        <div class="steps">
+          <div class="steps__line" data-reveal="line" aria-hidden="true"></div>
+          <div class="grid md-2 lg-4" data-stagger="0.25">
+            <div class="step lift stack-sm">
+              <div class="row between"><span class="step__num">01</span><span class="step__icon"><span class="mi">troubleshoot</span></span></div>
+              <h3 class="title fw-700 c-navy" th:text="${t.step1Title}">Audit &amp; Diagnostic de Vulnérabilité</h3>
+              <p class="small c-muted" th:text="${t.step1Text}">Reconnaissance sur site.</p>
+            </div>
+            <div class="step lift stack-sm">
+              <div class="row between"><span class="step__num">02</span><span class="step__icon"><span class="mi">assignment_turned_in</span></span></div>
+              <h3 class="title fw-700 c-navy" th:text="${t.step2Title}">Plan de Sécurisation &amp; Consignes</h3>
+              <p class="small c-muted" th:text="${t.step2Text}">Rédaction des consignes de poste.</p>
+            </div>
+            <div class="step lift stack-sm">
+              <div class="row between"><span class="step__num">03</span><span class="step__icon"><span class="mi">radar</span></span></div>
+              <h3 class="title fw-700 c-navy" th:text="${t.step3Title}">Déploiement &amp; Contrôle PC 24/7</h3>
+              <p class="small c-muted" th:text="${t.step3Text}">Prise de poste avec contrôle d'émargement.</p>
+            </div>
+            <div class="step lift stack-sm">
+              <div class="row between"><span class="step__num">04</span><span class="step__icon"><span class="mi">description</span></span></div>
+              <h3 class="title fw-700 c-navy" th:text="${t.step4Title}">Main Courante &amp; Restitution</h3>
+              <p class="small c-muted" th:text="${t.step4Text}">Rapports d'incident digitalisés.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Matrice des habilitations -->
+    <section class="section container" id="habilitations">
+      <div class="section-head" data-reveal style="margin-bottom:1.5rem">
+        <div>
+          <span class="pill pill--slate" th:text="${t.habPill}">Spécifications &amp; Conformité</span>
+          <h2 class="h3 c-navy mt-xs" th:text="${t.habTitle}">Matrice Technique des Habilitations</h2>
+        </div>
+        <p class="label-sm c-muted mw-md" th:text="${t.habNote}">Tous les agents disposent d'une carte professionnelle délivrée par le CNAPS en cours de validité.</p>
+      </div>
+      <div class="table-wrap" data-reveal>
+        <table class="table">
+          <thead>
+            <tr><th>Domaine de Prestation</th><th>Qualification Requise</th><th>Dotation Matérielle Standard</th><th>Délai de Mobilisation</th><th class="right">Disponibilité</th></tr>
+          </thead>
+          <tbody data-stagger="0.1" data-delay="0.2" data-stagger-type="right">
+            <tr><td>Surveillance de Chantier / Site BTP</td><td><span class="code">CQP-APS</span></td><td>Lampe torche haute puissance, PTI/DATI, rondier électronique</td><td class="nowrap">Sous 4 heures</td><td class="right fw-700 c-green nowrap">24h/24 - 7j/7</td></tr>
+            <tr><td>Sécurité Événementielle &amp; Concert</td><td><span class="code">CQP-APS + Palpation</span></td><td>Détecteur Garrett, Radio UHF oreillette, chasuble haute visibilité</td><td class="nowrap">Sous 24 heures</td><td class="right fw-700 c-green nowrap">24h/24 - 7j/7</td></tr>
+            <tr><td>Patrouille Cynophile Maître-Chien</td><td><span class="code">CQP-ASC (Cynophile)</span></td><td>Chien dressé muselé, harnais d'intervention, laisse renforcée, PTI</td><td class="nowrap">Sous 6 heures</td><td class="right fw-700 c-green nowrap">24h/24 - Nuit</td></tr>
+            <tr><td>Sécurité Incendie ERP / IGH</td><td><span class="code">SSIAP 1 &amp; SSIAP 2</span></td><td>Clé tricoise, émetteur-récepteur, registre de sécurité numérisé</td><td class="nowrap">Sous 12 heures</td><td class="right fw-700 c-green nowrap">24h/24 - 7j/7</td></tr>
+            <tr><td>Filtrage d'Accès &amp; Physionomie</td><td><span class="code">CQP-APS / Nuit</span></td><td>Comptage manuel/digitalisé, éclairage d'appoint, équipement audio discret</td><td class="nowrap">Sous 12 heures</td><td class="right fw-700 c-green nowrap">Soirées &amp; Weekends</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="center mt-xl" data-reveal><a href="devis-contact.html" class="link-arrow label-lg">Construire mon dispositif sur mesure<span class="mi">arrow_forward</span></a></p>
+    </section>
+
+    <!-- Demande d'audit / urgence -->
+    <section class="urgent" id="demande-audit">
+      <div class="glow urgent__glow" aria-hidden="true"></div>
+      <div class="container relative grid gap-xl lg-12 items-center">
+        <div class="span-5 stack-lg" data-reveal="right">
+          <div class="stack-sm">
+            <h2 class="h2" th:text="${t.urgentTitle}">Besoin d'une Mise en Place Immédiate ?</h2>
+            <p class="c-sch" th:text="${t.urgentText}">Sinistre, alarme répétée, intrusion en cours ou annulation de prestataire.</p>
+          </div>
+          <a href="tel:+33762107418" class="hotline stack-sm" th:href="${urgentPhoneHref}">
+            <span class="label-sm upper c-variant" th:text="${t.urgentLabel}">Ligne Directe Opérationnelle (24/7)</span>
+            <span class="hotline__num"><span class="ring"><span class="mi mi-30">phone_in_talk</span></span><th:block th:text="${t.urgentPhone}">07 62 10 74 18</th:block></span>
+            <span class="small c-sch" style="display:block" th:text="${t.urgentNote}">Prise en compte immédiate par le superviseur de quart sans intermédiaire.</span>
+          </a>
+        </div>
+        <div class="span-7 form-card" data-reveal="left" data-delay="0.15">
+          <div class="mb-xl" style="margin-bottom:1.5rem">
+            <h3 class="h4 c-navy" th:text="${t.formTitle}">Demande d'Audit ou de Cotation Gratuite</h3>
+            <p class="small c-muted" th:text="${t.formText}">Remplissez ce formulaire pour recevoir un devis chiffré sous 2 heures ouvrées.</p>
+          </div>
+          <form class="form-stack" data-form="audit">
+            <div class="form-grid form-grid--2">
+              <div><label class="field-label" for="au-nom">Nom / Société *</label><input id="au-nom" name="nom" class="field" placeholder="Ex. Société Industrielle ABC" required></div>
+              <div><label class="field-label" for="au-tel">Téléphone de Contact *</label><input id="au-tel" name="telephone" type="tel" class="field" placeholder="06 .. .. .. .." required></div>
+            </div>
+            <div class="form-grid form-grid--2">
+              <div>
+                <label class="field-label" for="au-presta">Prestation Souhaitée *</label>
+                <select id="au-presta" name="prestation" class="field">
+                  <option value="evenement">Sécurité Événementielle &amp; Nuit</option>
+                  <option value="gardiennage">Surveillance Fixe / Gardiennage Chantier</option>
+                  <option value="cynophile">Binôme Maître-Chien Cynophile</option>
+                  <option value="filtrage">Filtrage, Accueil &amp; Contrôle d'Accès</option>
+                  <option value="protection">Chauffeur de Sécurité &amp; Accompagnement VIP</option>
+                  <option value="audit">Audit de Sécurité Globale</option>
+                </select>
+              </div>
+              <div><label class="field-label" for="au-lieu">Localisation de l'Intervention</label><input id="au-lieu" name="lieu" class="field" placeholder="Ex. Amiens, Beauvais, Paris, IDF..."></div>
+            </div>
+            <div class="form-grid form-grid--2">
+              <div><label class="field-label" for="au-date">Date d'effet / Début</label><input id="au-date" name="date" type="date" class="field" data-min-today></div>
+              <div><label class="field-label" for="au-volume">Estimation du Volume Horaire</label><input id="au-volume" name="volume" class="field" placeholder="Ex. 3 vacations de 8h, ou forfait week-end"></div>
+            </div>
+            <div><label class="field-label" for="au-details">Précisions &amp; Contraintes du Site</label><textarea id="au-details" name="details" rows="3" class="field" placeholder="Description sommaire du site, risques identifiés, matériels attendus..."></textarea></div>
+            <div class="row wrap between gap-md">
+              <span class="small c-muted">Données traitées sous strict secret professionnel.</span>
+              <button type="submit" class="btn btn--blue">
+                <span class="btn__label row"><span class="mi mi-16">send</span>Transmettre la Demande</span>
+                <span class="btn__loading"><span class="spinner"></span>Transmission en cours…</span>
+              </button>
+            </div>
+            <div class="success" data-success role="status"><div><div class="success__box">
+              <span class="mi mi--fill success__icon">check_circle</span>
+              <div><p class="title fw-700 c-green">Demande transmise au régulateur d'astreinte</p><p class="small">Une cotation vous parviendra sous 2 heures.</p></div>
+            </div></div></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pied de page -->
+  <th:block th:replace="~{fragments/footer :: footer}"></th:block>
+</body>
+</html>

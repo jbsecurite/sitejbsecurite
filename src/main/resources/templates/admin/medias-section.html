@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/admin-head :: head(${sectionTitle} + ' – JB Sécurité')}"></head>
+<body class="bg-surface-canvas font-body-md text-body-md text-on-surface antialiased">
+<div th:replace="~{fragments/admin-sidebar :: sidebar(${activeKey})}"></div>
+<div class="pl-72">
+<div th:replace="~{fragments/admin-cms-topbar :: cmsTopbar}"></div>
+<main class="relative pt-16 bg-surface-canvas min-h-screen">
+<div class="px-margin-mobile md:px-margin py-space-xl">
+<div class="max-w-7xl mx-auto">
+
+  <div th:if="${error}" class="mb-space-md p-space-sm rounded-lg bg-[#FEF3F2] border border-[#D92D20]/30 flex items-center gap-2 text-[#D92D20] font-label-md text-label-md">
+    <span class="material-symbols-outlined text-[18px]">error</span>
+    <span th:text="${error}">Erreur</span>
+  </div>
+  <div th:if="${success}" class="mb-space-md p-space-sm rounded-lg bg-surface-slate border border-border-subtle flex items-center gap-2 text-certified-green font-label-md text-label-md">
+    <span class="material-symbols-outlined text-[18px]">check_circle</span>
+    <span th:text="${success}">Succès</span>
+  </div>
+
+  <!-- En-tête -->
+  <div class="mb-space-lg flex items-start justify-between flex-wrap gap-space-md">
+    <div>
+      <a class="inline-flex items-center gap-space-xs text-on-surface-variant hover:text-secondary transition-colors font-label-md text-label-md" href="/admin/medias">
+        <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+        <span>Retour à la médiathèque</span>
+      </a>
+      <h1 class="mt-space-xs text-3xl text-primary font-extrabold tracking-tight" th:text="${sectionTitle}">Section</h1>
+      <p class="font-label-sm text-label-sm uppercase tracking-wider text-secondary" th:text="${sectionSubtitle}">Sous-titre</p>
+      <p class="mt-space-xs font-body-sm text-body-sm text-on-surface-variant max-w-2xl" th:text="${sectionIntro}">Description</p>
+    </div>
+    <a href="/index.html" target="_blank" class="inline-flex items-center gap-space-xs bg-surface-card border border-border-subtle hover:bg-surface-slate text-on-surface font-label-md text-label-md py-2.5 px-space-md rounded-lg transition-all">
+      <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+      <span>Voir sur le site</span>
+    </a>
+  </div>
+
+  <style>
+    .slot-input{width:100%;padding:0.55rem 0.8rem;background:#F8FAFD;border:1px solid #D8DEE9;border-radius:0.75rem;font-size:13px;color:#161b2c}
+    .slot-input:focus{outline:none;background:#fff;border-color:#2d4add;box-shadow:0 0 0 3px rgba(45,74,221,.12)}
+  </style>
+
+  <p th:if="${#lists.isEmpty(slots)}" class="font-body-sm text-body-sm text-on-surface-variant">
+    Aucun emplacement d'image pour cette section. Redémarrez l'application pour que les emplacements soient créés.
+  </p>
+
+  <!-- Même format de carte que la Galerie Photo : vignette compacte, référence,
+       nom de fichier. Toute la carte est cliquable et ouvre une fenêtre de
+       modification : la grille garde ainsi des cartes de hauteur égale. -->
+  <!-- Une seule vignette (Engagement & Rigueur) : moitié de la largeur, centrée. -->
+  <div class="grid gap-space-md" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); align-content:start"
+       th:style="'grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); align-content:start' + (${slots.size() == 1} ? '; width:50%; min-width:min(100%, 280px); margin-inline:auto' : '')">
+    <article th:each="slot : ${slots}"
+              class="media-card group relative min-w-0 bg-surface-card rounded-2xl shadow-md border border-border-subtle/50 overflow-hidden transition-all hover:shadow-xl">
+
+      <button type="button" class="slot-card block w-full text-left" aria-haspopup="dialog"
+              th:attr="data-slot-open=${'slot-modal-' + slot.id}">
+        <!-- Vignette de la liste : les Expertises ont la même taille que les
+             cartes de la Galerie Opérationnelle ; le format exact du site est
+             celui du cadre « Recadrer ». -->
+        <span class="relative block bg-surface-slate overflow-hidden"
+              th:style="'aspect-ratio:' + ${cropRatio == '4 / 3' ? '9 / 10' : cropRatio}">
+          <img class="absolute inset-0 w-full h-full object-cover is-framed" th:src="${slot.imageUrl}" th:alt="${slot.altText}" th:style="${slot.cropStyle}"/>
+          <span th:unless="${slot.usingDefault}"
+                class="absolute top-2 left-2 px-2 py-0.5 rounded bg-certified-green text-white font-label-sm text-label-sm uppercase tracking-wider">
+            Personnalisée
+          </span>
+          <span class="slot-card__hint">
+            <span class="material-symbols-outlined text-[16px]">edit</span>
+            <span>Modifier</span>
+          </span>
+        </span>
+
+        <span class="block p-space-sm">
+          <span th:if="${slot.mediaId != null}" class="block font-label-sm text-label-sm text-outline"
+                th:text="'Réf : IMG-' + ${slot.mediaId} + ' · ' + ${slot.sizeKb} + ' Ko'">Réf</span>
+          <span class="block font-bold text-on-surface text-sm truncate" th:text="${slot.label}">Emplacement</span>
+          <span class="block font-body-sm text-body-sm text-on-surface-variant truncate" th:text="${slot.fileName}">fichier.webp</span>
+          <span class="block font-body-sm text-body-sm text-on-surface-variant truncate" th:text="${slot.altText}">Texte alternatif</span>
+          <span class="block font-label-sm text-label-sm text-outline truncate" th:text="'Emplacement : ' + ${slot.slug}">slug</span>
+        </span>
+      </button>
+
+      <!-- Fenêtre de modification de l'emplacement. <dialog> natif : la touche
+           Échap, le piège du focus et le fond assombri sont gérés par le navigateur. -->
+      <dialog class="slot-modal" th:id="${'slot-modal-' + slot.id}"
+              th:attr="aria-labelledby=${'slot-modal-title-' + slot.id}">
+        <div class="slot-modal__inner">
+
+          <header class="slot-modal__head">
+            <div class="min-w-0 flex-1">
+              <p class="font-label-sm text-label-sm uppercase tracking-wider text-secondary" th:text="${sectionTitle}">Section</p>
+              <h2 class="text-xl font-extrabold text-primary tracking-tight truncate"
+                  th:id="${'slot-modal-title-' + slot.id}" th:text="${slot.label}">Emplacement</h2>
+            </div>
+            <button type="button" class="slot-modal__close" data-slot-close aria-label="Fermer">
+              <span class="material-symbols-outlined">close</span>
+            </button>
+          </header>
+
+          <div class="slot-modal__tabs" role="tablist">
+            <button type="button" role="tab" class="slot-modal__tab" data-slot-tab="cadrage" aria-selected="true">
+              <span class="material-symbols-outlined text-[18px]">crop</span><span>Recadrer</span>
+            </button>
+            <button type="button" role="tab" class="slot-modal__tab" data-slot-tab="remplacer" aria-selected="false">
+              <span class="material-symbols-outlined text-[18px]">upload</span><span>Changer la photo</span>
+            </button>
+            <button type="button" role="tab" class="slot-modal__tab" data-slot-tab="mediatheque" aria-selected="false">
+              <span class="material-symbols-outlined text-[18px]">photo_library</span><span>Photo de la médiathèque</span>
+            </button>
+          </div>
+
+          <!-- L'article : cadrage de la photo en place (photo d'origine comprise,
+               le cadrage appartient à l'emplacement) et texte publié sous la photo,
+               enregistrés ensemble. -->
+          <section class="slot-modal__panel" role="tabpanel" data-slot-panel="cadrage">
+            <form method="post" class="slot-modal__grid"
+                  th:action="@{/admin/medias/slot/{id}/cadrage(id=${slot.id})}">
+              <input type="hidden" name="section" th:value="${sectionPath}"/>
+              <div th:replace="~{fragments/admin-cropper :: rect(${cropRatio}, '', ${slot.imageUrl}, ${slot.cropFocusX}, ${slot.cropFocusY}, ${slot.cropZoom})}"></div>
+              <div class="slot-modal__side">
+                <label th:if="${slot.title != null}" class="slot-modal__title">
+                  <span class="rcrop__label">Titre de l'article</span>
+                  <input class="slot-input slot-modal__title-input" type="text" name="title" required=""
+                         maxlength="120" th:value="${slot.title}"/>
+                </label>
+                <label th:if="${slot.description != null}" class="slot-modal__text">
+                  <span class="rcrop__label">Texte de l'article</span>
+                  <textarea class="slot-input slot-modal__textarea" name="description" required=""
+                            maxlength="600" th:text="${slot.description}">Texte affiché sous la photo</textarea>
+                </label>
+                <button type="submit" class="slot-modal__submit bg-primary-container hover:bg-primary text-on-primary">
+                  <span class="material-symbols-outlined text-[18px]">check</span>
+                  <span>Enregistrer</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Téléverser une nouvelle photo, avec réglage du cadrage avant ajout -->
+          <section class="slot-modal__panel" role="tabpanel" data-slot-panel="remplacer" hidden="">
+            <form method="post" enctype="multipart/form-data" class="slot-modal__grid"
+                  th:action="@{/admin/medias/{id}/remplacer(id=${slot.id})}">
+              <input type="hidden" name="redirectTo" th:value="'/admin/medias/' + ${sectionPath}"/>
+              <div th:replace="~{fragments/admin-cropper :: rect(${cropRatio}, 'Choisissez un fichier : vous réglerez ici ce qui sera visible sur le site.', null, 50, 50, 1)}"></div>
+              <div class="slot-modal__side">
+                <label class="block">
+                  <span class="block mb-1 font-label-sm text-label-sm text-on-surface-variant">Nouvelle photo</span>
+                  <input class="slot-input" type="file" name="file" accept="image/jpeg,image/png,image/webp,image/gif" required=""/>
+                </label>
+                <label class="block">
+                  <span class="block mb-1 font-label-sm text-label-sm text-on-surface-variant">Texte alternatif</span>
+                  <input class="slot-input" type="text" name="altText" placeholder="Décrivez la photo (obligatoire)" required=""/>
+                </label>
+                <button type="submit" class="slot-modal__submit bg-primary-container hover:bg-primary text-on-primary">
+                  <span class="material-symbols-outlined text-[18px]">sync</span>
+                  <span>Remplacer la photo</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Choisir une photo déjà en médiathèque -->
+          <section class="slot-modal__panel" role="tabpanel" data-slot-panel="mediatheque" hidden="">
+            <form method="post" class="space-y-space-sm"
+                  th:action="@{/admin/medias/slot/{id}/assigner(id=${slot.id})}">
+              <input type="hidden" name="section" th:value="${sectionPath}"/>
+              <label class="block">
+                <span class="block mb-1 font-label-sm text-label-sm text-on-surface-variant">Photo déjà présente dans la médiathèque</span>
+                <select class="slot-input" name="mediaId" required="">
+                  <option value="">— Sélectionner —</option>
+                  <option th:each="opt : ${libraryOptions}" th:value="${opt.id}" th:text="${opt.label}">fichier.webp</option>
+                </select>
+              </label>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">
+                Son cadrage actuel sera repris ; vous pourrez ensuite l'ajuster dans l'onglet « Recadrer ».
+              </p>
+              <button type="submit" class="slot-modal__submit bg-secondary hover:bg-secondary-container text-on-secondary">
+                <span class="material-symbols-outlined text-[18px]">check</span>
+                <span>Appliquer</span>
+              </button>
+            </form>
+          </section>
+
+          <footer class="slot-modal__foot">
+            <!-- Rétablir l'image d'origine -->
+            <form th:unless="${slot.usingDefault}" method="post"
+                  th:action="@{/admin/medias/slot/{id}/reinitialiser(id=${slot.id})}"
+                  onsubmit="return confirm('Rétablir la photo d\'origine du site pour cet emplacement ?')">
+              <input type="hidden" name="section" th:value="${sectionPath}"/>
+              <button type="submit" class="font-label-md text-label-md text-on-surface-variant hover:text-[#D92D20] transition-colors flex items-center gap-1">
+                <span class="material-symbols-outlined text-[18px]">restart_alt</span>
+                <span>Rétablir la photo d'origine</span>
+              </button>
+            </form>
+            <button type="button" data-slot-close
+                    class="ml-auto py-2 px-space-md rounded-lg border border-border-subtle bg-surface-card hover:bg-surface-slate font-label-md text-label-md text-on-surface transition-colors">
+              Fermer
+            </button>
+          </footer>
+        </div>
+      </dialog>
+    </article>
+  </div>
+
+  <link href="/assets/css/admin-slot-modal.css" rel="stylesheet"/>
+  <script defer src="/assets/js/admin-slot-modal.js"></script>
+
+  <!-- Conformité -->
+  <div class="mt-space-xl p-space-md rounded-2xl bg-surface-card border border-border-subtle/50 flex items-start gap-space-sm">
+    <span class="material-symbols-outlined text-primary">shield</span>
+    <div>
+      <p class="font-bold text-on-surface">Protocole Droit à l'Image &amp; Port d'Insignes</p>
+      <p class="font-body-sm text-body-sm text-on-surface-variant">Toute image publiée doit faire l'objet d'une décharge écrite de l'agent concerné, conformément aux dispositions CNAPS L612-20 et au code de déontologie de la sécurité privée.</p>
+    </div>
+  </div>
+
+</div>
+</div>
+</main>
+</div>
+</body>
+</html>

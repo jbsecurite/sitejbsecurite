@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base th:if="${previewMode}" href="/">
+  <title>Notre équipe – JB Sécurité</title>
+  <meta name="description" content="Des agents de sécurité certifiés CNAPS, une direction opérationnelle à Amiens et un code de déontologie strict. Rejoignez nos effectifs.">
+  <th:block th:replace="~{fragments/head-assets :: assets}"></th:block>
+</head>
+<body>
+  <a href="#contenu" class="sr-only">Aller au contenu</a>
+
+  <div class="progress" aria-hidden="true"></div>
+
+  <th:block th:replace="~{fragments/header :: header}"></th:block>
+
+  <!-- Les textes viennent de l'Éditeur Front-End (onglet « Notre Équipe »). -->
+  <main class="main" id="contenu">
+    <!-- Bandeau conservé vide : seule la barre bleu marine reste, sans aucune mention. -->
+    <section class="ribbon" aria-hidden="true">
+      <div class="container ribbon__inner"></div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="page-intro">
+      <div class="container grid gap-xl lg-12 items-center">
+        <div class="span-8 stack-md">
+          <span class="pill pill--sc pill--lg" data-reveal><span class="mi mi-14">verified_user</span><th:block th:text="${t.introPill}">Ressources Humaines &amp; Déontologie</th:block></span>
+          <h1 class="display c-navy" data-words="0.2"><th:block th:text="${t.introTitle}">Des Professionnels Engagés pour</th:block> <span class="hl-blue" th:text="${t.introHighlight}">Votre Sécurité</span> <th:block th:text="${t.introTitleEnd}">au Quotidien</th:block></h1>
+          <p class="lead c-muted mw-3xl" data-reveal data-delay="0.6" th:text="${t.introLead}">La sécurité n'est pas qu'une posture.</p>
+        </div>
+        <div class="span-4 hr-panel stack-md" data-reveal="left" data-delay="0.3">
+          <div class="hr-panel__head"><span class="label-sm upper c-muted" th:text="${t.hrTitle}">Indicateurs RH</span></div>
+          <div class="grid gap-md" style="grid-template-columns:1fr 1fr" data-stagger="0.1" data-delay="0.4" data-stagger-type="scale">
+            <div class="hr-tile" th:each="stat : ${hrStats}">
+              <span class="stat stat--md" th:classappend="${stat.color}"
+                    th:attr="data-count=${stat.count},data-suffix=${stat.count != null ? stat.suffix : null}"
+                    th:text="${stat.value}">100%</span>
+              <span class="label-sm upper c-muted" th:text="${stat.label}">Cartes CNAPS Valides</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Valeurs -->
+    <section class="section bg-canvas">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow" th:text="${t.valuesEyebrow}">Éthique Opérationnelle</span>
+            <h2 class="h2 c-navy mt-xs" th:text="${t.valuesTitle}">Les 4 Fondamentaux de Nos Effectifs</h2>
+          </div>
+          <p class="c-muted mw-md" th:text="${t.valuesLead}">Chaque collaborateur JB Sécurité s'engage sous serment moral et contractuel.</p>
+        </div>
+        <div class="grid md-2 lg-4" data-stagger="0.12">
+          <div class="value-card lift">
+            <div class="stack-md">
+              <span class="value-card__icon"><span class="mi">verified</span></span>
+              <h3 class="h4 c-navy" th:text="${t.value1Title}">Rigueur Déontologique</h3>
+              <p class="small c-muted" th:text="${t.value1Text}">Conformité CNAPS intégrale.</p>
+            </div>
+          </div>
+          <div class="value-card lift">
+            <div class="stack-md">
+              <span class="value-card__icon"><span class="mi">alarm_on</span></span>
+              <h3 class="h4 c-navy" th:text="${t.value2Title}">Réactivité 24/7</h3>
+              <p class="small c-muted" th:text="${t.value2Text}">Mobilisation immédiate de renforts.</p>
+            </div>
+          </div>
+          <div class="value-card lift">
+            <div class="stack-md">
+              <span class="value-card__icon"><span class="mi">self_improvement</span></span>
+              <h3 class="h4 c-navy" th:text="${t.value3Title}">Sang-froid &amp; Tempérance</h3>
+              <p class="small c-muted" th:text="${t.value3Text}">Désamorçage des conflits verbaux.</p>
+            </div>
+          </div>
+          <div class="value-card lift">
+            <div class="stack-md">
+              <span class="value-card__icon"><span class="mi">diversity_3</span></span>
+              <h3 class="h4 c-navy" th:text="${t.value4Title}">Esprit de Corps</h3>
+              <p class="small c-muted" th:text="${t.value4Text}">Cohésion d'équipe infaillible.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Organigramme -->
+    <section class="section bg-card">
+      <div class="container">
+        <div class="section-head--center" data-reveal>
+          <span class="eyebrow" th:text="${t.orgEyebrow}">Structure Hiérarchique &amp; Compétences</span>
+          <h2 class="h2 c-navy" th:text="${t.orgTitle}">Organigramme de Vigilance Opérationnelle</h2>
+          <p class="c-muted" th:text="${t.orgLead}">Une chaîne de commandement fluide, lisible et traçable.</p>
+        </div>
+
+        <div class="command" data-reveal>
+          <div class="command__media">
+            <img class="parallax-img" src="assets/images/cynophile-duo-porsche.webp" alt="Superviseur et maître-chien JB Sécurité" th:src="${cmdImage.url}" th:alt="${cmdImage.altText}" th:classappend="${cmdImage.cropStyle != defaultCropStyle} ? 'is-framed'" th:style="${cmdImage.cropStyle != defaultCropStyle} ? ${cmdImage.cropStyle}" loading="lazy">
+          </div>
+          <div class="command__body">
+            <div class="stack-md">
+              <div class="row"><span class="label-sm upper c-muted" th:text="${t.cmdLabel}">Poste de Commandement &amp; Contrôle</span></div>
+              <h3 class="h2 c-navy" th:text="${t.cmdTitle}">Direction Opérationnelle &amp; Contrôle Qualité</h3>
+              <p class="c-muted" th:text="${t.cmdText}">Garant de la conformité réglementaire.</p>
+              <div class="grid gap-md sm-2" data-stagger="0.15">
+                <div class="card card--pad lift" style="padding:1rem;border-radius:4px">
+                  <span class="label-sm upper c-blue" style="display:block;margin-bottom:.25rem">Missions Clés</span>
+                  <ul class="small c-muted stack-xs"><li th:text="'• ' + ${t.cmdMission1}">• Élaboration des consignes écrites de poste</li><li th:text="'• ' + ${t.cmdMission2}">• Audits de vigilance et tests d'intrusion</li><li th:text="'• ' + ${t.cmdMission3}">• Interface directe autorités &amp; clients</li></ul>
+                </div>
+                <div class="card card--pad lift" style="padding:1rem;border-radius:4px">
+                  <span class="label-sm upper c-gold" style="display:block;margin-bottom:.25rem">Habilitations</span>
+                  <ul class="small c-muted stack-xs"><li th:text="'• ' + ${t.cmdHab1}">• Titulaire Dirigeant d'Entreprise CNAPS</li><li th:text="'• ' + ${t.cmdHab2}">• SST &amp; Sauveteur Secouriste du Travail</li><li th:text="'• ' + ${t.cmdHab3}">• Gestion de crise &amp; évacuation ERP/IGH</li></ul>
+                </div>
+              </div>
+            </div>
+            <div class="row wrap gap-md label c-muted">
+              <span class="row gap-xs"><span class="mi mi-16 c-blue">radio</span><th:block th:text="${t.cmdFoot1}">Canal Radio crypté PC 24/7</th:block></span>
+              <span class="row gap-xs"><span class="mi mi-16 c-green">task_alt</span><th:block th:text="${t.cmdFoot2}">Rapports d'incident digitalisés</th:block></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid gap-xl lg-12 mt-2xl" style="margin-top:2.5rem">
+          <div class="span-6" data-reveal="right">
+            <article class="unit">
+              <div class="unit__media zoom">
+                <img class="cover" src="assets/images/equipe-festival-exterieur.webp" alt="Brigade d'agents JB Sécurité en uniforme officiel" th:src="${unitImage1.url}" th:alt="${unitImage1.altText}" th:classappend="${unitImage1.cropStyle != defaultCropStyle} ? 'is-framed'" th:style="${unitImage1.cropStyle != defaultCropStyle} ? ${unitImage1.cropStyle}" loading="lazy">
+                <div class="unit__shade"><div><span class="label-sm upper c-blue-fixed" th:text="${t.unit1Label}">Unité Opérationnelle Polyvalente</span><h4 class="h4" th:text="${t.unit1Title}">Brigade de Gardiennage &amp; Surveillance Chantier</h4></div></div>
+              </div>
+              <div class="unit__body">
+                <div class="stack-sm">
+                  <p class="c-muted" th:text="${t.unit1Text}">Nos agents de surveillance humaine assurent le contrôle d'accès.</p>
+                  <ul class="checklist checklist--top small c-muted stack-xs">
+                    <li><span class="mi c-blue" style="color:var(--blue)">check_circle</span><th:block th:text="${t.unit1Check1}">Port de l'uniforme officiel complet avec écusson JB Sécurité visible</th:block></li>
+                    <li><span class="mi" style="color:var(--blue)">check_circle</span><th:block th:text="${t.unit1Check2}">Ronde électronique pointée par balises NFC horodatées</th:block></li>
+                    <li><span class="mi" style="color:var(--blue)">check_circle</span><th:block th:text="${t.unit1Check3}">Qualification APS (Agent de Prévention et de Sécurité) certifiée</th:block></li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="span-6" data-reveal="left" data-delay="0.15">
+            <article class="unit">
+              <div class="unit__media zoom">
+                <img class="cover" src="assets/images/equipe-entree-etablissement.webp" alt="Équipe événementielle et nocturne JB Sécurité" th:src="${unitImage2.url}" th:alt="${unitImage2.altText}" th:classappend="${unitImage2.cropStyle != defaultCropStyle} ? 'is-framed'" th:style="${unitImage2.cropStyle != defaultCropStyle} ? ${unitImage2.cropStyle}" loading="lazy">
+                <div class="unit__shade"><div><span class="label-sm upper c-blue-fixed" th:text="${t.unit2Label}">Unité d'Intervention Nocturne &amp; Festivals</span><h4 class="h4" th:text="${t.unit2Title}">Pôle Événementiel, Débit de Boissons &amp; Concerts</h4></div></div>
+              </div>
+              <div class="unit__body">
+                <div class="stack-sm">
+                  <p class="c-muted" th:text="${t.unit2Text}">Sécurisation des flux de public à haute densité.</p>
+                  <ul class="checklist checklist--top small c-muted stack-xs">
+                    <li><span class="mi" style="color:var(--blue)">check_circle</span><th:block th:text="${t.unit2Check1}">Sens aigu de l'accueil, posture dissuasive mais mesurée</th:block></li>
+                    <li><span class="mi" style="color:var(--blue)">check_circle</span><th:block th:text="${t.unit2Check2}">Agrément pour les palpations de sécurité et vérifications des sacs</th:block></li>
+                    <li><span class="mi" style="color:var(--blue)">check_circle</span><th:block th:text="${t.unit2Check3}">Coordination étroite avec le SAMU et les forces de l'ordre locales</th:block></li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mosaïque photo -->
+    <section class="section bg-canvas">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow" th:text="${t.mosaicEyebrow}">Visages du Terrain</span>
+            <h2 class="h2 c-navy mt-xs" th:text="${t.mosaicTitle}">Nos Équipes en Situation Réelle</h2>
+          </div>
+          <p class="c-muted mw-md" th:text="${t.mosaicLead}">Des agents identifiables, équipés et soudés, sur les événements comme sur les sites sensibles.</p>
+        </div>
+        <div class="mosaic" data-stagger="0.08" data-stagger-type="scale">
+          <div class="m-tall"><div class="mtile" style="cursor:default"><img class="cover" src="assets/images/agent-portrait.webp" alt="Agent JB Sécurité en poste" th:src="${mosaicImage1.url}" th:alt="${mosaicImage1.altText}" th:classappend="${mosaicImage1.cropStyle != defaultCropStyle} ? 'is-framed'" th:style="${mosaicImage1.cropStyle != defaultCropStyle} ? ${mosaicImage1.cropStyle}" loading="lazy"><span class="mtile__caption" th:text="${t.caption1}">Agent en poste, oreillette radio</span></div></div>
+          <div class="m-tall"><div class="mtile" style="cursor:default"><img class="cover" src="assets/images/agent-soiree.webp" alt="Agent JB Sécurité en soirée" th:src="${mosaicImage2.url}" th:alt="${mosaicImage2.altText}" th:classappend="${mosaicImage2.cropStyle != defaultCropStyle} ? 'is-framed'" th:style="${mosaicImage2.cropStyle != defaultCropStyle} ? ${mosaicImage2.cropStyle}" loading="lazy"><span class="mtile__caption" th:text="${t.caption2}">Présence rassurante en soirée</span></div></div>
+          <div class="m-wide"><div class="mtile" style="cursor:default"><img class="cover" src="assets/images/equipe-banniere.webp" alt="Équipe JB Sécurité alignée devant un complexe" th:src="${mosaicImage3.url}" th:alt="${mosaicImage3.altText}" th:classappend="${mosaicImage3.cropStyle != defaultCropStyle} ? 'is-framed'" th:style="${mosaicImage3.cropStyle != defaultCropStyle} ? ${mosaicImage3.cropStyle}" loading="lazy"><span class="mtile__caption" th:text="${t.caption3}">Effectifs déployés en ordre de marche</span></div></div>
+          <div class="m-wide"><div class="mtile" style="cursor:default"><img class="cover" style="object-fit:contain;background:var(--navy)" src="assets/images/equipe-discotheque.webp" alt="Équipe JB Sécurité en salle" th:src="${mosaicImage4.url}" th:alt="${mosaicImage4.altText}" th:classappend="${mosaicImage4.cropStyle != defaultCropStyle} ? 'is-framed'" th:style="'object-fit:contain;background:var(--navy)' + (${mosaicImage4.cropStyle != defaultCropStyle} ? ';' + ${mosaicImage4.cropStyle} : '')" loading="lazy"><span class="mtile__caption" th:text="${t.caption4}">Équipe soudée en établissement</span></div></div>
+          <div><div class="mtile" style="cursor:default"><img class="cover cover-top" src="assets/images/agents-nuit-rue.webp" alt="Agents JB Sécurité de nuit" th:src="${mosaicImage5.url}" th:alt="${mosaicImage5.altText}" th:classappend="${mosaicImage5.cropStyle != defaultCropStyle} ? 'is-framed'" th:style="${mosaicImage5.cropStyle != defaultCropStyle} ? ${mosaicImage5.cropStyle}" loading="lazy"><span class="mtile__caption" th:text="${t.caption5}">Binôme de surveillance nocturne</span></div></div>
+          <div><div class="mtile" style="cursor:default"><img class="cover cover-top" src="assets/images/agent-inauguration.webp" alt="Agent lors d'une inauguration" th:src="${mosaicImage6.url}" th:alt="${mosaicImage6.altText}" th:classappend="${mosaicImage6.cropStyle != defaultCropStyle} ? 'is-framed'" th:style="${mosaicImage6.cropStyle != defaultCropStyle} ? ${mosaicImage6.cropStyle}" loading="lazy"><span class="mtile__caption" th:text="${t.caption6}">Inauguration &amp; accueil du public</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Déontologie -->
+    <section class="deonto" id="deontologie">
+      <div class="orbit" aria-hidden="true"></div>
+      <div class="container relative stack-lg">
+        <div class="mw-3xl stack-sm" data-reveal>
+          <h2 class="h2" th:text="${t.deontoTitle}">Code de Déontologie &amp; Conformité CNAPS</h2>
+          <p class="c-sch" th:text="${t.deontoLead}">En application des articles R631-1 et suivants du Code de la Sécurité Intérieure.</p>
+        </div>
+        <div class="grid md-3" data-stagger="0.15">
+          <div class="article-card lift stack-md">
+            <div class="row between"><span class="label-sm upper c-blue-fixed" th:text="${t.art1Ref}">Article R631-4 CSI</span><span class="mi c-blue-2">shield</span></div>
+            <h4 class="title c-white" th:text="${t.art1Title}">Respect des Libertés Publiques</h4>
+            <p class="small" th:text="${t.art1Text}">Les agents de sécurité privée s'interdisent tout acte de nature à entraver l'exercice des libertés.</p>
+            <p class="label-sm c-gold" th:text="${t.art1Note}">Vérification continue du casier judiciaire B2</p>
+          </div>
+          <div class="article-card lift stack-md">
+            <div class="row between"><span class="label-sm upper c-blue-fixed" th:text="${t.art2Ref}">Article R631-10 CSI</span><span class="mi c-blue-2">badge</span></div>
+            <h4 class="title c-white" th:text="${t.art2Title}">Tenue Réglementaire &amp; Numéro d'Agrément</h4>
+            <p class="small" th:text="${t.art2Text}">L'uniforme comporte obligatoirement l'insigne d'entreprise distinctif.</p>
+            <p class="label-sm c-gold" th:text="${t.art2Note}">Écusson brodé &amp; brassard haute visibilité</p>
+          </div>
+          <div class="article-card lift stack-md">
+            <div class="row between"><span class="label-sm upper c-blue-fixed" th:text="${t.art3Ref}">Article L612-14 CSI</span><span class="mi c-blue-2">policy</span></div>
+            <h4 class="title c-white" th:text="${t.art3Title}">Mention Légale Obligatoire</h4>
+            <p class="small" th:text="${t.art3Text}">L'autorisation d'exercice ne confère aucune prérogative de puissance publique.</p>
+            <p class="label-sm c-gold" th:text="${t.art3Note}">Agrément délivré sous l'autorité du Ministère de l'Intérieur</p>
+          </div>
+        </div>
+        <div data-accordion data-reveal>
+          <div class="acc acc--dark">
+            <button type="button" class="acc__btn label-lg c-white">
+              <span class="row"><span class="mi c-gold">info</span><th:block th:text="${t.accTitle}">Obligations de Traçabilité Numérique &amp; Cahier de Consignes</th:block></span>
+              <span class="mi acc__icon acc__icon--plus">add</span>
+            </button>
+            <div class="acc__panel"><div>
+              <p class="small c-navy-muted mw-4xl" style="padding:0 1.5rem 1.5rem" th:text="${t.accText}">Tous les événements de service sont consignés sur un registre dématérialisé non modifiable.</p>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recrutement -->
+    <section class="section bg-canvas">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="stack-xs">
+            <span class="eyebrow" th:text="${t.jobsEyebrow}">Carrière &amp; Recrutement</span>
+            <h2 class="h2 c-navy" th:text="${t.jobsTitle}">Rejoindre les Effectifs de JB Sécurité</h2>
+            <p class="c-muted mw-xl" th:text="${t.jobsLead}">Nous recrutons en continu des profils qualifiés.</p>
+          </div>
+          <a href="#postuler" class="btn btn--blue" style="align-self:flex-start"><span class="mi mi-16">send</span><th:block th:text="${t.jobsCta}">Déposer une Candidature</th:block></a>
+        </div>
+        <div class="grid md-3" data-stagger="0.15">
+          <div class="card card--pad lift stack-sm">
+            <div class="row" style="gap:.5rem"><span class="crit__num c-navy">1</span><h3 class="h4 c-navy" th:text="${t.crit1Title}">Titres Obligatoires</h3></div>
+            <p class="small c-muted" th:text="${t.crit1Text}">Carte professionnelle CNAPS valide.</p>
+          </div>
+          <div class="card card--pad lift stack-sm">
+            <div class="row" style="gap:.5rem"><span class="crit__num c-blue">2</span><h3 class="h4 c-navy" th:text="${t.crit2Title}">Qualifications Médicales &amp; Secours</h3></div>
+            <p class="small c-muted" th:text="${t.crit2Text}">Certificat SST à jour du recyclage MAC.</p>
+          </div>
+          <div class="card card--pad lift stack-sm">
+            <div class="row" style="gap:.5rem"><span class="crit__num c-gold">3</span><h3 class="h4 c-navy" th:text="${t.crit3Title}">Posture &amp; Déontologie</h3></div>
+            <p class="small c-muted" th:text="${t.crit3Text}">Excellente élocution en français.</p>
+          </div>
+        </div>
+
+        <div class="card mt-xl" style="border-radius:16px;padding:clamp(1.5rem,4vw,2.5rem)" data-reveal id="postuler">
+          <div class="stack-xs" style="margin-bottom:1.5rem">
+            <span class="label-sm upper c-blue" th:text="${t.formLabel}">Formulaire Express Candidat</span>
+            <h3 class="h3 c-navy" th:text="${t.formTitle}">Transmettez Votre Dossier RH</h3>
+            <p class="small c-muted" th:text="${t.formText}">Remplissez ce formulaire pour planifier un entretien avec notre direction opérationnelle à Amiens.</p>
+          </div>
+          <form data-form="candidature" th:action="@{/candidature}" method="post">
+            <!-- Champ piège anti-robots : invisible pour les visiteurs. -->
+            <div style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden" aria-hidden="true">
+              <label>Site web <input type="text" name="site_web" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="form-grid form-grid--3">
+              <div><label class="field-label" for="rh-nom">Nom complet *</label><input id="rh-nom" name="nom" class="field" placeholder="ex. Thomas Morel" required></div>
+              <div><label class="field-label" for="rh-tel">Numéro de Téléphone *</label><input id="rh-tel" name="telephone" type="tel" class="field" placeholder="06 .. .. .. .." required></div>
+              <div><label class="field-label" for="rh-email">Adresse E-mail *</label><input id="rh-email" name="email" type="email" class="field" placeholder="ex. thomas.morel@mail.fr" autocomplete="email" required></div>
+              <div><label class="field-label" for="rh-carte">N° Carte Pro CNAPS *</label><input id="rh-carte" name="carte_pro" class="field" placeholder="CAR-075-..." required></div>
+              <div>
+                <label class="field-label" for="rh-spec">Spécialité Principale *</label>
+                <select id="rh-spec" name="specialite" class="field">
+                  <option>Agent de Prévention et de Sécurité (CQP APS)</option>
+                  <option>Agent Cynophile / Maître-chien</option>
+                  <option>Agent Sécurité Incendie SSIAP 1</option>
+                  <option>Agent Sécurité Incendie SSIAP 2</option>
+                  <option>Agent Événementiel &amp; Nocturne</option>
+                  <option>Rondier Intervenant Mobile</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="rh-dispo">Disponibilités *</label>
+                <select id="rh-dispo" name="disponibilites" class="field">
+                  <option>Temps Plein (Jour / Nuit / Week-ends)</option>
+                  <option>Vacations Week-end / Événements</option>
+                  <option>Nuits uniquement</option>
+                  <option>Temps Partiel ciblé</option>
+                </select>
+              </div>
+              <div style="display:flex;align-items:flex-end">
+                <button type="submit" class="btn btn--navy btn--block" style="height:48px">
+                  <span class="btn__label row"><span class="mi mi-16">check_circle</span>Soumettre ma Candidature</span>
+                  <span class="btn__loading"><span class="spinner"></span>Transmission en cours…</span>
+                </button>
+              </div>
+            </div>
+            <div class="success" data-success role="status"><div><div class="success__box">
+              <span class="mi mi--fill success__icon">mark_email_read</span>
+              <div><p class="title fw-700 c-green">Votre dossier préliminaire a été enregistré</p><p class="small">Notre cellule RH vous contactera sous 48h ouvrées.</p></div>
+            </div></div></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pied de page -->
+  <th:block th:replace="~{fragments/footer :: footer}"></th:block>
+</body>
+</html>

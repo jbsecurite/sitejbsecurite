@@ -1,0 +1,274 @@
+/* ==========================================================================
+   Fenêtre de modification d'un emplacement (Galerie Opérationnelle,
+   Expertises Métiers) : la carte reste compacte, un clic ouvre la modale.
+   ========================================================================== */
+
+/* ---- Carte cliquable ---------------------------------------------------- */
+.slot-card {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+}
+
+.slot-card:focus-visible {
+  outline: 2px solid #2d4add;
+  outline-offset: -2px;
+  border-radius: 1rem;
+}
+
+/* Invite « Modifier » qui apparaît au survol de la vignette. */
+.slot-card__hint {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #2d4add;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(10, 20, 50, 0.18);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  pointer-events: none;
+}
+
+.slot-card:hover .slot-card__hint,
+.slot-card:focus-visible .slot-card__hint {
+  opacity: 1;
+  transform: none;
+}
+
+/* Écrans tactiles : pas de survol, l'invite reste visible. */
+@media (hover: none) {
+  .slot-card__hint {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---- Modale ------------------------------------------------------------- */
+.slot-modal {
+  width: min(860px, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  padding: 0;
+  border: 0;
+  border-radius: 1.25rem;
+  background: #fff;
+  color: #161b2c;
+  box-shadow: 0 24px 64px rgba(10, 20, 50, 0.28);
+  overflow: auto;
+}
+
+.slot-modal::backdrop {
+  background: rgba(12, 18, 38, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.slot-modal[open] {
+  animation: slot-modal-in 0.18s ease-out;
+}
+
+@keyframes slot-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slot-modal[open] {
+    animation: none;
+  }
+}
+
+/* La page derrière ne défile plus tant que la modale est ouverte. */
+body:has(dialog.slot-modal[open]) {
+  overflow: hidden;
+}
+
+.slot-modal__inner {
+  display: flex;
+  flex-direction: column;
+}
+
+.slot-modal__head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem 1rem;
+}
+
+.slot-modal__close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: #f1f4f9;
+  color: #45464e;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.slot-modal__close:hover {
+  background: #e3e8f2;
+  color: #161b2c;
+}
+
+/* ---- Onglets ------------------------------------------------------------ */
+.slot-modal__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0 1.5rem;
+  border-bottom: 1px solid #e3e8f2;
+}
+
+.slot-modal__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: -1px;
+  padding: 0.65rem 0.85rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: #45464e;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.slot-modal__tab:hover {
+  color: #161b2c;
+}
+
+.slot-modal__tab[aria-selected="true"] {
+  color: #2d4add;
+  border-bottom-color: #2d4add;
+}
+
+.slot-modal__tab:focus-visible {
+  outline: 2px solid #2d4add;
+  outline-offset: -2px;
+  border-radius: 0.4rem;
+}
+
+/* ---- Contenu ------------------------------------------------------------ */
+.slot-modal__panel {
+  padding: 1.5rem;
+}
+
+.slot-modal__panel[hidden] {
+  display: none;
+}
+
+/* Cadre de recadrage à gauche, explications et champs à droite. */
+.slot-modal__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: 1.5rem;
+  /* La colonne de droite prend toute la hauteur du cadre de recadrage :
+     la zone de texte s'étire et le bouton tombe tout en bas. */
+  align-items: stretch;
+}
+
+.slot-modal__side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.slot-modal__side .slot-modal__submit {
+  margin-top: auto;
+}
+
+.slot-modal__title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.slot-modal__title-input {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.slot-modal__text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 0;
+}
+
+.slot-modal__textarea {
+  flex: 1;
+  min-height: 10rem;
+  resize: vertical;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* Dans la modale, le cadre profite de la place disponible. */
+.slot-modal .rcrop__frame,
+.slot-modal .rcrop__row {
+  max-width: 340px;
+}
+
+.slot-modal__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 0.75rem;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.slot-modal__foot {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #e3e8f2;
+  background: #f8fafd;
+}
+
+@media (max-width: 640px) {
+  .slot-modal__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .slot-modal__head,
+  .slot-modal__panel {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .slot-modal__tabs {
+    padding: 0 1rem;
+  }
+}

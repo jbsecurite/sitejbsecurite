@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<aside th:fragment="sidebar(active)" class="fixed left-0 top-0 h-full w-72 bg-primary-container text-on-primary z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+  <style>
+    /* Le triangle natif de <summary> est remplacé par le chevron Material. */
+    .sidebar-group > summary { list-style: none; }
+    .sidebar-group > summary::-webkit-details-marker { display: none; }
+    .sidebar-group__chevron { transition: transform .2s ease; }
+    .sidebar-group[open] > summary .sidebar-group__chevron { transform: rotate(180deg); }
+    .sidebar-sublink {
+      display: flex; align-items: center; gap: .5rem;
+      padding: .375rem .5rem; border-radius: .25rem;
+      font-size: 14px; font-weight: 600; line-height: 20px;
+      color: #7784ad; /* on-primary-container */
+      transition: background-color .15s, color .15s;
+    }
+    .sidebar-sublink:hover { background: rgba(255,255,255,.08); color: #fff; }
+    .sidebar-sublink.is-active { background: rgba(255,255,255,.12); color: #fff; }
+  </style>
+  <div class="flex flex-col h-full">
+    <div class="h-16 px-space-lg flex items-center gap-space-sm bg-primary border-b border-on-primary/10">
+      <span class="material-symbols-outlined text-secondary-container text-2xl">shield_lock</span>
+      <div class="flex flex-col">
+        <span class="font-headline-sm text-headline-sm tracking-tight text-on-primary uppercase leading-tight">JB Sécurité</span>
+        <span class="font-label-sm text-label-sm text-on-primary-container tracking-wider uppercase">CMS &amp; Back-Office</span>
+      </div>
+    </div>
+    <div class="flex-1 overflow-y-auto px-space-sm py-space-xs space-y-space-md">
+
+      <div class="space-y-space-xs">
+        <div class="px-space-sm py-1 font-label-sm text-label-sm uppercase tracking-wider text-on-primary-container font-semibold">Supervision</div>
+        <nav class="flex flex-col gap-1">
+          <a href="/admin" th:class="${active == 'dashboard'} ? 'flex items-center gap-space-sm px-space-md py-space-sm rounded-lg font-title-md text-title-md bg-secondary-container text-on-primary' : 'flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-on-primary/10 hover:text-on-primary transition-colors font-title-md text-title-md'"><span class="material-symbols-outlined text-lg">dashboard</span>Dashboard &amp; Vue Globale</a>
+        </nav>
+      </div>
+
+      <div class="space-y-space-xs">
+        <div class="px-space-sm py-1 font-label-sm text-label-sm uppercase tracking-wider text-on-primary-container font-semibold">Gestion Contenu Web</div>
+        <nav class="flex flex-col gap-1">
+          <a href="/admin/pages" th:class="${active == 'pages'} ? 'flex items-center gap-space-sm px-space-md py-space-sm rounded-lg font-title-md text-title-md bg-secondary-container text-on-primary' : 'flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-on-primary/10 hover:text-on-primary transition-colors font-title-md text-title-md'"><span class="material-symbols-outlined text-lg">auto_stories</span>Gestion des Pages</a>
+          <details class="sidebar-group" th:attr="open=${#strings.startsWith(active, 'medias')} ? 'open' : null">
+            <summary th:class="${#strings.startsWith(active, 'medias')} ? 'flex items-center gap-space-sm px-space-md py-space-sm rounded-lg font-title-md text-title-md bg-secondary-container text-on-primary cursor-pointer select-none' : 'flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-on-primary/10 hover:text-on-primary transition-colors font-title-md text-title-md cursor-pointer select-none'">
+              <span class="material-symbols-outlined text-lg">perm_media</span>
+              <a class="flex-1 hover:underline" href="/admin/medias">Médias &amp; Photos Agents</a>
+              <span class="material-symbols-outlined text-[18px] sidebar-group__chevron">expand_more</span>
+            </summary>
+            <nav class="mt-1 ml-space-lg pl-space-sm border-l border-on-primary/15 flex flex-col gap-1">
+              <!-- « Page d'accueil » regroupe toutes les sections photo de l'accueil. -->
+              <details class="sidebar-group" th:attr="open=${#strings.startsWith(active, 'medias') and !#strings.startsWith(active, 'medias-apropos') and !#strings.startsWith(active, 'medias-prestations') and !#strings.startsWith(active, 'medias-contact')} ? 'open' : null">
+                <summary class="sidebar-sublink cursor-pointer select-none">
+                  <span class="material-symbols-outlined text-[16px]">home</span>
+                  <span class="flex-1">Page d'accueil</span>
+                  <span class="material-symbols-outlined text-[16px] sidebar-group__chevron">expand_more</span>
+                </summary>
+                <nav class="mt-1 ml-space-md pl-space-sm border-l border-on-primary/15 flex flex-col gap-1">
+              <a href="/admin/medias/hero" th:class="${active == 'medias-hero'} ? 'sidebar-sublink is-active' : 'sidebar-sublink'">
+                <span class="material-symbols-outlined text-[16px]">wallpaper</span>Section Hero
+              </a>
+              <a href="/admin/medias" th:class="${active == 'medias'} ? 'sidebar-sublink is-active' : 'sidebar-sublink'">
+                <span class="material-symbols-outlined text-[16px]">photo_library</span>Galerie Photo
+              </a>
+              <a href="/admin/medias/galerie-operationnelle" th:class="${active == 'medias-galerie-op'} ? 'sidebar-sublink is-active' : 'sidebar-sublink'">
+                <span class="material-symbols-outlined text-[16px]">camera_outdoor</span>Galerie Opérationnelle
+              </a>
+              <a href="/admin/medias/engagement" th:class="${active == 'medias-engagement'} ? 'sidebar-sublink is-active' : 'sidebar-sublink'">
+                <span class="material-symbols-outlined text-[16px]">verified</span>Engagement &amp; Rigueur
+              </a>
+              <a href="/admin/medias/expertises" th:class="${active == 'medias-expertises'} ? 'sidebar-sublink is-active' : 'sidebar-sublink'">
+                <span class="material-symbols-outlined text-[16px]">workspace_premium</span>Expertises Métiers
+              </a>
+              <a href="/admin/medias/partenaires" th:class="${active == 'medias-partenaires'} ? 'sidebar-sublink is-active' : 'sidebar-sublink'">
+                <span class="material-symbols-outlined text-[16px]">handshake</span>Partenaires
+              </a>
+                </nav>
+              </details>
+              <!-- « À propos » regroupe les sections photo de la page Notre Équipe. -->
+              <details class="sidebar-group" th:attr="open=${#strings.startsWith(active, 'medias-apropos')} ? 'open' : null">
+                <summary class="sidebar-sublink cursor-pointer select-none">
+                  <span class="material-symbols-outlined text-[16px]">info</span>
+                  <span class="flex-1">À propos</span>
+                  <span class="material-symbols-outlined text-[16px] sidebar-group__chevron">expand_more</span>
+                </summary>
+                <nav class="mt-1 ml-space-md pl-space-sm border-l border-on-primary/15 flex flex-col gap-1">
+                  <a href="/admin/medias/apropos-organigramme" th:class="${active == 'medias-apropos-organigramme'} ? 'sidebar-sublink is-active' : 'sidebar-sublink'">
+                    <span class="material-symbols-outlined text-[16px]">account_tree</span>Organigramme
+                  </a>
+                  <a href="/admin/medias/apropos-mosaique" th:class="${active == 'medias-apropos-mosaique'} ? 'sidebar-sublink is-active' : 'sidebar-sublink'">
+                    <span class="material-symbols-outlined text-[16px]">grid_view</span>Visages du Terrain
+                  </a>
+                </nav>
+              </details>
+              <!-- « Nos Prestations » suit le menu du site : les filtres de la page Nos Prestations. -->
+              <details class="sidebar-group" th:attr="open=${#strings.startsWith(active, 'medias-prestations')} ? 'open' : null">
+                <summary class="sidebar-sublink cursor-pointer select-none">
+                  <span class="material-symbols-outlined text-[16px]">security</span>
+                  <span class="flex-1">Nos Prestations</span>
+                  <span class="material-symbols-outlined text-[16px] sidebar-group__chevron">expand_more</span>
+                </summary>
+                <nav class="mt-1 ml-space-md pl-space-sm border-l border-on-primary/15 flex flex-col gap-1">
+                  <a href="/admin/medias/prestations-gardiennage" th:class="${active == 'medias-prestations-gardiennage'} ? 'sidebar-sublink is-active' : 'sidebar-sublink'">
+                    <span class="material-symbols-outlined text-[16px]">domain</span>Gardiennage &amp; Surveillance
+                  </a>
+                  <a href="/admin/medias/prestations-evenementiel" th:class="${active == 'medias-prestations-evenementiel'} ? 'sidebar-sublink is-active' : 'sidebar-sublink'">
+                    <span class="material-symbols-outlined text-[16px]">celebration</span>Sécurité Événementielle
+                  </a>
+                  <a href="/admin/medias/prestations-maitre-chien" th:class="${active == 'medias-prestations-maitre-chien'} ? 'sidebar-sublink is-active' : 'sidebar-sublink'">
+                    <span class="material-symbols-outlined text-[16px]">pets</span>Maître-Chien
+                  </a>
+                </nav>
+              </details>
+              <!-- « Devis & Contact » : la photo de la page de contact. -->
+              <details class="sidebar-group" th:attr="open=${#strings.startsWith(active, 'medias-contact')} ? 'open' : null">
+                <summary class="sidebar-sublink cursor-pointer select-none">
+                  <span class="material-symbols-outlined text-[16px]">headset_mic</span>
+                  <span class="flex-1">Devis &amp; Contact</span>
+                  <span class="material-symbols-outlined text-[16px] sidebar-group__chevron">expand_more</span>
+                </summary>
+                <nav class="mt-1 ml-space-md pl-space-sm border-l border-on-primary/15 flex flex-col gap-1">
+                  <a href="/admin/medias/contact-agents" th:class="${active == 'medias-contact-agents'} ? 'sidebar-sublink is-active' : 'sidebar-sublink'">
+                    <span class="material-symbols-outlined text-[16px]">photo_camera</span>Agents en Situation Réelle
+                  </a>
+                </nav>
+              </details>
+            </nav>
+          </details>
+        </nav>
+      </div>
+
+      <div class="space-y-space-xs">
+        <div class="px-space-sm py-1 font-label-sm text-label-sm uppercase tracking-wider text-on-primary-container font-semibold">Activités Opérationnelles</div>
+        <nav class="flex flex-col gap-1">
+          <a href="/admin/devis" data-live-link="devis" th:class="${active == 'devis'} ? 'flex items-center gap-space-sm px-space-md py-space-sm rounded-lg font-title-md text-title-md bg-secondary-container text-on-primary' : 'flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-on-primary/10 hover:text-on-primary transition-colors font-title-md text-title-md'">
+            <span class="material-symbols-outlined text-lg">assignment_late</span><span class="flex-1">Devis &amp; Alertes</span>
+            <span th:if="${unreadDevisAlerts != null and unreadDevisAlerts > 0}" class="min-w-[1.25rem] h-5 px-1.5 rounded-full bg-[#D92D20] text-white text-[11px] font-bold leading-5 text-center" th:text="${unreadDevisAlerts}">3</span>
+          </a>
+          <a href="/admin/lucie" data-live-link="lucie" th:class="${active == 'lucie'} ? 'flex items-center gap-space-sm px-space-md py-space-sm rounded-lg font-title-md text-title-md bg-secondary-container text-on-primary' : 'flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-on-primary/10 hover:text-on-primary transition-colors font-title-md text-title-md'">
+            <span class="material-symbols-outlined text-lg">support_agent</span><span class="flex-1">Questions à Lucie</span>
+            <span th:if="${unreadLucie != null and unreadLucie > 0}" class="min-w-[1.25rem] h-5 px-1.5 rounded-full bg-[#D92D20] text-white text-[11px] font-bold leading-5 text-center" th:text="${unreadLucie}">2</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="space-y-space-xs">
+        <div class="px-space-sm py-1 font-label-sm text-label-sm uppercase tracking-wider text-on-primary-container font-semibold">Configuration &amp; Normes</div>
+        <nav class="flex flex-col gap-1">
+          <span class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-primary-container/40 font-title-md text-title-md cursor-not-allowed" title="Bientôt disponible">
+            <span class="material-symbols-outlined text-lg">tune</span>Paramètres &amp; Légal CNAPS
+          </span>
+          <span class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-primary-container/40 font-title-md text-title-md cursor-not-allowed" title="Bientôt disponible">
+            <span class="material-symbols-outlined text-lg">verified_user</span>Sécurité &amp; Audit Trail
+          </span>
+        </nav>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="p-space-md border-t border-on-primary/10 bg-primary/40">
+    <div class="flex items-center gap-space-sm">
+      <div class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center font-label-sm text-label-sm font-bold text-on-primary">FR</div>
+      <div class="flex flex-col flex-1 min-w-0">
+        <span class="font-label-sm text-label-sm text-on-primary truncate">AGD-080-2029-06-21-20240556053</span>
+        <span class="font-label-sm text-label-sm text-on-primary-container">Numéro d'agrément</span>
+      </div>
+      <span class="material-symbols-outlined text-certified-green text-sm">check_circle</span>
+    </div>
+  </div>
+</aside>
+</body>
+</html>

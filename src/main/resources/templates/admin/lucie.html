@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/admin-head :: head('Questions à Lucie – JB Sécurité')}"></head>
+<body class="bg-surface-canvas font-body-md text-body-md text-on-surface antialiased">
+<div th:replace="~{fragments/admin-sidebar :: sidebar('lucie')}"></div>
+<div class="pl-72">
+<div th:replace="~{fragments/admin-cms-topbar :: cmsTopbar}"></div>
+<main class="relative pt-16 bg-surface-canvas min-h-screen px-margin-mobile md:px-margin py-space-xl">
+  <div class="max-w-6xl mx-auto pt-space-lg">
+    <div class="flex items-end justify-between gap-space-md mb-space-lg">
+      <div>
+        <h1 class="font-headline-md text-headline-md text-primary font-bold tracking-tight">Questions à Lucie</h1>
+        <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+          Conversations des visiteurs avec l'assistante Lucie (une par visite).
+          <span th:if="${unreadLucie > 0}" class="font-semibold text-[#D92D20]" th:text="${unreadLucie} + ' non lue' + (${unreadLucie > 1} ? 's' : '') + '.'">2 non lues.</span>
+        </p>
+      </div>
+      <form th:if="${unreadLucie > 0}" th:action="@{/admin/lucie/tout-lu}" method="post">
+        <button type="submit" class="inline-flex items-center gap-space-xs px-space-md py-2 rounded-lg bg-surface-card border border-border-subtle text-on-surface hover:bg-surface-slate transition-colors font-label-md text-label-md">
+          <span class="material-symbols-outlined text-base">done_all</span>Tout marquer comme lu
+        </button>
+      </form>
+    </div>
+
+    <div class="bg-surface-card rounded-2xl border border-border-subtle/60 shadow-sm overflow-hidden">
+      <div th:if="${#lists.isEmpty(conversations)}" class="p-space-xl text-center text-on-surface-variant">
+        <span class="material-symbols-outlined text-4xl block mb-2">forum</span>
+        Aucune conversation avec Lucie pour le moment.
+      </div>
+      <table th:unless="${#lists.isEmpty(conversations)}" class="w-full text-left">
+        <thead class="bg-surface-slate font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">
+          <tr>
+            <th class="px-space-md py-3">Dernière activité</th>
+            <th class="px-space-md py-3">Première question</th>
+            <th class="px-space-md py-3">Questions</th>
+            <th class="px-space-md py-3"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="c : ${conversations}" class="border-t border-border-subtle/60 hover:bg-surface-slate/60 transition-colors"
+              th:classappend="${c.unread} ? 'bg-[#EFF6FF]/60'">
+            <td class="px-space-md py-3 whitespace-nowrap font-body-sm text-body-sm">
+              <span th:text="${c.updatedAtLabel}">27/11/2026 10:00</span>
+            </td>
+            <td class="px-space-md py-3" th:classappend="${c.unread} ? 'font-bold' : ''" th:text="${c.firstQuestion}">Question</td>
+            <td class="px-space-md py-3 font-body-sm text-body-sm" th:text="${c.questionCount}">1</td>
+            <td class="px-space-md py-3 text-right">
+              <a th:href="@{/admin/lucie/{id}(id=${c.id})}" class="inline-flex items-center gap-1 px-space-sm py-1.5 rounded-lg bg-primary-container text-on-primary hover:bg-primary transition-colors font-label-md text-label-md">
+                Ouvrir<span class="material-symbols-outlined text-base">chevron_right</span>
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+</div>
+</body>
+</html>

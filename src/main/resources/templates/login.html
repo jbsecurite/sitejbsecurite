@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/admin-head :: head('Connexion Administrateur – JB Sécurité')}"></head>
+<body class="min-h-screen flex flex-col justify-between bg-surface-canvas font-body-md text-body-md text-on-surface">
+<!-- Écran d'ouverture à l'arrivée sur la connexion (pas après un mot de passe erroné). -->
+<style>
+  .login-preloader{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;background:#0d1b3e;color:#fff;clip-path:inset(0 0 0 0);transition:clip-path .8s cubic-bezier(.76,0,.24,1)}
+  .login-preloader.is-done{clip-path:inset(0 0 100% 0)}
+  .login-preloader__logo{position:relative}
+  .login-preloader__logo img{position:relative;width:96px;height:96px;border-radius:50%;object-fit:cover;box-shadow:0 20px 50px rgba(0,0,0,.35);animation:lpLogoIn .8s cubic-bezier(.34,1.56,.64,1) both}
+  .login-preloader__logo::before{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #4b65f7;animation:lpRipple 1.4s ease-out infinite}
+  .login-preloader__text{text-align:center;animation:lpFadeUp .5s cubic-bezier(.22,1,.36,1) .3s both}
+  .login-preloader__bar{width:10rem;height:4px;overflow:hidden;border-radius:999px;background:rgba(255,255,255,.1)}
+  .login-preloader__bar span{display:block;height:100%;background:#4b65f7;animation:lpFill 1.2s ease-in-out forwards}
+  @keyframes lpLogoIn{from{opacity:0;transform:scale(.4) rotate(-30deg)}}
+  @keyframes lpRipple{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.8);opacity:0}}
+  @keyframes lpFadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes lpFill{from{width:0}to{width:100%}}
+  @media (prefers-reduced-motion:reduce){.login-preloader,.login-preloader *{animation:none!important;transition:none!important}}
+</style>
+<div th:unless="${param.error}" class="login-preloader" aria-hidden="true">
+  <div class="login-preloader__logo"><img src="/assets/images/logo-jb-securite.webp" alt=""/></div>
+  <div class="login-preloader__text">
+    <p style="font-size:1.25rem;font-weight:800;letter-spacing:.04em">JB SÉCURITÉ</p>
+    <p style="margin-top:.25rem;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#bbc3ff">Régulation &amp; Vigilance</p>
+  </div>
+  <div class="login-preloader__bar"><span></span></div>
+</div>
+<script>
+  (function () {
+    var el = document.querySelector('.login-preloader');
+    if (!el) return;
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(function () {
+      el.classList.add('is-done');
+      setTimeout(function () { el.remove(); }, 900);
+    }, reduced ? 0 : 1400);
+  })();
+</script>
+<div th:replace="~{fragments/admin-topbar :: topbar}"></div>
+<main class="w-full flex-1 flex flex-col justify-center items-center px-margin-mobile md:px-margin py-space-xl">
+<div class="flex flex-col w-full">
+<div class="w-full max-w-md mx-auto py-space-lg">
+  <div class="bg-surface-card rounded-2xl shadow-xl border border-border-subtle/50 p-space-xl">
+    <div class="flex flex-col items-center text-center mb-space-lg">
+      <div class="w-20 h-20 rounded-full bg-surface-canvas p-1.5 shadow-sm border border-border-subtle mb-space-md flex items-center justify-center">
+        <img alt="Logo JB Sécurité" class="w-full h-full object-contain" src="/assets/images/logo-jb-securite.webp"/>
+      </div>
+      <h1 class="font-headline-md text-headline-md text-primary font-bold tracking-tight">Connexion Administrateur</h1>
+      <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Accès sécurisé au tableau de bord</p>
+    </div>
+
+    <div th:if="${param.error}" class="mb-space-md p-space-sm rounded-lg bg-[#FEF3F2] border border-[#D92D20]/30 flex items-center gap-2 text-[#D92D20] font-label-md text-label-md">
+      <span class="material-symbols-outlined text-[18px]">error</span>
+      <span>E-mail ou mot de passe incorrect.</span>
+    </div>
+    <div th:if="${param.locked}" class="mb-space-md p-space-sm rounded-lg bg-[#FEF3F2] border border-[#D92D20]/30 flex items-center gap-2 text-[#D92D20] font-label-md text-label-md">
+      <span class="material-symbols-outlined text-[18px]">lock</span>
+      <span>Trop de codes incorrects : reconnectez-vous pour recevoir un nouveau code.</span>
+    </div>
+    <div th:if="${param.logout}" class="mb-space-md p-space-sm rounded-lg bg-surface-slate border border-border-subtle flex items-center gap-2 text-on-surface-variant font-label-md text-label-md">
+      <span class="material-symbols-outlined text-[18px]">check_circle</span>
+      <span>Vous avez été déconnecté.</span>
+    </div>
+
+    <form class="space-y-space-md" id="secure-login-form" method="post" th:action="@{/login}">
+      <div>
+        <label class="block font-label-md text-label-md text-on-surface mb-1.5" for="identifier-input">Adresse e-mail</label>
+        <div class="relative">
+          <div class="absolute inset-y-0 left-0 pl-space-md flex items-center pointer-events-none text-on-surface-variant"><span class="material-symbols-outlined text-[20px]">mail</span></div>
+          <input autocomplete="email" class="w-full pl-11 pr-space-md py-3 bg-surface-canvas border border-border-subtle rounded-xl font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-card focus:border-secondary transition-all" id="identifier-input" name="email" placeholder="admin@jb-securite.fr" required="" type="email"/>
+        </div>
+      </div>
+      <div>
+        <label class="block font-label-md text-label-md text-on-surface mb-1.5" for="password-input">Mot de passe</label>
+        <div class="relative">
+          <div class="absolute inset-y-0 left-0 pl-space-md flex items-center pointer-events-none text-on-surface-variant"><span class="material-symbols-outlined text-[20px]">key</span></div>
+          <input autocomplete="current-password" class="w-full pl-11 pr-11 py-3 bg-surface-canvas border border-border-subtle rounded-xl font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-card focus:border-secondary transition-all" id="password-input" name="password" placeholder="••••••••••••" required="" type="password"/>
+          <button aria-label="Afficher ou masquer le mot de passe" class="absolute inset-y-0 right-0 pr-space-md flex items-center text-on-surface-variant hover:text-on-surface" onclick="togglePasswordVisibility()" type="button"><span class="material-symbols-outlined text-[20px]" id="password-toggle-icon">visibility</span></button>
+        </div>
+      </div>
+      <div class="pt-2">
+        <button class="w-full bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg py-3.5 px-space-lg rounded-xl shadow-md transition-all duration-200 flex items-center justify-center gap-2 group" id="submit-login-button" type="submit"><span class="material-symbols-outlined text-[18px]">lock</span><span>Se connecter</span><span class="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1">arrow_forward</span></button>
+      </div>
+    </form>
+    <div class="mt-space-lg pt-space-md border-t border-border-subtle/60 text-center">
+      <div class="flex items-center justify-center gap-1.5 font-label-sm text-label-sm text-outline"><span class="material-symbols-outlined text-[16px] text-certified-green">shield_lock</span><span>Session chiffrée SSL • Accès restreint JB Sécurité</span></div>
+    </div>
+  </div>
+</div>
+</div>
+<script>
+  function togglePasswordVisibility() {
+    const passwordInput = document.getElementById('password-input');
+    const toggleIcon = document.getElementById('password-toggle-icon');
+    if (passwordInput.type === 'password') {
+      passwordInput.type = 'text';
+      toggleIcon.textContent = 'visibility_off';
+    } else {
+      passwordInput.type = 'password';
+      toggleIcon.textContent = 'visibility';
+    }
+  }
+</script>
+</main>
+<div th:replace="~{fragments/admin-footer :: footer}"></div>
+</body>
+</html>

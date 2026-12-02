@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<header th:fragment="cmsTopbar" class="fixed top-0 left-72 right-0 h-16 bg-surface-card/90 backdrop-blur-xl border-b border-border-subtle z-40 flex items-center justify-between px-space-lg">
+  <div class="flex items-center gap-space-md">
+    <div class="flex items-center gap-space-xs bg-surface-slate px-space-sm py-1.5 rounded-lg border border-border-subtle">
+      <span class="material-symbols-outlined text-on-surface-variant text-base">layers</span>
+      <span class="font-label-sm text-label-sm text-on-surface-variant">Environnement:</span>
+      <span class="font-label-sm text-label-sm font-bold text-on-surface">Production</span>
+    </div>
+    <a class="inline-flex items-center gap-space-xs px-space-sm py-1.5 rounded-lg bg-surface-container text-secondary hover:bg-secondary hover:text-on-secondary transition-colors font-label-md text-label-md" href="/index.html" target="_blank">
+      <span class="material-symbols-outlined text-base">open_in_new</span>Voir le site en direct
+    </a>
+  </div>
+  <div class="flex items-center gap-space-lg">
+    <!-- Cloche : nouveaux devis et nouvelles questions à Lucie (même mécanique d'ouverture que le menu du compte). -->
+    <div class="relative" data-user-menu data-quote-bell>
+      <button class="relative p-space-sm rounded-lg text-on-surface-variant hover:bg-surface-slate transition-colors" type="button"
+              data-user-menu-toggle aria-haspopup="true" aria-expanded="false"
+              th:aria-label="${unreadAlerts != null and unreadAlerts > 0} ? ${unreadAlerts + ' nouvelle(s) alerte(s)'} : 'Notifications'">
+        <span class="material-symbols-outlined">notifications</span>
+        <span th:if="${unreadAlerts != null and unreadAlerts > 0}" data-quote-badge
+              class="absolute top-0.5 right-0.5 min-w-[1.15rem] h-[1.15rem] px-1 rounded-full bg-[#D92D20] text-white text-[10px] font-bold leading-[1.15rem] text-center ring-2 ring-white"
+              th:text="${unreadAlerts > 99} ? '99+' : ${unreadAlerts}">3</span>
+      </button>
+      <div class="hidden absolute right-0 top-full mt-3 user-menu" style="width:24rem;max-height:calc(100vh - 6rem);overflow-y:auto" data-user-menu-panel>
+        <div class="user-menu__head flex items-center justify-between">
+          <div class="user-menu__name">Demandes de devis</div>
+          <span th:if="${unreadQuotes != null and unreadQuotes > 0}" class="text-[12px] font-semibold text-[#D92D20]"
+                th:text="${unreadQuotes} + ' non lue' + (${unreadQuotes > 1} ? 's' : '')">3 non lues</span>
+        </div>
+        <div class="user-menu__sep" style="margin-top:0"></div>
+        <div th:if="${latestQuotes == null or #lists.isEmpty(latestQuotes)}" class="px-6 py-4 text-center text-[14px] text-[#6b7280]">
+          Aucune demande de devis pour le moment.
+        </div>
+        <a th:each="q : ${latestQuotes}" th:href="@{/admin/devis/{id}(id=${q.id})}" class="user-menu__item" style="align-items:flex-start;gap:1rem">
+          <span class="material-symbols-outlined" th:style="${q.urgent} ? 'color:#D92D20' : ''" th:text="${q.urgent} ? 'priority_high' : 'request_quote'">request_quote</span>
+          <span class="user-menu__label" style="min-width:0">
+            <span class="block truncate" th:style="${q.unread} ? 'font-weight:700' : ''" th:text="${q.nom}">Nom</span>
+            <span class="block truncate text-[13px] text-[#6b7280] font-normal" th:text="${q.mission}">Mission</span>
+            <span class="block text-[12px] text-[#9ca3af] font-normal">
+              <span th:text="${q.createdAtLabel}">27/11/2026 10:00</span><span th:if="${q.urgent}" class="ml-1 font-semibold text-[#D92D20]">· Urgent</span>
+            </span>
+          </span>
+        </a>
+        <a href="/admin/devis" class="user-menu__item" style="justify-content:center;font-weight:600;color:#1d4ed8;padding-top:.5rem;padding-bottom:.5rem">Voir tous les devis</a>
+
+        <div class="user-menu__sep"></div>
+        <div class="user-menu__head flex items-center justify-between" style="padding-top:.5rem">
+          <div class="user-menu__name">Candidatures RH</div>
+          <span th:if="${unreadApplications != null and unreadApplications > 0}" class="text-[12px] font-semibold text-[#D92D20]"
+                th:text="${unreadApplications} + ' non lue' + (${unreadApplications > 1} ? 's' : '')">1 non lue</span>
+        </div>
+        <div th:if="${latestApplications == null or #lists.isEmpty(latestApplications)}" class="px-6 py-4 text-center text-[14px] text-[#6b7280]">
+          Aucune candidature pour le moment.
+        </div>
+        <a th:each="a : ${latestApplications}" th:href="@{/admin/devis/candidatures/{id}(id=${a.id})}" class="user-menu__item" style="align-items:flex-start;gap:1rem">
+          <span class="material-symbols-outlined">badge</span>
+          <span class="user-menu__label" style="min-width:0">
+            <span class="block truncate" th:style="${a.unread} ? 'font-weight:700' : ''" th:text="${a.nom}">Nom</span>
+            <span class="block truncate text-[13px] text-[#6b7280] font-normal" th:text="${a.specialite}">Spécialité</span>
+            <span class="block text-[12px] text-[#9ca3af] font-normal" th:text="${a.createdAtLabel}">27/11/2026 10:00</span>
+          </span>
+        </a>
+        <a href="/admin/devis?onglet=candidatures" class="user-menu__item" style="justify-content:center;font-weight:600;color:#1d4ed8;padding-top:.5rem;padding-bottom:.5rem">Voir toutes les candidatures</a>
+
+        <div class="user-menu__sep"></div>
+        <div class="user-menu__head flex items-center justify-between" style="padding-top:.5rem">
+          <div class="user-menu__name">Questions à Lucie</div>
+          <span th:if="${unreadLucie != null and unreadLucie > 0}" class="text-[12px] font-semibold text-[#D92D20]"
+                th:text="${unreadLucie} + ' non lue' + (${unreadLucie > 1} ? 's' : '')">2 non lues</span>
+        </div>
+        <div th:if="${latestLucie == null or #lists.isEmpty(latestLucie)}" class="px-6 py-4 text-center text-[14px] text-[#6b7280]">
+          Aucune conversation avec Lucie pour le moment.
+        </div>
+        <a th:each="c : ${latestLucie}" th:href="@{/admin/lucie/{id}(id=${c.id})}" class="user-menu__item" style="align-items:flex-start;gap:1rem">
+          <span class="material-symbols-outlined">support_agent</span>
+          <span class="user-menu__label" style="min-width:0">
+            <span class="block truncate" th:style="${c.unread} ? 'font-weight:700' : ''" th:text="${c.firstQuestion}">Question</span>
+            <span class="block text-[12px] text-[#9ca3af] font-normal"
+                  th:text="${c.updatedAtLabel} + ' · ' + ${c.questionCount} + ' question' + (${c.questionCount > 1} ? 's' : '')">27/11/2026 10:00 · 2 questions</span>
+          </span>
+        </a>
+        <a href="/admin/lucie" class="user-menu__item" style="justify-content:center;font-weight:600;color:#1d4ed8;padding-top:.5rem;padding-bottom:.5rem">Voir toutes les conversations</a>
+      </div>
+    </div>
+    <div class="h-6 w-px bg-border-subtle"></div>
+    <div class="relative" data-user-menu>
+      <button type="button" class="flex items-center gap-space-sm rounded-lg px-space-xs py-1 hover:bg-surface-slate transition-colors" data-user-menu-toggle aria-label="Menu du compte" aria-haspopup="true" aria-expanded="false">
+        <span class="material-symbols-outlined text-on-surface-variant text-3xl">account_circle</span>
+        <span class="material-symbols-outlined text-on-surface-variant text-base">expand_more</span>
+      </button>
+      <!-- Menu du compte : en-tête nom + e-mail, liste aérée d'icônes fines,
+           séparateurs fins entre les groupes. -->
+      <style>
+        .user-menu { width: 21rem; border-radius: 1.5rem; padding: .5rem 0; background: #fff;
+          box-shadow: 0 12px 40px rgba(15, 23, 42, .14), 0 2px 8px rgba(15, 23, 42, .06); }
+        .user-menu__head { padding: 1rem 1.5rem .75rem; }
+        .user-menu__name { font-size: 17px; font-weight: 700; color: #111827; line-height: 1.3; }
+        .user-menu__mail { font-size: 13px; color: #6b7280; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .user-menu__item { width: 100%; display: flex; align-items: center; gap: 1.25rem; padding: .8rem 1.5rem;
+          font-size: 15px; font-weight: 500; color: #1f2937; text-align: left; background: none; border: 0; cursor: pointer;
+          transition: background-color .15s; }
+        .user-menu__item:hover { background: #f3f4f8; }
+        .user-menu__item .material-symbols-outlined { font-size: 22px; color: #374151; font-variation-settings: 'wght' 300; }
+        .user-menu__label { flex: 1; }
+        .user-menu__sep { height: 1px; background: #e5e7eb; margin: .5rem 1rem; }
+      </style>
+      <div class="hidden absolute right-0 top-full mt-3 user-menu" data-user-menu-panel>
+        <div class="user-menu__head">
+          <div class="user-menu__name">Administrateur</div>
+          <div class="user-menu__mail" sec:authentication="name">admin@jb-securite.fr</div>
+        </div>
+        <a href="/admin/pages" class="user-menu__item">
+          <span class="material-symbols-outlined">edit_note</span><span class="user-menu__label">Gérer les pages du site</span>
+        </a>
+        <a href="/admin/medias" class="user-menu__item">
+          <span class="material-symbols-outlined">perm_media</span><span class="user-menu__label">Gérer les photos du site</span>
+        </a>
+        <div class="user-menu__sep"></div>
+        <a href="/admin/mot-de-passe" class="user-menu__item">
+          <span class="material-symbols-outlined">key</span><span class="user-menu__label">Changer le mot de passe</span>
+        </a>
+        <div class="user-menu__sep"></div>
+        <form th:action="@{/logout}" method="post">
+          <button type="submit" class="user-menu__item">
+            <span class="material-symbols-outlined">logout</span><span class="user-menu__label">Se déconnecter</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script th:inline="none">
+  (function () {
+    document.addEventListener('click', function (e) {
+      var container = e.target.closest('[data-user-menu]');
+      document.querySelectorAll('[data-user-menu-panel]').forEach(function (panel) {
+        var ownerContainer = panel.closest('[data-user-menu]');
+        var isOpen = ownerContainer === container;
+        if (!isOpen) {
+          panel.classList.add('hidden');
+          var toggle = ownerContainer.querySelector('[data-user-menu-toggle]');
+          if (toggle) toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+      if (container && e.target.closest('[data-user-menu-toggle]')) {
+        var panel = container.querySelector('[data-user-menu-panel]');
+        var toggle = container.querySelector('[data-user-menu-toggle]');
+        var willOpen = panel.classList.contains('hidden');
+        panel.classList.toggle('hidden', !willOpen);
+        toggle.setAttribute('aria-expanded', String(willOpen));
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('[data-user-menu-panel]:not(.hidden)').forEach(function (panel) {
+          panel.classList.add('hidden');
+          var toggle = panel.closest('[data-user-menu]').querySelector('[data-user-menu-toggle]');
+          if (toggle) toggle.setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
+  })();
+  </script>
+  <!-- Alertes en direct : nouveau devis ou nouvelle question à Lucie, sans recharger la page. -->
+  <script th:inline="none">
+  (function () {
+    var STATE_URL = '/admin/notifications/etat';
+    var INTERVAL = 5000;
+    var last = null;
+    var stopped = false;
+
+    function signature(s) {
+      return {
+        quote: s.latestQuote ? s.latestQuote.id : 0,
+        application: s.latestApplication ? s.latestApplication.id : 0,
+        lucie: s.latestLucie ? s.latestLucie.id + ':' + s.latestLucie.questionCount : ''
+      };
+    }
+
+    function beep() {
+      try {
+        var Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        var ctx = new Ctx();
+        [0, 0.18].forEach(function (delay) {
+          var o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine'; o.frequency.value = 880;
+          g.gain.setValueAtTime(0.0001, ctx.currentTime + delay);
+          g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + delay + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + delay + 0.15);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(ctx.currentTime + delay); o.stop(ctx.currentTime + delay + 0.16);
+        });
+        setTimeout(function () { ctx.close(); }, 1000);
+      } catch (e) { /* son indisponible : le bandeau suffit */ }
+    }
+
+    function toast(title, text, href, urgent) {
+      // Ajouté au <body> : la barre (backdrop-blur) piégerait un élément position:fixed.
+      var box = document.querySelector('[data-live-toasts]');
+      if (!box) {
+        box = document.createElement('div');
+        box.setAttribute('data-live-toasts', '');
+        box.style.cssText = 'position:fixed;right:1.5rem;bottom:1.5rem;z-index:100;display:flex;flex-direction:column;gap:.75rem;max-width:24rem';
+        document.body.appendChild(box);
+      }
+      var a = document.createElement('a');
+      a.href = href;
+      a.setAttribute('role', 'alert');
+      a.style.cssText = 'display:flex;gap:.75rem;align-items:flex-start;background:#fff;border:1px solid #D8DEE9;'
+        + 'border-left:4px solid ' + (urgent ? '#D92D20' : '#2d4add') + ';border-radius:.5rem;padding:.875rem 1rem;'
+        + 'box-shadow:0 10px 30px rgba(13,27,62,.18);color:#161b2c;text-decoration:none';
+      var icon = document.createElement('span');
+      icon.className = 'material-symbols-outlined';
+      icon.style.color = urgent ? '#D92D20' : '#2d4add';
+      icon.textContent = urgent ? 'priority_high' : 'notifications_active';
+      var body = document.createElement('span');
+      body.style.minWidth = '0';
+      var t = document.createElement('strong');
+      t.style.cssText = 'display:block;font-size:14px';
+      t.textContent = title;
+      var p = document.createElement('span');
+      p.style.cssText = 'display:block;font-size:13px;color:#45464e;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
+      p.textContent = text;
+      body.appendChild(t); body.appendChild(p);
+      a.appendChild(icon); a.appendChild(body);
+      box.appendChild(a);
+      setTimeout(function () { a.remove(); }, 15000);
+    }
+
+    function systemNotify(title, text, href) {
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      try {
+        var n = new Notification(title, { body: text, tag: href });
+        n.onclick = function () { window.focus(); location.href = href; };
+      } catch (e) { /* ignoré */ }
+    }
+
+    function alertNew(title, text, href, urgent) {
+      toast(title, text, href, urgent);
+      systemNotify(title, text, href);
+      beep();
+      document.title = '(!) ' + document.title.replace(/^\(!\) /, '');
+    }
+
+    // Recharge la cloche et les compteurs de la barre latérale depuis le tableau de bord.
+    function refreshCounters() {
+      fetch('/admin', { credentials: 'same-origin', cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.text() : null; })
+        .then(function (html) {
+          if (!html) return;
+          var doc = new DOMParser().parseFromString(html, 'text/html');
+          var bell = document.querySelector('[data-quote-bell]');
+          var freshBell = doc.querySelector('[data-quote-bell]');
+          if (bell && freshBell) {
+            var btn = bell.querySelector('[data-user-menu-toggle]');
+            var freshBtn = freshBell.querySelector('[data-user-menu-toggle]');
+            if (btn && freshBtn) {
+              btn.innerHTML = freshBtn.innerHTML;
+              btn.setAttribute('aria-label', freshBtn.getAttribute('aria-label') || 'Notifications');
+            }
+            var panel = bell.querySelector('[data-user-menu-panel]');
+            var freshPanel = freshBell.querySelector('[data-user-menu-panel]');
+            if (panel && freshPanel) panel.innerHTML = freshPanel.innerHTML;
+          }
+          ['devis', 'lucie'].forEach(function (key) {
+            var link = document.querySelector('[data-live-link="' + key + '"]');
+            var fresh = doc.querySelector('[data-live-link="' + key + '"]');
+            if (link && fresh) link.innerHTML = fresh.innerHTML;
+          });
+        })
+        .catch(function () {});
+    }
+
+    function poll() {
+      if (stopped) return;
+      fetch(STATE_URL, { credentials: 'same-origin', cache: 'no-store', headers: { 'Accept': 'application/json' } })
+        .then(function (r) {
+          var type = r.headers.get('Content-Type') || '';
+          if (!r.ok || type.indexOf('application/json') === -1) { stopped = true; return null; } // session expirée
+          return r.json();
+        })
+        .then(function (s) {
+          if (!s) return;
+          var sig = signature(s);
+          if (last) {
+            var changed = false;
+            if (sig.quote && sig.quote !== last.quote) {
+              var q = s.latestQuote;
+              alertNew(q.urgent ? 'Nouvelle demande de devis URGENTE' : 'Nouvelle demande de devis',
+                q.nom + (q.societe ? ' (' + q.societe + ')' : '') + ' · ' + q.mission,
+                '/admin/devis/' + q.id, q.urgent);
+              changed = true;
+            }
+            if (sig.application && sig.application !== last.application) {
+              var a = s.latestApplication;
+              alertNew('Nouvelle candidature RH', a.nom + ' · ' + a.specialite,
+                '/admin/devis/candidatures/' + a.id, false);
+              changed = true;
+            }
+            if (sig.lucie && sig.lucie !== last.lucie) {
+              var c = s.latestLucie;
+              alertNew(c.questionCount > 1 ? 'Nouvelle question à Lucie (' + c.questionCount + 'e de la visite)' : 'Nouvelle question à Lucie',
+                c.firstQuestion, '/admin/lucie/' + c.id, false);
+              changed = true;
+            }
+            if (changed) refreshCounters();
+          }
+          last = sig;
+        })
+        .catch(function () { /* réseau momentanément indisponible : on réessaie */ });
+    }
+
+    // Autorisation des notifications du navigateur : demandée au premier clic sur la cloche.
+    var bellToggle = document.querySelector('[data-quote-bell] [data-user-menu-toggle]');
+    if (bellToggle && 'Notification' in window && Notification.permission === 'default') {
+      bellToggle.addEventListener('click', function () { Notification.requestPermission(); }, { once: true });
+    }
+    window.addEventListener('focus', function () { document.title = document.title.replace(/^\(!\) /, ''); });
+
+    poll();
+    setInterval(poll, INTERVAL);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) poll(); });
+  })();
+  </script>
+</header>
+</body>
+</html>

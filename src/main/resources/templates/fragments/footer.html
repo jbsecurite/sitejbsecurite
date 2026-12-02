@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:fragment="footer">
+  <!-- Infos légales et réseaux : back-office > Gestion des Pages > « Infos légales & Réseaux ». -->
+  <footer class="footer" th:with="site=${@siteInfo.current()}">
+    <div class="container">
+      <div class="footer__grid" data-stagger="0.12">
+        <div class="stack-md">
+          <a href="index.html" class="footer__brand">
+            <img src="assets/images/logo-jb-securite.webp" alt="" class="footer__logo">
+            <span class="col">
+              <span class="h4 c-white">JB SÉCURITÉ</span>
+              <span class="label-sm upper c-navy-muted">Régulation &amp; Vigilance</span>
+            </span>
+          </a>
+          <p class="small c-navy-muted">Société privée de surveillance humaine, de gardiennage cynophile et de sécurisation événementielle. Dispositifs opérationnels conformes aux exigences CNAPS.</p>
+          <div class="footer__social">
+            <a th:href="${site.instagramUrl}" href="https://www.instagram.com/jb_securite/"
+               target="_blank" rel="noopener" aria-label="JB Sécurité sur Instagram" title="Instagram">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a th:href="${site.facebookUrl}" href="https://www.facebook.com/people/JB-Secu/61579480097419/"
+               target="_blank" rel="noopener" aria-label="JB Sécurité sur Facebook" title="Facebook">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h4>Pôles d'Expertise</h4>
+          <ul class="footer__links">
+            <li><a href="nos-prestations.html?filtre=gardiennage">Surveillance &amp; Gardiennage</a></li>
+            <li><a href="nos-prestations.html?filtre=evenementiel">Sécurité Événementielle</a></li>
+            <li><a href="nos-prestations.html?filtre=cynophile">Agent Cynophile / Maître-chien</a></li>
+            <li><a href="nos-prestations.html?filtre=protection">Protection &amp; Accompagnement VIP</a></li>
+            <li><a href="nos-prestations.html#habilitations">Sécurité Incendie SSIAP 1 &amp; 2</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Navigation Rapide</h4>
+          <ul class="footer__links">
+            <li><a href="index.html">Accueil Institutionnel</a></li>
+            <li><a href="notre-equipe.html">Encadrement &amp; Équipe</a></li>
+            <li><a href="devis-contact.html">Demande de Cotation</a></li>
+            <li><a href="notre-equipe.html#deontologie">Réglementation CNAPS</a></li>
+            <li><a href="mentions-legales.html">Mentions légales &amp; confidentialité</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Permanence &amp; Poste Central</h4>
+          <div class="footer__contact">
+            <a href="tel:+33762107418"><span class="mi mi-16 c-red">call</span><strong class="c-white">Ligne d'Urgence : 07 62 10 74 18</strong></a>
+            <a href="tel:+33980265590"><span class="mi mi-16">call</span>Standard : 09 80 26 55 90</a>
+            <a href="https://wa.me/33786747759" target="_blank" rel="noopener"><span class="mi mi-16">chat</span>WhatsApp : 07 86 74 77 59</a>
+            <a href="mailto:contact@jbsecurite.fr"><span class="mi mi-16">mail</span>contact@jbsecurite.fr</a>
+            <p><span class="mi mi-16">schedule</span>Disponibilité 24h/24, 7j/7 - 365j</p>
+            <p><span class="mi mi-16">location_on</span><span th:text="${site.headOffice}">53 avenue de l'Europe, Bureau 4 bis, 80080 Amiens</span></p>
+          </div>
+        </div>
+      </div>
+      <p class="footer__legal" th:text="|${site.legalFormShort} au capital de ${site.capital} – Siège social : ${site.headOffice} – SIREN ${site.siren} – SIRET ${site.siret} – ${site.rcs} – Autorisation d'exercer n° ${site.authorization} – Numéro d'agrément AGD-080-2029-06-21-20240556053|">SASU au capital de 1 000 euros – Siège social : 53 avenue de l'Europe, Bureau 4 bis, 80080 Amiens – SIREN 931 108 823 – SIRET 931 108 823 00028 – R.C.S. d'Amiens 931 108 823 – Autorisation d'exercer n° AUT-080-2123-10-29-20240955140 – Numéro d'agrément AGD-080-2029-06-21-20240556053</p>
+      <div class="footer__bottom">
+        <p>© <span data-year>2026</span> <th:block th:text="${site.companyName}">JB Sécurité</th:block>. Tous droits réservés.</p>
+        <p th:text="${legalFooter != null ? legalFooter.legalNotice : 'L''autorisation d''exercice ne confère aucune prérogative de puissance publique à l''entreprise ou aux personnes qui en bénéficient (Art. L612-14 CSI).'}">L'autorisation d'exercice ne confère aucune prérogative de puissance publique à l'entreprise ou aux personnes qui en bénéficient (Art. L612-14 CSI).</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="totop" aria-label="Revenir en haut de la page"><span class="mi">arrow_upward</span></button>
+  <a href="tel:+33762107418" class="fcall" aria-label="Appeler l'astreinte au 07 62 10 74 18">
+    Astreinte 24/7 : 07 62 10 74 18
+  </a>
+  <th:block th:replace="~{fragments/lucie :: widget}"></th:block>
+</th:block>
+</body>
+</html>

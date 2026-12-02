@@ -1,0 +1,10 @@
+# Seuls pom.xml et src/ sont utiles à la construction de l'image.
+target/
+data/
+config/
+.env
+*.log
+.git/
+.idea/
+.vscode/
+*.iml

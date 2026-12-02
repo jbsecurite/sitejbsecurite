@@ -1,0 +1,202 @@
+/* ==========================================================================
+   Cadrage rectangulaire du back-office
+   --------------------------------------------------------------------------
+   Le cadre reproduit exactement la forme de la vignette publique, et l'image
+   y est rendue avec les mêmes règles CSS que sur le site (object-position +
+   scale ancré sur le point focal) : ce que l'on voit ici est ce qui sera
+   publié. Le fichier téléversé n'est jamais retouché.
+   ========================================================================== */
+
+/* Bouton « Choisir un fichier » de tous les champs d'envoi du back-office :
+   même design que le bouton bleu « Téléverser de nouvelles photos ». */
+html input[type="file"] {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 13px;
+  color: #45464e;
+  max-width: 100%;
+}
+/* Pas de cadre gris de champ texte autour : le bouton se suffit. */
+html input[type="file"].slot-input,
+html input[type="file"].admin-input,
+html input[type="file"].slot-input:focus,
+html input[type="file"].admin-input:focus {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+html input[type="file"]::file-selector-button {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 0.75rem;
+  padding: 0.625rem 1rem 0.625rem 2.375rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background-color: #2d4add;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960' fill='%23ffffff'%3E%3Cpath d='M260-160q-91 0-155.5-63T40-377q0-78 47-139t123-78q25-92 100-149t170-57q117 0 198.5 81.5T760-520q69 8 114.5 59.5T920-340q0 75-52.5 127.5T740-160H520q-33 0-56.5-23.5T440-240v-206l-64 62-56-56 160-160 160 160-56 56-64-62v206h220q42 0 71-29t29-71q0-42-29-71t-71-29h-60v-80q0-83-58.5-141.5T480-720q-83 0-141.5 58.5T280-520h-20q-58 0-99 41t-41 99q0 58 41 99t99 41h100v80H260Zm220-280Z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 0.875rem center;
+  background-size: 18px 18px;
+  color: #ffffff;
+  font: 600 12px/16px Inter, system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+html input[type="file"]:hover::file-selector-button { background-color: #4b65f7; }
+html input[type="file"]:focus-visible { outline: none; }
+html input[type="file"]:focus-visible::file-selector-button { outline: 3px solid #bbc3ff; outline-offset: 2px; }
+html input[type="file"]:disabled::file-selector-button { opacity: 0.5; cursor: not-allowed; }
+
+/* Vignettes de l'admin : même rendu du cadrage que sur le site public,
+   pour que la carte montre exactement ce que verra le visiteur. */
+img.is-framed, video.is-framed {
+  object-position: var(--crop-x, 50%) var(--crop-y, 50%);
+  transform: scale(var(--crop-zoom, 1));
+  transform-origin: var(--crop-x, 50%) var(--crop-y, 50%);
+}
+
+.rcrop {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  /* Jamais plus large que la carte qui l'accueille, même dans la grille
+     étroite des sections : tout doit rester lisible et cliquable. */
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.rcrop__frame {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: #eef2f8;
+  border: 1px solid #d8dee9;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.rcrop__frame.is-dragging {
+  cursor: grabbing;
+}
+
+.rcrop__frame img,
+.rcrop__frame video {
+  display: block;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--crop-x, 50%) var(--crop-y, 50%);
+  transform: scale(var(--crop-zoom, 1));
+  transform-origin: var(--crop-x, 50%) var(--crop-y, 50%);
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* Tant qu'aucun fichier n'est choisi, on n'affiche que le message d'invite. */
+.rcrop__frame.is-empty img,
+.rcrop__frame.is-empty video,
+.rcrop__frame img:not([src]),
+.rcrop__frame video[hidden] {
+  display: none;
+}
+
+.rcrop__frame:not(.is-empty) .rcrop__empty {
+  display: none;
+}
+
+.rcrop__empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.75rem;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #45464e;
+}
+
+/* Repères de tiers : aident à poser un visage ou une ligne d'horizon. */
+.rcrop__guides {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, transparent calc(33.33% - 1px), rgba(255, 255, 255, 0.5) 33.33%, transparent calc(33.33% + 1px)),
+    linear-gradient(to right, transparent calc(66.66% - 1px), rgba(255, 255, 255, 0.5) 66.66%, transparent calc(66.66% + 1px)),
+    linear-gradient(to bottom, transparent calc(33.33% - 1px), rgba(255, 255, 255, 0.5) 33.33%, transparent calc(33.33% + 1px)),
+    linear-gradient(to bottom, transparent calc(66.66% - 1px), rgba(255, 255, 255, 0.5) 66.66%, transparent calc(66.66% + 1px));
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.rcrop__frame:hover .rcrop__guides,
+.rcrop__frame.is-dragging .rcrop__guides {
+  opacity: 1;
+}
+
+.rcrop__frame.is-empty .rcrop__guides {
+  opacity: 0;
+}
+
+/* Phrase d'invite : contrairement à l'étiquette, elle doit pouvoir revenir
+   à la ligne, sinon elle est coupée au bord de la carte. */
+.rcrop__hint {
+  font-size: 11px;
+  line-height: 1.45;
+  color: #45464e;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.rcrop__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  max-width: 320px;
+  min-width: 0;
+}
+
+.rcrop__label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #76767f;
+  white-space: nowrap;
+}
+
+.rcrop__range {
+  /* flex-basis nulle + min-width 0 : le curseur rétrécit au lieu de pousser
+     le bouton « Recentrer » hors de la carte. */
+  flex: 1 1 4rem;
+  min-width: 0;
+  accent-color: #2d4add;
+}
+
+.rcrop__reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #45464e;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.rcrop__reset:hover {
+  color: #2d4add;
+}

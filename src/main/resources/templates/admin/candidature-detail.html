@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/admin-head :: head('Candidature – JB Sécurité')}"></head>
+<body class="bg-surface-canvas font-body-md text-body-md text-on-surface antialiased">
+<div th:replace="~{fragments/admin-sidebar :: sidebar('devis')}"></div>
+<div class="pl-72">
+<div th:replace="~{fragments/admin-cms-topbar :: cmsTopbar}"></div>
+<main class="relative pt-16 bg-surface-canvas min-h-screen px-margin-mobile md:px-margin py-space-xl">
+  <div class="max-w-3xl mx-auto pt-space-lg">
+    <a class="inline-flex items-center gap-space-xs text-on-surface-variant hover:text-secondary transition-colors font-label-md text-label-md mb-space-md" href="/admin/devis?onglet=candidatures">
+      <span class="material-symbols-outlined text-[16px]">arrow_back</span><span>Retour aux candidatures</span>
+    </a>
+
+    <div class="bg-surface-card rounded-2xl shadow-sm border border-border-subtle/60 p-space-xl">
+      <div class="mb-space-lg">
+        <p class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant" th:text="'Candidature n° ' + ${candidature.id} + ' · reçue le ' + ${candidature.createdAtLabel}">Candidature n° 1</p>
+        <h1 class="font-headline-md text-headline-md text-primary font-bold tracking-tight mt-1" th:text="${candidature.nom}">Nom</h1>
+        <p class="text-on-surface-variant" th:text="${candidature.specialite}">Spécialité</p>
+      </div>
+
+      <div class="flex flex-wrap gap-space-sm mb-space-lg">
+        <a th:href="'tel:' + ${candidature.telephone}" class="inline-flex items-center gap-space-xs px-space-md py-2 rounded-lg bg-primary-container text-on-primary hover:bg-primary transition-colors font-label-md text-label-md">
+          <span class="material-symbols-outlined text-base">call</span><span th:text="${candidature.telephone}">06</span>
+        </a>
+        <a th:if="${candidature.email}" th:href="'mailto:' + ${candidature.email}" class="inline-flex items-center gap-space-xs px-space-md py-2 rounded-lg bg-surface-card border border-border-subtle text-on-surface hover:bg-surface-slate transition-colors font-label-md text-label-md">
+          <span class="material-symbols-outlined text-base">mail</span><span th:text="${candidature.email}">mail</span>
+        </a>
+      </div>
+
+      <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-space-lg gap-y-space-md">
+        <div><dt class="font-label-sm text-label-sm text-on-surface-variant">N° carte pro CNAPS</dt><dd class="font-medium" th:text="${candidature.cartePro}">-</dd></div>
+        <div><dt class="font-label-sm text-label-sm text-on-surface-variant">Spécialité principale</dt><dd class="font-medium" th:text="${candidature.specialite}">-</dd></div>
+        <div><dt class="font-label-sm text-label-sm text-on-surface-variant">Disponibilités</dt><dd class="font-medium" th:text="${candidature.disponibilites}">-</dd></div>
+        <div><dt class="font-label-sm text-label-sm text-on-surface-variant">Téléphone</dt><dd class="font-medium" th:text="${candidature.telephone}">-</dd></div>
+        <div><dt class="font-label-sm text-label-sm text-on-surface-variant">E-mail</dt><dd class="font-medium break-all" th:text="${candidature.email} ?: '-'">-</dd></div>
+      </dl>
+
+      <p class="mt-space-lg font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+        <span class="material-symbols-outlined text-base" th:text="${candidature.emailSent} ? 'mark_email_read' : 'unsubscribe'">mail</span>
+        <span th:text="${candidature.emailSent} ? 'Alerte e-mail envoyée au gérant.' : 'Aucune alerte e-mail envoyée (serveur e-mail non configuré ou envoi en échec).'">-</span>
+      </p>
+    </div>
+  </div>
+</main>
+</div>
+</body>
+</html>

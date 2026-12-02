@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <!-- Aperçu admin rendu à une URL imbriquée (/admin/pages/accueil/preview) : sans ce <base>,
+       tous les chemins relatifs (assets, liens internes) se résoudraient sous ce chemin au lieu de la racine. -->
+  <base th:if="${previewMode}" href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JB Sécurité – Sécurité privée &amp; gardiennage à Amiens</title>
+  <meta name="description" content="JB Sécurité : société de sécurité privée agréée CNAPS à Amiens. Gardiennage, sécurité événementielle, maître-chien, filtrage et protection VIP en Hauts-de-France et Île-de-France.">
+  <th:block th:replace="~{fragments/head-assets :: assets}"></th:block>
+</head>
+<body>
+  <a href="#contenu" class="sr-only">Aller au contenu</a>
+
+  <div class="progress" aria-hidden="true"></div>
+
+  <th:block th:replace="~{fragments/header :: header}"></th:block>
+
+  <main class="main" id="contenu">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero__dots" data-parallax="-0.25" aria-hidden="true"></div>
+      <div class="glow hero__glow" aria-hidden="true"></div>
+      <!-- Ciel étoilé + logo JB en étoile filante -->
+      <div class="sky" aria-hidden="true">
+        <span style="left:8%;top:18%;--t:0s"></span>
+        <span style="left:22%;top:70%;--t:1.2s"></span>
+        <span style="left:35%;top:12%;--t:2.1s"></span>
+        <span style="left:48%;top:85%;--t:.6s"></span>
+        <span style="left:58%;top:30%;--t:2.8s"></span>
+        <span style="left:70%;top:8%;--t:1.6s"></span>
+        <span style="left:83%;top:62%;--t:.3s"></span>
+        <span style="left:93%;top:25%;--t:2.4s"></span>
+      </div>
+      <div class="meteor" aria-hidden="true">
+        <div class="meteor__body">
+          <span class="meteor__trail"></span>
+          <span class="meteor__spark" style="--x:-70px;--d:.05s"></span>
+          <span class="meteor__spark" style="--x:-130px;--d:.15s"></span>
+          <span class="meteor__spark" style="--x:-190px;--d:.25s"></span>
+          <img class="meteor__logo" src="assets/images/logo-jb-securite.webp" alt="">
+        </div>
+      </div>
+      <!-- Après le passage de l'étoile : le logo s'affiche en grand puis dézoome -->
+      <div class="hero-logo" aria-hidden="true">
+        <img src="assets/images/logo-jb-securite.webp" alt="">
+      </div>
+      <!-- Puis 3 photos s'arrachent de la carte et prennent tout le hero (positions calculées par main.js) -->
+      <!-- Photos modifiables dans le back-office : Médias > Section Hero. -->
+      <div class="takeover" aria-hidden="true">
+        <div class="takeover__item" th:each="anim, it : ${heroAnimations}" th:style="|--i:${it.index};--r:${it.even ? '5deg' : '-4deg'}|"><img class="is-framed" th:src="${anim.image.url}" th:style="${anim.image.cropStyle}" alt=""></div>
+      </div>
+      <div class="container hero__inner">
+        <div class="hero__grid">
+          <div class="stack-lg">
+            <h1 class="display" data-words="0.25" th:text="${hero.titleH1}">Votre Partenaire de Confiance pour la Sécurité Privée &amp; le Gardiennage</h1>
+            <p class="lead c-sch mw-2xl" data-reveal data-delay="0.8" th:text="${hero.subtitle}">Protection rigoureuse des sites sensibles, sécurisation événementielle de grande envergure et brigades cynophiles certifiées. Rigueur militaire, réactivité sous 2h et respect scrupuleux du Code de la Sécurité Intérieure.</p>
+            <div class="row wrap gap-md" data-stagger="0.12" data-delay="0.95">
+              <a th:href="${hero.ctaPrimaryHref}" class="btn btn--blue btn--glow btn--lg" style="padding:1rem 1.5rem"><span class="mi mi-18">description</span><span th:text="${hero.ctaPrimaryLabel}">Demander un devis immédiat</span><span class="mi mi-18 mi-arrow">arrow_forward</span></a>
+              <a th:href="${hero.ctaSecondaryHref}" class="btn btn--glass btn--lg" style="padding:1rem 1.5rem"><span class="mi mi-18">group</span><span th:text="${hero.ctaSecondaryLabel}">Découvrir nos équipes</span></a>
+            </div>
+          </div>
+
+          <div data-reveal="left" data-delay="0.5">
+            <div class="slideshow" data-slideshow data-tilt>
+              <div class="slideshow__frame">
+                <img class="slideshow__img is-framed" th:each="slide, it : ${heroSlides}"
+                     th:src="${slide.image.url}" th:alt="${slide.image.altText}" th:style="${slide.image.cropStyle}"
+                     th:attr="data-label=${slide.kicker},data-title=${slide.title},data-tag=${slide.tag},loading=${it.first ? 'eager' : 'lazy'}">
+                <div class="slideshow__shade"></div>
+                <div class="slideshow__bars"></div>
+                <div class="slideshow__caption">
+                  <div class="slideshow__text">
+                    <span class="label-sm upper c-blue-fixed" data-slide-label th:text="${heroSlides[0].kicker}">Dispositif Terrain</span>
+                    <p class="title fw-700" data-slide-title th:text="${heroSlides[0].title}">Unité de Sécurité Événementielle</p>
+                  </div>
+                  <span class="slideshow__tag" data-slide-tag th:text="${heroSlides[0].tag}">Amiens Métropole</span>
+                </div>
+              </div>
+              <div class="slideshow__badge">
+                <img src="assets/images/logo-jb-securite.webp" alt="">
+                <div style="min-width:0">
+                  <div class="row gap-xs"><span class="title fw-700 c-navy" th:text="${heroCard.title}">JB SÉCURITÉ PRIVÉE</span><span class="mi mi--fill mi-16 c-blue">verified</span></div>
+                  <p class="small c-muted truncate" th:text="${heroCard.text}">Permanence de crise et astreinte départementale continue.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Accès rapide aux pôles -->
+    <section class="quick container">
+      <div class="quick__panel" data-reveal>
+        <div class="grid gap-md md-2 lg-4" data-stagger="0.1" data-delay="0.15">
+          <a href="nos-prestations.html?filtre=evenementiel" class="pole">
+            <div class="row between items-start" style="align-items:flex-start"><span class="pole__icon"><span class="mi">festival</span></span><span class="pole__num upper">Pôle 01</span></div>
+            <div class="mt-md"><h3 class="h4 pole__title">Sécurité Événementielle</h3><p class="small pole__text mt-xs">Festivals, concerts, salons pros et soirées privées haut standing.</p></div>
+            <span class="row gap-xs label fw-700 pole__cta mt-md">Consulter les modalités<span class="mi mi-16">arrow_forward</span></span>
+          </a>
+          <a href="nos-prestations.html?filtre=gardiennage" class="pole">
+            <div class="row between" style="align-items:flex-start"><span class="pole__icon"><span class="mi">domain</span></span><span class="pole__num upper">Pôle 02</span></div>
+            <div class="mt-md"><h3 class="h4 pole__title">Gardiennage &amp; Industrie</h3><p class="small pole__text mt-xs">Surveillance statique de chantiers, entrepôts logistiques et usines.</p></div>
+            <span class="row gap-xs label fw-700 pole__cta mt-md">Protéger mon site<span class="mi mi-16">arrow_forward</span></span>
+          </a>
+          <a href="nos-prestations.html?filtre=cynophile" class="pole">
+            <div class="row between" style="align-items:flex-start"><span class="pole__icon"><span class="mi">pets</span></span><span class="pole__num upper">Pôle 03</span></div>
+            <div class="mt-md"><h3 class="h4 pole__title">Sécurité Cynophile</h3><p class="small pole__text mt-xs">Binômes maîtres-chiens pour dissuasion forte et rondes périmétriques.</p></div>
+            <span class="row gap-xs label fw-700 pole__cta mt-md">Dispositif cynophile<span class="mi mi-16">arrow_forward</span></span>
+          </a>
+          <a href="nos-prestations.html?filtre=evenementiel" class="pole">
+            <div class="row between" style="align-items:flex-start"><span class="pole__icon"><span class="mi">how_to_reg</span></span><span class="pole__num upper">Pôle 04</span></div>
+            <div class="mt-md"><h3 class="h4 pole__title">Filtrage &amp; Contrôle</h3><p class="small pole__text mt-xs">Palpation de sécurité, vérification des accès et gestion des flux.</p></div>
+            <span class="row gap-xs label fw-700 pole__cta mt-md">Sécuriser les entrées<span class="mi mi-16">arrow_forward</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Présentation -->
+    <section class="section section--lg bg-canvas">
+      <div class="container grid gap-xl lg-12 items-center">
+        <div class="span-5" data-reveal="right">
+          <div class="media-card">
+            <div class="media-card__img">
+              <img class="parallax-img is-framed" data-parallax="0.08" data-scale="1.2" th:src="${presentationImage.url}" th:alt="${presentationImage.altText}" th:style="${presentationImage.cropStyle}" loading="lazy">
+            </div>
+            <div class="row between mt-md">
+              <div>
+                <h4 class="h4 c-navy" th:text="${presentationTitle}">Direction Opérationnelle</h4>
+                <p class="small c-muted" th:text="${presentationText}">JB Sécurité • Siège Amiens</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="span-7 stack-md">
+          <span class="eyebrow" data-reveal>Engagement Institutionnel &amp; Rigueur</span>
+          <h2 class="h2 c-navy" data-reveal data-delay="0.1">Une force de sécurité humaine guidée par l'exigence et le devoir de protection</h2>
+          <p class="c-muted" data-reveal data-delay="0.2">Basée à <strong>Amiens</strong> et rayonnant sur toute la région des <strong>Hauts-de-France</strong>, <strong>JB Sécurité</strong> a bâti sa réputation sur une discipline opérationnelle sans compromis. Nous intervenons aux côtés des entreprises, organisateurs d'événements publics ou privés, et gestionnaires d'infrastructures sensibles.</p>
+          <p class="c-muted" data-reveal data-delay="0.3">Tous nos agents sont titulaires d'une carte professionnelle délivrée par le CNAPS, régulièrement formés aux premiers secours (SST) et aux techniques de désescalade des tensions. Notre mot d'ordre : anticiper, dissuader, intervenir avec discernement et rendre compte avec clarté.</p>
+          <div class="grid gap-md sm-2" data-stagger="0.12" data-delay="0.3">
+            <div class="feature lift stack-xs">
+              <div class="row c-blue title fw-700"><span class="mi">task_alt</span>Réglementation CNAPS</div>
+              <p class="small c-muted">Respect strict du livre VI du Code de la Sécurité Intérieure et traçabilité opérationnelle informatisée.</p>
+            </div>
+            <div class="feature lift stack-xs">
+              <div class="row c-blue title fw-700"><span class="mi">alarm</span>Cellule d'Urgence 24/7</div>
+              <p class="small c-muted">Astreinte joignable de jour comme de nuit pour mobiliser des renforts immédiats en cas d'incident critique.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pôles d'intervention -->
+    <section class="section section--lg bg-canvas">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow">Expertises Métiers</span>
+            <h2 class="h2 c-navy mt-xs">Nos Pôles d'Intervention</h2>
+            <p class="c-muted mw-xl mt-sm">Des solutions modulables adaptées à vos cahiers des charges les plus exigeants.</p>
+          </div>
+          <a href="devis-contact.html" class="link-arrow label-lg">Configurer un dispositif sur mesure<span class="mi">chevron_right</span></a>
+        </div>
+        <div class="grid md-2 lg-4" data-stagger="0.12">
+          <article class="svc lift" th:each="service : ${services}">
+            <div>
+              <div class="svc__media zoom" style="background:#0d1b3e" th:if="${service.videoUrl != null}">
+                <video class="cover" th:src="${service.videoUrl}"
+                       th:aria-label="${service.image != null ? service.image.altText : service.title}"
+                       autoplay muted loop playsinline preload="metadata"></video>
+              </div>
+              <div class="svc__media zoom" th:if="${service.videoUrl == null and service.image != null and service.image.url != null}">
+                <img class="cover is-framed" th:src="${service.image.url}" th:alt="${service.image.altText}" th:style="${service.image.cropStyle}" loading="lazy">
+              </div>
+              <div class="svc__media zoom" style="display:flex;align-items:center;justify-content:center;min-height:180px;background:#0d1b3e" th:if="${service.videoUrl == null and (service.image == null or service.image.url == null)}">
+                <span class="mi" style="font-size:3rem;color:#fff" th:text="${service.icon}">shield</span>
+              </div>
+              <div class="svc__body stack-sm">
+                <h3 class="h4 c-navy" th:text="${service.title}">Titre</h3>
+                <p class="small c-muted" th:text="${service.description}">Description</p>
+              </div>
+            </div>
+            <a href="devis-contact.html" class="svc__cta">Demander un devis<span class="mi mi-14">arrow_forward</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chiffres clés -->
+    <section class="stats section">
+      <!-- Logo JB en pièce 3D lancée à pile ou face (l'épaisseur est générée par main.js) -->
+      <div class="coin-stage" aria-hidden="true">
+        <div class="coin-jump">
+          <div class="coin" data-coin>
+            <div class="coin__face coin__face--front"></div>
+            <div class="coin__face coin__face--back"></div>
+          </div>
+        </div>
+        <div class="coin-shadow"></div>
+      </div>
+      <div class="container relative">
+        <div class="section-head--center" data-reveal>
+          <span class="label upper fw-700 c-blue-fixed">Indicateurs de Performance</span>
+          <h2 class="h2 c-white">JB Sécurité en Chiffres</h2>
+          <p class="c-sch">Une solidité démontrée sur le terrain auprès de nos partenaires régionaux et nationaux.</p>
+        </div>
+        <div class="grid sm-2 lg-4" data-stagger="0.15" data-stagger-type="scale">
+          <div class="stat-card lift stack-xs" th:each="metric, metricStat : ${metrics}">
+            <div class="stat-card__bar" th:style="'background:' + ${ {'var(--gold)','var(--green)','var(--blue-2)','var(--red)'}.get(metricStat.index % 4) }"></div>
+            <span class="stat c-white" th:text="${metric.value}">+2 Ans</span>
+            <p class="label-lg upper c-blue-fixed" th:text="${metric.label}">Label</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galerie -->
+    <section class="section section--lg bg-surface" id="nos-equipes">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow">Galerie Opérationnelle</span>
+            <h2 class="h2 c-navy mt-xs">Nos Agents en Mission</h2>
+            <p class="c-muted mw-xl mt-sm">La réalité du terrain : une posture irréprochable, des tenues normalisées avec insigne et brassard obligatoire, et une présence rassurante.</p>
+          </div>
+          <div class="row wrap">
+            <span class="row gap-xs c-gold bg-card" style="padding:.25rem 1rem;border-radius:4px;box-shadow:var(--shadow-sm)"><span class="mi">shield_with_heart</span><span class="label-sm upper">Agents Qualifiés &amp; Équipés</span></span>
+            <a href="#galerie" class="btn btn--navy btn--sm"><span class="mi mi-16">photo_library</span>Voir toute la galerie</a>
+          </div>
+        </div>
+        <div class="grid gap-md sm-2 lg-4" data-stagger="0.12" data-stagger-type="scale">
+          <div class="gcard" style="cursor:default">
+            <div class="gcard__media zoom"><img class="cover is-framed" th:src="${opImage1.url}" th:alt="${opImage1.altText}" th:style="${opImage1.cropStyle}" loading="lazy"></div>
+            <div class="gcard__body"><span class="label-sm upper c-blue">Contrôle d'accès</span><p class="title fw-700 c-navy" th:text="${opTitle1}">Filtrage en établissement de nuit</p><p class="small c-muted mt-xs" th:text="${opText1}">Posture dissuasive et accueil sécurisé des publics.</p></div>
+          </div>
+          <div class="gcard" style="cursor:default">
+            <div class="gcard__media zoom"><img class="cover is-framed" th:src="${opImage2.url}" th:alt="${opImage2.altText}" th:style="${opImage2.cropStyle}" loading="lazy"></div>
+            <div class="gcard__body"><span class="label-sm upper c-blue">Brigade Cynophile</span><p class="title fw-700 c-navy" th:text="${opTitle2}">Protection de véhicules d'exception</p><p class="small c-muted mt-xs" th:text="${opText2}">Surveillance périmétrique statique lors d'événements privés.</p></div>
+          </div>
+          <div class="gcard" style="cursor:default">
+            <div class="gcard__media zoom"><img class="cover is-framed" th:src="${opImage3.url}" th:alt="${opImage3.altText}" th:style="${opImage3.cropStyle}" loading="lazy"></div>
+            <div class="gcard__body"><span class="label-sm upper c-blue">Coordination Extérieure</span><p class="title fw-700 c-navy" th:text="${opTitle3}">Sécurisation de festival de plein air</p><p class="small c-muted mt-xs" th:text="${opText3}">Surveillance continue des accès et liaisons radio permanentes.</p></div>
+          </div>
+          <div class="gcard" style="cursor:default">
+            <div class="gcard__media zoom"><img class="cover is-framed" th:src="${opImage4.url}" th:alt="${opImage4.altText}" th:style="${opImage4.cropStyle}" loading="lazy"></div>
+            <div class="gcard__body"><span class="label-sm upper c-blue">Dispositif Complexe</span><p class="title fw-700 c-navy" th:text="${opTitle4}">Rassemblements &amp; Complexes Culturels</p><p class="small c-muted mt-xs" th:text="${opText4}">Effectifs coordonnés pour salles de spectacles et salons.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Galerie photo filtrable -->
+      <div class="container gal" id="galerie">
+        <div class="gal__head" data-reveal>
+          <div>
+            <span class="eyebrow">Galerie Photo</span>
+            <h3 class="h3 c-navy mt-xs">Au cœur de nos missions</h3>
+          </div>
+        </div>
+        <div class="gal__grid" data-gal-grid data-stagger="0.05" data-stagger-type="scale">
+          <button type="button" class="gal__item" th:each="asset : ${galleryPhotos}"
+                  th:with="mediaUrl=${asset.legacyAsset} ? @{'/assets/images/' + ${asset.storedFileName}} : @{'/media/' + ${asset.storedFileName}}"
+                  th:classappend="${asset.gallerySizeClass} + (${asset.video} ? ' gal__item--video' : '')"
+                  data-gallery="galerie"
+                  th:data-src="${mediaUrl}"
+                  th:data-type="${asset.video} ? 'video' : 'image'"
+                  th:data-caption="${asset.altText}">
+            <img th:unless="${asset.video}" class="is-framed" th:src="${mediaUrl}" th:alt="${asset.altText}" th:style="${asset.cropStyle}" loading="lazy">
+            <!-- Vidéo mise en avant : joue en boucle, sans le son, directement dans la mosaïque. -->
+            <video th:if="${asset.video and asset.featured}" class="is-framed" th:src="${mediaUrl}" th:style="${asset.cropStyle}"
+                   autoplay muted loop playsinline preload="auto" th:aria-label="${asset.altText}"></video>
+            <!-- Autre vidéo : la vignette montre la première image, la lecture se fait dans la visionneuse. -->
+            <video th:if="${asset.video and !asset.featured}" class="is-framed" th:src="${mediaUrl} + '#t=0.1'" th:style="${asset.cropStyle}"
+                   muted playsinline preload="metadata" th:aria-label="${asset.altText}"></video>
+            <span class="gal__info">
+              <span class="gal__cat" th:if="${asset.category != null and !asset.category.isBlank()}" th:text="${asset.category}">Catégorie</span>
+              <span class="gal__caption" th:text="${asset.altText}">Légende</span>
+            </span>
+            <span th:if="${asset.video and !asset.featured}" class="gal__play" aria-hidden="true"><span class="mi">play_arrow</span></span>
+            <span class="gal__zoom"><span class="mi" th:text="${asset.video} ? 'play_circle' : 'zoom_in'">zoom_in</span></span>
+          </button>
+        </div>
+        <div class="gal__more">
+          <button type="button" class="btn btn--navy" data-gal-more><span class="mi mi-18">photo_library</span><span data-gal-more-label>Voir toutes les photos</span></button>
+      </div>
+      </div>
+    </section>
+
+    <!-- Témoignages -->
+    <section class="section bg-canvas" style="padding-top:0">
+      <div class="container">
+        <div class="section-head--center" data-reveal>
+          <span class="eyebrow">Avis &amp; Retours Clients</span>
+          <h2 class="h2 c-navy">Ils font confiance à JB Sécurité</h2>
+          <p class="c-muted">La satisfaction de nos partenaires repose sur notre tenue, notre ponctualité et notre réactivité.</p>
+        </div>
+        <div class="grid md-3" data-stagger="0.15">
+          <div class="tcard lift stack-md" th:each="testimonial : ${testimonials}">
+            <span class="mi mi--fill tcard__quote">format_quote</span>
+            <div class="stars">
+              <span th:each="i : ${#numbers.sequence(1,5)}" th:class="${i <= testimonial.rating} ? 'mi mi--fill' : 'mi'">star</span>
+            </div>
+            <p class="italic">« <span th:text="${testimonial.quote}">Citation</span> »</p>
+            <div class="row" style="gap:.5rem;padding-top:.5rem">
+              <span class="avatar" th:text="${#strings.toUpperCase(#strings.substring(testimonial.author,0,2 > testimonial.author.length() ? testimonial.author.length() : 2))}">AL</span>
+              <div><p class="title fw-700 c-navy" th:text="${testimonial.author}">Auteur</p><p class="small c-muted" th:text="${testimonial.company}">Société</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partenaires (bandeau défilant) — géré depuis /admin/medias/partenaires.
+         Aucun partenaire enregistré : la section n'est pas rendue du tout. -->
+    <section class="section partners" id="partenaires" th:if="${not #lists.isEmpty(partners)}">
+      <div class="container">
+        <div class="section-head--center" data-reveal>
+          <span class="eyebrow">Nos Partenaires</span>
+          <h2 class="h2 c-navy">Ils nous font confiance</h2>
+          <p class="c-muted">Établissements de nuit, enseignes et entreprises qui nous confient leur sécurité au quotidien.</p>
+        </div>
+      </div>
+      <div class="partners__viewport" data-reveal>
+        <!-- Chaque groupe répète la liste jusqu'à au moins 16 logos (plus large que
+             n'importe quel écran), puis le groupe est rendu deux fois : le défilement
+             boucle ainsi en continu, sans trou, même avec peu de partenaires.
+             Les copies sont masquées aux lecteurs d'écran et au clavier. -->
+        <div class="partners__track"
+             th:with="n=${#lists.size(partners)}, reps=${(16 + n - 1) / n}"
+             th:style="'--partners-count:' + ${n * reps}">
+          <div class="partners__group" th:each="pass : ${#numbers.sequence(1,2)}"
+               th:attr="aria-hidden=${pass == 2} ? 'true' : null">
+            <th:block th:each="rep : ${#numbers.sequence(1, reps)}">
+            <a class="partners__item" th:each="partner : ${partners}"
+               th:href="${partner.websiteUrl}" th:title="${partner.name}"
+               th:target="${partner.hasWebsite()} ? '_blank' : null"
+               th:rel="${partner.hasWebsite()} ? 'noopener' : null"
+               th:attr="aria-hidden=${pass == 1 and rep > 1} ? 'true' : null"
+               th:tabindex="${pass == 2 or rep > 1} ? '-1' : null">
+              <span class="partners__badge">
+                <img th:src="${partner.logoUrl}" th:alt="${pass == 2 or rep > 1} ? '' : ${partner.altText}"
+                     th:style="${partner.logoStyle}" loading="lazy">
+              </span>
+              <span class="partners__name" th:text="${partner.name}">Partenaire</span>
+            </a>
+            </th:block>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Barre d'urgence -->
+    <section class="ebar">
+      <div class="container ebar__inner" data-reveal>
+        <div class="row gap-md">
+          <span class="ebar__icon"><span class="mi">emergency</span></span>
+          <div>
+            <span class="label-sm upper" style="color:var(--red-bg)">Besoin d'un déploiement d'urgence immédiat ?</span>
+            <p class="h4">Contactez le Poste Central : <span th:text="${hero.emergencyPhone}">07 62 10 74 18</span></p>
+          </div>
+        </div>
+        <a th:href="|tel:+33${#strings.replace(hero.emergencyPhone,' ','').substring(1)}|" class="btn btn--red"><span class="mi">call</span>Appeler maintenant</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pied de page -->
+  <th:block th:replace="~{fragments/footer :: footer}"></th:block>
+</body>
+</html>

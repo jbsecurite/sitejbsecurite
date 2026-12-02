@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/admin-head :: head('Gestion des Pages – JB Sécurité')}">
+  <meta content="" name="_csrf"/>
+  <meta content="" name="_csrf_header"/>
+</head>
+<body class="bg-surface-canvas font-body-md text-body-md text-on-surface antialiased">
+<meta th:content="${_csrf.token}" name="_csrf"/>
+<meta th:content="${_csrf.headerName}" name="_csrf_header"/>
+<div th:replace="~{fragments/admin-sidebar :: sidebar('pages')}"></div>
+<div class="pl-72">
+<div th:replace="~{fragments/admin-cms-topbar :: cmsTopbar}"></div>
+<main class="relative pt-16 bg-surface-canvas min-h-screen">
+<div class="px-margin-mobile md:px-margin py-space-lg">
+<div class="max-w-[1500px] mx-auto">
+
+  <div class="mb-space-md flex items-start justify-between flex-wrap gap-space-sm">
+    <div>
+      <a class="inline-flex items-center gap-space-xs text-on-surface-variant hover:text-secondary transition-colors font-label-md text-label-md" href="/admin">
+        <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+        <span>Retour au tableau de bord</span>
+      </a>
+      <h1 class="mt-space-xs text-3xl text-primary font-extrabold tracking-tight">Éditeur Front-End</h1>
+      <p id="draft-status" class="font-body-sm text-body-sm text-on-surface-variant">Brouillon chargé.</p>
+    </div>
+    <div class="flex items-center gap-space-sm flex-wrap">
+      <button id="btn-save" class="bg-surface-card hover:bg-surface-container border border-border-subtle text-on-surface font-label-md text-label-md py-2 px-space-md rounded-lg transition-all flex items-center gap-2" type="button">
+        <span class="material-symbols-outlined text-[16px]">save</span>
+        <span>Enregistrer</span>
+      </button>
+      <form id="publish-form" method="post" th:action="@{/admin/pages/accueil/publish}">
+        <button class="bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md py-2 px-space-md rounded-lg shadow-md transition-all flex items-center gap-2" type="submit">
+          <span class="material-symbols-outlined text-[16px]">bolt</span>
+          <span>Publier en direct</span>
+        </button>
+      </form>
+      <a id="history-link" class="font-label-sm text-label-sm text-secondary hover:underline" th:href="@{/admin/pages/accueil/historique}">Historique des publications</a>
+    </div>
+  </div>
+
+  <div th:if="${publishSuccess}" class="mb-space-md p-space-sm rounded-lg bg-surface-slate border border-border-subtle flex items-center gap-2 text-certified-green font-label-md text-label-md">
+    <span class="material-symbols-outlined text-[18px]">check_circle</span>
+    <span th:text="${publishSuccess}">Succès</span>
+  </div>
+  <div th:if="${publishErrors}" class="mb-space-md p-space-sm rounded-lg bg-[#FEF3F2] border border-[#D92D20]/30 text-[#D92D20] font-label-md text-label-md">
+    <div class="flex items-center gap-2 font-bold"><span class="material-symbols-outlined text-[18px]">error</span><span>Publication refusée :</span></div>
+    <ul class="list-disc ml-space-lg mt-1">
+      <li th:each="e : ${publishErrors}" th:text="${e}">Erreur</li>
+    </ul>
+  </div>
+
+  <!-- Onglets -->
+  <div class="inline-flex gap-1 bg-surface-card border border-border-subtle rounded-xl p-1 mb-space-md shadow-sm" id="page-tabs" th:attr="data-active-tab=${activeTab}">
+    <button type="button" class="tab-btn px-space-md py-1.5 rounded-lg font-label-md text-label-md bg-primary-container text-on-primary" data-tab="accueil" data-label="Accueil">Accueil</button>
+    <button type="button" class="tab-btn px-space-md py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-canvas"
+            th:each="page : ${textPages}" th:attr="data-tab=${page.schema.slug},data-label=${page.schema.label}" th:text="${page.schema.label}">Nos Prestations</button>
+  </div>
+
+  <!-- Nos Prestations, Notre Équipe, Devis & Contact : même présentation que l'accueil,
+       un bloc repliable par section de la page publique. -->
+  <div class="tab-panel text-page-panel hidden" th:each="page : ${textPages}" th:attr="data-panel=${page.schema.slug}">
+    <div class="space-y-space-md min-w-0">
+      <p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+        <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+        <span>Page publique :</span>
+        <a class="text-secondary hover:underline" target="_blank" rel="noopener" th:href="${page.schema.publicPath}" th:text="${page.schema.publicPath}">/nos-prestations.html</a>
+      </p>
+
+      <details class="section-card" th:each="section, st : ${page.schema.sections}" th:open="${st.first}">
+        <summary class="cursor-pointer flex items-center justify-between gap-3 p-space-lg hover:bg-surface-canvas/60 transition-colors">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 shrink-0 rounded-xl bg-primary-container text-on-primary flex items-center justify-center font-bold shadow-sm" th:text="${st.count}">1</span>
+            <div>
+              <p class="font-bold text-on-surface text-[15px] leading-tight" th:text="${section.title}">Section</p>
+              <p class="font-body-sm text-body-sm text-on-surface-variant" th:text="${section.subtitle}">Description</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-variant details-chevron">expand_more</span>
+        </summary>
+        <div class="px-space-lg pb-space-lg pt-space-md space-y-space-sm border-t border-border-subtle">
+          <th:block th:each="field : ${section.fields}">
+            <p th:if="${field.group != null}" class="font-label-sm text-label-sm text-secondary uppercase tracking-wider font-bold pt-space-sm border-t border-border-subtle first:border-t-0 first:pt-0" th:text="${field.group}">Groupe</p>
+            <div>
+              <label class="admin-label" th:for="'tp-' + ${page.schema.slug} + '-' + ${field.key}" th:text="${field.label}">Libellé</label>
+              <textarea th:if="${field.multiline}" class="admin-input" rows="3"
+                        th:id="'tp-' + ${page.schema.slug} + '-' + ${field.key}"
+                        th:attr="data-key=${field.key},maxlength=${field.maxLength}"
+                        th:text="${page.texts[field.key]}"></textarea>
+              <input th:unless="${field.multiline}" class="admin-input" type="text"
+                     th:id="'tp-' + ${page.schema.slug} + '-' + ${field.key}"
+                     th:attr="data-key=${field.key},maxlength=${field.maxLength}"
+                     th:value="${page.texts[field.key]}"/>
+            </div>
+          </th:block>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <style>
+    .admin-input{width:100%;padding:0.65rem 0.9rem;background:#F8FAFD;border:1px solid #D8DEE9;border-radius:0.75rem;font-size:14px;color:#161b2c;transition:border-color .15s,box-shadow .15s,background .15s}
+    .admin-input:focus{outline:none;background:#fff;border-color:#2d4add;box-shadow:0 0 0 3px rgba(45,74,221,.12)}
+    .admin-input::placeholder{color:#9aa0ae}
+    .admin-label{display:block;font-size:12px;font-weight:600;color:#45464e;margin-bottom:0.35rem}
+    .admin-hint{font-size:11px;color:#76767f;margin-top:0.25rem}
+    details > summary{list-style:none}
+    details > summary::-webkit-details-marker{display:none}
+    .details-chevron{transition:transform .2s ease}
+    details[open] .details-chevron{transform:rotate(180deg)}
+    .section-card{background:#fff;border:1px solid #D8DEE9;border-radius:1rem;box-shadow:0 1px 2px rgba(16,24,40,.04);overflow:hidden}
+  </style>
+
+  <div class="tab-panel" data-panel="accueil">
+    <div class="space-y-space-md min-w-0">
+
+      <!-- 1. Hero -->
+      <details class="section-card" open>
+        <summary class="cursor-pointer flex items-center justify-between gap-3 p-space-lg hover:bg-surface-canvas/60 transition-colors">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 shrink-0 rounded-xl bg-primary-container text-on-primary flex items-center justify-center font-bold shadow-sm">1</span>
+            <div>
+              <p class="font-bold text-on-surface text-[15px] leading-tight">Section Hero &amp; En-tête Public</p>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">Accroche majeure, CTA de contact et visuel d'intervention de terrain</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-variant details-chevron">expand_more</span>
+        </summary>
+        <div class="px-space-lg pb-space-lg pt-1 space-y-space-md border-t border-border-subtle">
+          <div>
+            <label class="admin-label" for="f-h1">Titre H1 (titre principal)</label>
+            <textarea class="admin-input" id="f-h1" rows="2"></textarea>
+            <p class="admin-hint">10 à 120 caractères</p>
+          </div>
+          <div>
+            <label class="admin-label" for="f-subtitle">Sous-titre descriptif</label>
+            <textarea class="admin-input" id="f-subtitle" rows="3"></textarea>
+            <p class="admin-hint">300 caractères maximum</p>
+          </div>
+
+          <div class="bg-surface-canvas rounded-xl p-space-sm border border-border-subtle max-w-xs">
+            <label class="admin-label flex items-center gap-1" for="f-phone"><span class="material-symbols-outlined text-[16px] text-[#D92D20]">emergency</span>Ligne urgence 24/7</label>
+            <input class="admin-input" id="f-phone" placeholder="07 62 10 74 18" type="text"/>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+            <div class="bg-surface-canvas rounded-xl p-space-sm border border-border-subtle space-y-2">
+              <p class="font-label-sm text-label-sm text-secondary uppercase tracking-wider font-bold">CTA principal</p>
+              <div><label class="admin-label" for="f-cta1-label">Intitulé</label><input class="admin-input" id="f-cta1-label" placeholder="Demander un devis immédiat" type="text"/></div>
+              <div><label class="admin-label" for="f-cta1-href">Lien de destination</label><input class="admin-input" id="f-cta1-href" placeholder="devis-contact.html" type="text"/></div>
+            </div>
+            <div class="bg-surface-canvas rounded-xl p-space-sm border border-border-subtle space-y-2">
+              <p class="font-label-sm text-label-sm text-secondary uppercase tracking-wider font-bold">CTA secondaire</p>
+              <div><label class="admin-label" for="f-cta2-label">Intitulé</label><input class="admin-input" id="f-cta2-label" placeholder="Découvrir nos équipes" type="text"/></div>
+              <div><label class="admin-label" for="f-cta2-href">Lien de destination</label><input class="admin-input" id="f-cta2-href" placeholder="notre-equipe.html" type="text"/></div>
+            </div>
+          </div>
+
+          <div class="pt-space-sm border-t border-border-subtle">
+            <p class="font-label-sm text-label-sm text-outline uppercase tracking-wider mb-2 flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">photo_camera</span>Photographie héros actuelle</p>
+            <div class="flex items-start gap-space-md flex-wrap bg-surface-canvas rounded-xl p-space-sm border border-border-subtle">
+              <img class="w-36 h-24 object-cover rounded-lg border border-border-subtle shadow-sm" th:alt="${heroImage.altText}" th:src="${heroImage.url}"/>
+              <form class="flex-1 min-w-[260px] space-y-2" enctype="multipart/form-data" method="post" th:action="@{/admin/medias/{id}/remplacer(id=${heroSlotId})}">
+                <input type="hidden" name="redirectTo" value="/admin/pages"/>
+                <input accept="image/jpeg,image/png,image/webp,image/gif" class="admin-input" name="file" required="" type="file"/>
+                <input class="admin-input" name="altText" placeholder="Texte alternatif (obligatoire)" required="" type="text"/>
+                <button class="bg-primary-container hover:bg-primary text-on-primary font-label-sm text-label-sm py-2 px-space-md rounded-lg transition-all flex items-center gap-1 shadow-sm" type="submit">
+                  <span class="material-symbols-outlined text-[16px]">sync</span>
+                  <span>Remplacer la photo</span>
+                </button>
+              </form>
+            </div>
+            <p class="admin-hint mt-1">Utilise la médiathèque existante (/admin/medias) — pas d'upload parallèle.</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- 2. Compteurs -->
+      <details class="section-card">
+        <summary class="cursor-pointer flex items-center justify-between gap-3 p-space-lg hover:bg-surface-canvas/60 transition-colors">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 shrink-0 rounded-xl bg-primary-container text-on-primary flex items-center justify-center font-bold shadow-sm">2</span>
+            <div>
+              <p class="font-bold text-on-surface text-[15px] leading-tight">Compteurs &amp; Métriques Clés</p>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">Bandeau de réassurance avec 4 indicateurs de performance</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-variant details-chevron">expand_more</span>
+        </summary>
+        <div class="px-space-lg pb-space-lg pt-1 border-t border-border-subtle">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm mt-space-md" id="metrics-list">
+            <div class="flex gap-2 bg-surface-canvas rounded-xl p-space-sm border border-border-subtle" th:each="i : ${#numbers.sequence(0,3)}">
+              <input class="admin-input w-24 text-center font-bold" th:id="'m-value-' + ${i}" placeholder="Valeur" type="text"/>
+              <input class="admin-input flex-1" th:id="'m-label-' + ${i}" placeholder="Libellé" type="text"/>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 3. Pôles de prestations -->
+      <details class="section-card">
+        <summary class="cursor-pointer flex items-center justify-between gap-3 p-space-lg hover:bg-surface-canvas/60 transition-colors">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 shrink-0 rounded-xl bg-primary-container text-on-primary flex items-center justify-center font-bold shadow-sm">3</span>
+            <div>
+              <p class="font-bold text-on-surface text-[15px] leading-tight">Pôles de Prestations Majeurs</p>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">Activation, ordre d'affichage et synthèses des offres de sécurité</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-variant details-chevron">expand_more</span>
+        </summary>
+        <div class="px-space-lg pb-space-lg pt-1 border-t border-border-subtle">
+          <div class="mt-space-md" id="services-list"></div>
+          <button class="mt-2 inline-flex items-center gap-1 text-secondary font-label-sm text-label-sm hover:underline" id="btn-add-service" type="button"><span class="material-symbols-outlined text-[16px]">add_circle</span>Ajouter un pôle</button>
+        </div>
+      </details>
+
+      <!-- 4. Témoignages -->
+      <details class="section-card">
+        <summary class="cursor-pointer flex items-center justify-between gap-3 p-space-lg hover:bg-surface-canvas/60 transition-colors">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 shrink-0 rounded-xl bg-primary-container text-on-primary flex items-center justify-center font-bold shadow-sm">4</span>
+            <div>
+              <p class="font-bold text-on-surface text-[15px] leading-tight">Témoignages &amp; Confiance Partenaires</p>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">Gestion des retours d'expérience clients B2B et institutions</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-variant details-chevron">expand_more</span>
+        </summary>
+        <div class="px-space-lg pb-space-lg pt-1 border-t border-border-subtle">
+          <div class="mt-space-md" id="testimonials-list"></div>
+          <button class="mt-2 inline-flex items-center gap-1 text-secondary font-label-sm text-label-sm hover:underline" id="btn-add-testimonial" type="button"><span class="material-symbols-outlined text-[16px]">add_circle</span>Ajouter un témoignage</button>
+        </div>
+      </details>
+
+      <!-- 5. Pied de page légal -->
+      <details class="section-card">
+        <summary class="cursor-pointer flex items-center justify-between gap-3 p-space-lg hover:bg-surface-canvas/60 transition-colors">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 shrink-0 rounded-xl bg-primary-container text-on-primary flex items-center justify-center font-bold shadow-sm">5</span>
+            <div>
+              <p class="font-bold text-on-surface text-[15px] leading-tight">Pied de Page &amp; Conformité CNAPS (Légal)</p>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">Mentions obligatoires conformément au Code de la Sécurité Intérieure</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-variant details-chevron">expand_more</span>
+        </summary>
+        <div class="px-space-lg pb-space-lg pt-1 space-y-space-sm border-t border-border-subtle">
+          <div class="mt-space-md"><label class="admin-label" for="f-cnaps">Numéro CNAPS</label><input class="admin-input" id="f-cnaps" type="text"/></div>
+          <div><label class="admin-label" for="f-manager-licence">Agrément dirigeant</label><input class="admin-input" id="f-manager-licence" type="text"/></div>
+          <div><label class="admin-label" for="f-legal-notice">Mention légale (Art. L612-14 CSI)</label><textarea class="admin-input" id="f-legal-notice" rows="2"></textarea></div>
+        </div>
+      </details>
+
+    </div>
+  </div>
+
+</div>
+</div>
+<script id="initial-state" th:utext="${draftContentJson}" type="application/json"></script>
+</main>
+</div>
+
+<script th:inline="javascript">
+/*<![CDATA[*/
+const csrfToken = document.querySelector('meta[name="_csrf"]').content;
+const csrfHeader = document.querySelector('meta[name="_csrf_header"]').content;
+let state = JSON.parse(document.getElementById('initial-state').textContent);
+
+function byId(id) { return document.getElementById(id); }
+
+function escapeHtml(str) {
+  return (str === null || str === undefined ? '' : String(str))
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function escapeAttr(str) {
+  return escapeHtml(str).replace(/"/g, '&quot;');
+}
+
+function fillFormFromState() {
+  byId('f-h1').value = state.hero.titleH1 || '';
+  byId('f-subtitle').value = state.hero.subtitle || '';
+  byId('f-phone').value = state.hero.emergencyPhone || '';
+  byId('f-cta1-label').value = state.hero.ctaPrimaryLabel || '';
+  byId('f-cta1-href').value = state.hero.ctaPrimaryHref || '';
+  byId('f-cta2-label').value = state.hero.ctaSecondaryLabel || '';
+  byId('f-cta2-href').value = state.hero.ctaSecondaryHref || '';
+
+  state.metrics.forEach(function (m, i) {
+    byId('m-value-' + i).value = m.value || '';
+    byId('m-label-' + i).value = m.label || '';
+  });
+
+  byId('f-cnaps').value = state.legal.cnapsNumber || '';
+  byId('f-manager-licence').value = state.legal.managerLicence || '';
+  byId('f-legal-notice').value = state.legal.legalNotice || '';
+
+  renderServices();
+  renderTestimonials();
+}
+
+function collectFormIntoState() {
+  state.hero.titleH1 = byId('f-h1').value;
+  state.hero.subtitle = byId('f-subtitle').value;
+  state.hero.emergencyPhone = byId('f-phone').value;
+  state.hero.ctaPrimaryLabel = byId('f-cta1-label').value;
+  state.hero.ctaPrimaryHref = byId('f-cta1-href').value;
+  state.hero.ctaSecondaryLabel = byId('f-cta2-label').value;
+  state.hero.ctaSecondaryHref = byId('f-cta2-href').value;
+
+  state.metrics.forEach(function (m, i) {
+    m.value = byId('m-value-' + i).value;
+    m.label = byId('m-label-' + i).value;
+  });
+
+  state.legal.cnapsNumber = byId('f-cnaps').value;
+  state.legal.managerLicence = byId('f-manager-licence').value;
+  state.legal.legalNotice = byId('f-legal-notice').value;
+}
+
+function renumber(list) { list.forEach(function (item, i) { item.position = i; }); }
+
+function attachDragHandlers(row, list, rerender) {
+  row.addEventListener('dragstart', function (e) { e.dataTransfer.setData('text/plain', row.dataset.index); });
+  row.addEventListener('dragover', function (e) { e.preventDefault(); });
+  row.addEventListener('drop', function (e) {
+    e.preventDefault();
+    const from = parseInt(e.dataTransfer.getData('text/plain'), 10);
+    const to = parseInt(row.dataset.index, 10);
+    if (isNaN(from) || from === to) return;
+    const moved = list.splice(from, 1)[0];
+    list.splice(to, 0, moved);
+    renumber(list);
+    rerender();
+  });
+}
+
+function renderServices() {
+  const container = byId('services-list');
+  container.innerHTML = '';
+  state.services.forEach(function (svc, idx) {
+    const row = document.createElement('div');
+    row.className = 'border border-border-subtle rounded-xl p-3 mb-2 bg-surface-canvas shadow-sm';
+    row.draggable = true;
+    row.dataset.index = idx;
+    row.innerHTML =
+      '<div class="flex items-center gap-2 mb-2">' +
+        '<span class="material-symbols-outlined cursor-move text-outline" title="Glisser pour réordonner">drag_indicator</span>' +
+        '<input class="icon-input admin-input w-32" placeholder="icône material" value="' + escapeAttr(svc.icon) + '"/>' +
+        '<input class="title-input admin-input flex-1" placeholder="Titre" value="' + escapeAttr(svc.title) + '"/>' +
+        '<label class="flex items-center gap-1 font-label-sm text-label-sm whitespace-nowrap"><input class="visible-input" type="checkbox" ' + (svc.visible ? 'checked' : '') + '/>Visible</label>' +
+        '<button class="remove-btn text-[#D92D20] hover:bg-[#FEF3F2] rounded-lg p-1.5 transition-colors" type="button" title="Supprimer"><span class="material-symbols-outlined text-[18px]">delete</span></button>' +
+      '</div>' +
+      '<textarea class="desc-input admin-input w-full" rows="2" placeholder="Description">' + escapeHtml(svc.description) + '</textarea>';
+
+    row.querySelector('.icon-input').oninput = function (e) { state.services[idx].icon = e.target.value; };
+    row.querySelector('.title-input').oninput = function (e) { state.services[idx].title = e.target.value; };
+    row.querySelector('.desc-input').oninput = function (e) { state.services[idx].description = e.target.value; };
+    row.querySelector('.visible-input').onchange = function (e) { state.services[idx].visible = e.target.checked; };
+    row.querySelector('.remove-btn').onclick = function () {
+      state.services.splice(idx, 1);
+      renumber(state.services);
+      renderServices();
+    };
+    attachDragHandlers(row, state.services, renderServices);
+    container.appendChild(row);
+  });
+}
+
+function renderTestimonials() {
+  const container = byId('testimonials-list');
+  container.innerHTML = '';
+  state.testimonials.forEach(function (t, idx) {
+    const row = document.createElement('div');
+    row.className = 'border border-border-subtle rounded-xl p-3 mb-2 bg-surface-canvas shadow-sm';
+    row.draggable = true;
+    row.dataset.index = idx;
+    row.innerHTML =
+      '<div class="flex items-center gap-2 mb-2 flex-wrap">' +
+        '<span class="material-symbols-outlined cursor-move text-outline" title="Glisser pour réordonner">drag_indicator</span>' +
+        '<input class="author-input admin-input flex-1 min-w-[140px]" placeholder="Auteur" value="' + escapeAttr(t.author) + '"/>' +
+        '<input class="company-input admin-input flex-1 min-w-[160px]" placeholder="Société" value="' + escapeAttr(t.company) + '"/>' +
+        '<input class="rating-input admin-input w-16 text-center" type="number" min="1" max="5" value="' + escapeAttr(t.rating) + '"/>' +
+        '<label class="flex items-center gap-1 font-label-sm text-label-sm whitespace-nowrap"><input class="published-input" type="checkbox" ' + (t.published ? 'checked' : '') + '/>Publié</label>' +
+        '<button class="remove-btn text-[#D92D20] hover:bg-[#FEF3F2] rounded-lg p-1.5 transition-colors" type="button" title="Supprimer"><span class="material-symbols-outlined text-[18px]">delete</span></button>' +
+      '</div>' +
+      '<textarea class="quote-input admin-input w-full" rows="2" placeholder="Citation">' + escapeHtml(t.quote) + '</textarea>';
+
+    row.querySelector('.author-input').oninput = function (e) { state.testimonials[idx].author = e.target.value; };
+    row.querySelector('.company-input').oninput = function (e) { state.testimonials[idx].company = e.target.value; };
+    row.querySelector('.rating-input').oninput = function (e) { state.testimonials[idx].rating = parseInt(e.target.value, 10) || 1; };
+    row.querySelector('.quote-input').oninput = function (e) { state.testimonials[idx].quote = e.target.value; };
+    row.querySelector('.published-input').onchange = function (e) { state.testimonials[idx].published = e.target.checked; };
+    row.querySelector('.remove-btn').onclick = function () {
+      state.testimonials.splice(idx, 1);
+      renumber(state.testimonials);
+      renderTestimonials();
+    };
+    attachDragHandlers(row, state.testimonials, renderTestimonials);
+    container.appendChild(row);
+  });
+}
+
+byId('btn-add-service').onclick = function () {
+  if (state.services.length >= 12) { alert('12 pôles de prestations maximum.'); return; }
+  state.services.push({ id: 'svc-' + Date.now(), icon: 'shield', title: 'Nouveau pôle', description: '', visible: true, position: state.services.length });
+  renderServices();
+};
+
+byId('btn-add-testimonial').onclick = function () {
+  if (state.testimonials.length >= 20) { alert('20 témoignages maximum.'); return; }
+  state.testimonials.push({ id: 't-' + Date.now(), author: '', company: '', quote: '', rating: 5, published: true, position: state.testimonials.length });
+  renderTestimonials();
+};
+
+let currentTab = 'accueil';
+// Pages Prestations / Équipe / Contact modifiées depuis la dernière sauvegarde.
+const dirtyPages = new Set();
+
+function tabLabel(slug) {
+  const btn = document.querySelector('.tab-btn[data-tab="' + slug + '"]');
+  return btn ? btn.dataset.label : slug;
+}
+
+function postDraft(slug, body) {
+  const headers = { 'Content-Type': 'application/json' };
+  headers[csrfHeader] = csrfToken;
+  return fetch('/admin/pages/' + slug + '/draft', { method: 'POST', headers: headers, body: JSON.stringify(body) })
+    .then(function (r) {
+      if (!r.ok) { throw new Error('HTTP ' + r.status); }
+      return r.json();
+    })
+    .then(function (data) {
+      const savedAt = new Date(data.savedAt);
+      byId('draft-status').textContent = 'Brouillon « ' + tabLabel(slug) + ' » synchronisé • ' + savedAt.toLocaleTimeString('fr-FR');
+    })
+    .catch(function (err) {
+      byId('draft-status').textContent = 'Erreur de sauvegarde — réessayez.';
+      throw err;
+    });
+}
+
+function saveAccueil() {
+  collectFormIntoState();
+  return postDraft('accueil', state);
+}
+
+function collectTextPage(slug) {
+  const body = {};
+  document.querySelectorAll('.text-page-panel[data-panel="' + slug + '"] [data-key]').forEach(function (el) {
+    body[el.dataset.key] = el.value;
+  });
+  return body;
+}
+
+function saveTextPage(slug) {
+  dirtyPages.delete(slug);
+  return postDraft(slug, collectTextPage(slug)).catch(function (err) {
+    dirtyPages.add(slug);
+    throw err;
+  });
+}
+
+function saveCurrent() {
+  return currentTab === 'accueil' ? saveAccueil() : saveTextPage(currentTab);
+}
+
+function ignoreError() { /* le message d'erreur est déjà affiché */ }
+
+document.querySelectorAll('.text-page-panel [data-key]').forEach(function (el) {
+  el.addEventListener('input', function () {
+    dirtyPages.add(el.closest('.text-page-panel').dataset.panel);
+  });
+});
+
+byId('btn-save').onclick = function () { saveCurrent().catch(ignoreError); };
+setInterval(function () {
+  saveAccueil().catch(ignoreError);
+  Array.from(dirtyPages).forEach(function (slug) { saveTextPage(slug).catch(ignoreError); });
+}, 30000);
+
+// « Publier » enregistre d'abord le brouillon de l'onglet affiché, pour ne rien perdre.
+byId('publish-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  const form = e.currentTarget;
+  if (!confirm('Publier les changements de « ' + tabLabel(currentTab) + ' » en direct sur le site public ?')) { return; }
+  saveCurrent().then(function () { form.submit(); }).catch(ignoreError);
+});
+
+function activateTab(slug) {
+  const btn = document.querySelector('.tab-btn[data-tab="' + slug + '"]');
+  if (!btn) { return; }
+  currentTab = slug;
+  document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('bg-primary-container', 'text-on-primary'); b.classList.add('text-on-surface-variant'); });
+  btn.classList.add('bg-primary-container', 'text-on-primary');
+  btn.classList.remove('text-on-surface-variant');
+  document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.add('hidden'); });
+  document.querySelector('.tab-panel[data-panel="' + slug + '"]').classList.remove('hidden');
+  byId('publish-form').action = '/admin/pages/' + slug + '/publish';
+  byId('history-link').href = '/admin/pages/' + slug + '/historique';
+  history.replaceState(null, '', slug === 'accueil' ? '/admin/pages' : '/admin/pages?onglet=' + slug);
+}
+
+document.querySelectorAll('.tab-btn').forEach(function (btn) {
+  btn.addEventListener('click', function () { activateTab(btn.dataset.tab); });
+});
+activateTab(byId('page-tabs').dataset.activeTab || 'accueil');
+
+fillFormFromState();
+/*]]>*/
+</script>
+</body>
+</html>

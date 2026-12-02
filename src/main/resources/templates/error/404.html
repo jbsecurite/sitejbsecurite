@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page introuvable – JB Sécurité</title>
+  <meta name="description" content="Cette page n’existe pas.">
+  <th:block th:replace="~{fragments/head-assets :: assets}"></th:block>
+</head>
+<body>
+  <a href="#contenu" class="sr-only">Aller au contenu</a>
+
+  <div class="progress" aria-hidden="true"></div>
+
+  <th:block th:replace="~{fragments/header :: header}"></th:block>
+
+  <main class="main" id="contenu">
+    <section class="container" style="min-height:70vh;display:grid;place-items:center;padding:4rem 1rem">
+      <div class="center stack-md">
+        <div class="icon-box icon-box--round bg-navy mx-auto" style="width:96px;height:96px;animation:wiggle 1.2s ease-in-out infinite 1s"><span class="mi mi-48">gpp_maybe</span></div>
+        <p class="stat c-blue" data-count="404">404</p>
+        <h1 class="h3 c-navy">Zone non répertoriée</h1>
+        <p class="c-muted mw-md mx-auto">Cette page n'existe pas ou a été déplacée. Nos agents vous raccompagnent vers l'accueil.</p>
+        <a href="index.html" class="btn btn--blue"><span class="mi mi-16">home</span>Retour à l'accueil</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pied de page -->
+  <th:block th:replace="~{fragments/footer :: footer}"></th:block>
+</body>
+</html>

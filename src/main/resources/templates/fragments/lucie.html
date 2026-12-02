@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:fragment="widget">
+  <div class="lucie" data-lucie th:if="${@environment.getProperty('app.lucie.enabled', 'true') != 'false'}"
+       th:attr="data-max-questions=${@environment.getProperty('app.lucie.max-questions', '5')}">
+    <button type="button" class="lucie__launcher" data-lucie-open aria-controls="lucie-panel" aria-expanded="false">
+      <span class="lucie__launcher-avatar" aria-hidden="true"><span class="mi mi--fill mi-20">support_agent</span></span>
+      <span>Parler à Lucie</span>
+    </button>
+
+    <section class="lucie__panel" id="lucie-panel" role="dialog" aria-modal="false" aria-labelledby="lucie-title" hidden>
+      <header class="lucie__head">
+        <span class="lucie__avatar" aria-hidden="true"><span class="mi mi--fill">support_agent</span></span>
+        <span class="lucie__who">
+          <strong class="lucie__name" id="lucie-title">Lucie</strong>
+          <span class="lucie__role">Votre assistante personnelle</span>
+        </span>
+        <button type="button" class="lucie__close" data-lucie-close aria-label="Fermer la conversation avec Lucie">
+          <span class="mi">close</span>
+        </button>
+      </header>
+
+      <div class="lucie__body" data-lucie-log role="log" aria-live="polite" aria-relevant="additions">
+        <p class="lucie__msg lucie__msg--bot">Bonjour, je suis Lucie, l’assistante de JB Sécurité. Je peux vous présenter nos prestations, vous aider à demander un devis ou vous indiquer comment nous joindre en urgence. Que puis-je faire pour vous ?</p>
+        <div class="lucie__chips" data-lucie-chips>
+          <button type="button" class="lucie__chip" data-lucie-suggest>Quelles prestations proposez-vous ?</button>
+          <button type="button" class="lucie__chip" data-lucie-suggest>Comment demander un devis ?</button>
+          <button type="button" class="lucie__chip" data-lucie-suggest>Comment vous joindre en urgence ?</button>
+        </div>
+      </div>
+
+      <form class="lucie__form" data-lucie-form>
+        <label class="sr-only" for="lucie-input">Votre question pour Lucie</label>
+        <input class="lucie__input" id="lucie-input" name="question" type="text" autocomplete="off"
+               maxlength="500" placeholder="Écrivez votre question…" data-lucie-input>
+        <button type="submit" class="lucie__send" aria-label="Envoyer la question" data-lucie-send>
+          <span class="mi mi-20">send</span>
+        </button>
+      </form>
+
+      <footer class="lucie__foot">
+        <p><strong>Questions restantes : <span data-lucie-remaining th:text="${@environment.getProperty('app.lucie.max-questions', '5')}">5</span>/<span th:text="${@environment.getProperty('app.lucie.max-questions', '5')}">5</span></strong> · Lucie ne remplace pas un conseiller JB Sécurité. Réponses générées par une IA. N’indiquez pas d’informations personnelles.</p>
+      </footer>
+    </section>
+  </div>
+</th:block>
+</body>
+</html>

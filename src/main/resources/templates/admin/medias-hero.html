@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/admin-head :: head('Section Hero – JB Sécurité')}"></head>
+<body class="bg-surface-canvas font-body-md text-body-md text-on-surface antialiased">
+<div th:replace="~{fragments/admin-sidebar :: sidebar('medias-hero')}"></div>
+<div class="pl-72">
+<div th:replace="~{fragments/admin-cms-topbar :: cmsTopbar}"></div>
+<main class="relative pt-16 bg-surface-canvas min-h-screen">
+
+<style>
+  .hx-input{width:100%;padding:.6rem .8rem;background:#F1F4FA;border:1px solid transparent;border-radius:.6rem;font-size:14px;color:#161b2c}
+  .hx-input:focus{outline:none;background:#fff;border-color:#2d4add;box-shadow:0 0 0 3px rgba(45,74,221,.12)}
+  .hx-label{display:block;margin-bottom:.35rem;font-size:12px;font-weight:600;letter-spacing:.02em;color:#454652}
+  .hx-card{background:#fff;border:1px solid rgba(198,197,212,.5);border-radius:1rem;box-shadow:0 1px 3px rgba(13,27,62,.06)}
+  .hx-card>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.75rem;padding:1.1rem 1.25rem;font-weight:600;font-size:16px;color:#161b2c}
+  .hx-card>summary::-webkit-details-marker{display:none}
+  .hx-card>summary .hx-chev{margin-left:auto;transition:transform .2s}
+  .hx-card[open]>summary .hx-chev{transform:rotate(180deg)}
+  .hx-body{padding:0 1.25rem 1.25rem}
+  .hx-photo{border-radius:.85rem;background:#F1F4FA;padding:.75rem}
+  .hx-photo.is-selected{box-shadow:0 0 0 2px #2d4add}
+  .hx-link{font-size:12px;font-weight:600;color:#2d4add;background:#fff;border-radius:.4rem;padding:.25rem .6rem}
+  .hx-link:hover{background:#e5e9ff}
+  .hx-link.is-muted{color:#454652}
+  .hx-btn{display:inline-flex;align-items:center;gap:.35rem;font-size:13px;font-weight:600;padding:.55rem 1rem;border-radius:.6rem;background:#2d4add;color:#fff}
+  .hx-btn:hover{background:#1f36b8}
+  .hx-btn--ghost{background:#F1F4FA;color:#161b2c}
+  .hx-btn--ghost:hover{background:#e3e7f1}
+  /* Aperçu : reprend les couleurs réelles du hero public. */
+  .hx-preview{background:#0d1b3e;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px),radial-gradient(circle at 20% 20%,rgba(75,101,247,.3),transparent 55%);background-size:18px 18px,auto}
+  .hx-slides{position:relative;height:15rem;border-radius:.5rem;overflow:hidden}
+  .hx-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s;object-position:var(--crop-x,50%) var(--crop-y,50%);transform:scale(var(--crop-zoom,1));transform-origin:var(--crop-x,50%) var(--crop-y,50%)}
+  .hx-slides img.is-active{opacity:1}
+  .hx-slides__shade{position:absolute;inset:0;background:linear-gradient(to top,#0d1b3e,rgba(13,27,62,.1) 55%,transparent)}
+  .hx-bars{position:absolute;top:.6rem;left:.6rem;right:.6rem;display:flex;gap:5px;z-index:2}
+  .hx-bars button{flex:1;height:4px;border-radius:999px;background:rgba(255,255,255,.3)}
+  .hx-bars button.is-active{background:#fff}
+</style>
+
+<div class="px-margin-mobile md:px-margin py-space-lg">
+<div class="max-w-[1400px] mx-auto">
+
+  <div th:if="${error}" class="mb-space-md p-space-sm rounded-lg bg-[#FEF3F2] border border-[#D92D20]/30 flex items-center gap-2 text-[#D92D20] font-label-md text-label-md">
+    <span class="material-symbols-outlined text-[18px]">error</span><span th:text="${error}">Erreur</span>
+  </div>
+  <div th:if="${success}" class="mb-space-md p-space-sm rounded-lg bg-surface-slate border border-border-subtle flex items-center gap-2 text-certified-green font-label-md text-label-md">
+    <span class="material-symbols-outlined text-[18px]">check_circle</span><span th:text="${success}">Succès</span>
+  </div>
+
+  <!-- En-tête -->
+  <div class="mb-space-lg flex items-start justify-between flex-wrap gap-space-md">
+    <div>
+      <p class="flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant">
+        <a href="/admin/medias" class="hover:text-secondary">Médias</a>
+        <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+        <span class="text-secondary">Accueil (Hero Header)</span>
+      </p>
+      <h1 class="mt-1 text-3xl text-primary font-extrabold tracking-tight">Gestion du Hero Header — Accueil</h1>
+      <p class="mt-1 font-body-sm text-body-sm text-on-surface-variant max-w-2xl">
+        Le premier écran de la page d'accueil : photos du diaporama, textes de la carte photo et animation d'ouverture.
+        Chaque modification est en ligne dès que vous cliquez sur « Enregistrer ».
+      </p>
+    </div>
+    <a href="/index.html" target="_blank" class="hx-btn hx-btn--ghost">
+      <span class="material-symbols-outlined text-[18px]">open_in_new</span><span>Voir le site en direct</span>
+    </a>
+  </div>
+
+  <div class="grid gap-space-lg items-start" style="grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)">
+
+    <!-- ===================== COLONNE GAUCHE : RÉGLAGES ===================== -->
+    <div class="space-y-space-md min-w-0">
+
+      <!-- 1. Textes & boutons (gérés avec brouillon / publication dans Gestion des Pages) -->
+      <details class="hx-card">
+        <summary>
+          <span class="material-symbols-outlined text-secondary">title</span>
+          <span>1. Textes, titres &amp; boutons</span>
+          <span class="material-symbols-outlined hx-chev">expand_more</span>
+        </summary>
+        <div class="hx-body space-y-space-sm">
+          <div>
+            <span class="hx-label">Titre principal H1</span>
+            <p class="hx-input" th:text="${hero.titleH1}">Titre</p>
+          </div>
+          <div>
+            <span class="hx-label">Paragraphe d'accroche</span>
+            <p class="hx-input" th:text="${hero.subtitle}">Sous-titre</p>
+          </div>
+          <div class="grid grid-cols-2 gap-space-sm">
+            <div>
+              <span class="hx-label">Bouton principal</span>
+              <p class="hx-input" th:text="|${hero.ctaPrimaryLabel} → ${hero.ctaPrimaryHref}|">CTA</p>
+            </div>
+            <div>
+              <span class="hx-label">Bouton secondaire</span>
+              <p class="hx-input" th:text="|${hero.ctaSecondaryLabel} → ${hero.ctaSecondaryHref}|">CTA</p>
+            </div>
+          </div>
+          <p class="font-body-sm text-body-sm text-on-surface-variant">
+            Ces textes passent par un brouillon puis une publication :
+          </p>
+          <a href="/admin/pages" class="hx-btn"><span class="material-symbols-outlined text-[18px]">edit</span><span>Modifier dans Gestion des Pages</span></a>
+        </div>
+      </details>
+
+      <!-- 2. Carte média flottante : les 4 photos du diaporama -->
+      <details class="hx-card" open>
+        <summary>
+          <span class="material-symbols-outlined text-secondary">photo_library</span>
+          <span>2. Carte média flottante (diaporama)</span>
+          <span class="material-symbols-outlined hx-chev">expand_more</span>
+        </summary>
+        <div class="hx-body space-y-space-md">
+          <p class="font-body-sm text-body-sm text-on-surface-variant">
+            Les 4 photos défilent toutes les 5 secondes. Pour chacune : la photo, son cadrage et les 3 textes affichés dessus.
+          </p>
+
+          <div th:each="slide : ${heroSlides}" th:id="'photo-' + ${slide.position}" class="hx-photo scroll-mt-24" th:attr="data-hx-photo=${slide.position - 1}">
+            <div class="flex items-center gap-space-sm">
+              <img class="w-20 h-16 rounded-lg object-cover shadow-sm cursor-pointer" th:src="${slide.image.url}" th:alt="${slide.image.altText}" data-hx-show/>
+              <div class="min-w-0 flex-1">
+                <p class="font-label-sm text-label-sm uppercase tracking-wider text-outline" th:text="'Photo ' + ${slide.position}">Photo 1</p>
+                <p class="text-sm font-semibold truncate" th:text="${slide.fileName}">fichier.webp</p>
+                <p class="text-xs" th:classappend="${slide.customPhoto} ? 'text-certified-green' : 'text-on-surface-variant'"
+                   th:text="${slide.customPhoto} ? 'Photo personnalisée' : 'Photo d\'origine du site'">Photo d'origine</p>
+                <div class="mt-1 flex gap-1 flex-wrap" th:if="${slide.slotId != null}">
+                  <button type="button" class="hx-link" th:attr="data-hx-toggle='change-' + ${slide.position}">Changer</button>
+                  <button type="button" class="hx-link" th:attr="data-hx-toggle='crop-' + ${slide.position}">Recadrer</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Changer la photo : téléversement ou médiathèque -->
+            <div th:if="${slide.slotId != null}" th:id="'change-' + ${slide.position}" hidden class="mt-space-sm grid gap-space-sm bg-white rounded-lg p-space-sm">
+              <form method="post" enctype="multipart/form-data" class="space-y-2" th:action="@{/admin/medias/{id}/remplacer(id=${slide.slotId})}">
+                <input type="hidden" name="redirectTo" value="/admin/medias/hero"/>
+                <span class="hx-label">Téléverser une nouvelle photo</span>
+                <input class="hx-input" type="file" name="file" accept="image/jpeg,image/png,image/webp,image/gif" required=""/>
+                <input class="hx-input" type="text" name="altText" placeholder="Décrivez la photo (obligatoire)" required=""/>
+                <button type="submit" class="hx-btn"><span class="material-symbols-outlined text-[18px]">upload</span><span>Remplacer la photo</span></button>
+              </form>
+              <form method="post" class="space-y-2 pt-space-sm border-t border-border-subtle" th:action="@{/admin/medias/slot/{id}/assigner(id=${slide.slotId})}">
+                <input type="hidden" name="section" value="hero"/>
+                <span class="hx-label">Ou choisir une photo de la médiathèque</span>
+                <select class="hx-input" name="mediaId" required="">
+                  <option value="">— Sélectionner —</option>
+                  <option th:each="opt : ${libraryOptions}" th:value="${opt.id}" th:text="${opt.label}">fichier.webp</option>
+                </select>
+                <button type="submit" class="hx-btn hx-btn--ghost"><span class="material-symbols-outlined text-[18px]">check</span><span>Utiliser cette photo</span></button>
+              </form>
+              <form th:if="${slide.customPhoto}" method="post" th:action="@{/admin/medias/slot/{id}/reinitialiser(id=${slide.slotId})}"
+                    onsubmit="return confirm('Rétablir la photo d\'origine du site ?')">
+                <input type="hidden" name="section" value="hero"/>
+                <button type="submit" class="text-xs font-semibold text-on-surface-variant hover:text-[#D92D20] flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[16px]">restart_alt</span>Rétablir la photo d'origine
+                </button>
+              </form>
+            </div>
+
+            <!-- Recadrer la photo en place -->
+            <form th:if="${slide.slotId != null}" th:id="'crop-' + ${slide.position}" hidden method="post"
+                  class="mt-space-sm bg-white rounded-lg p-space-sm space-y-2"
+                  th:action="@{/admin/medias/slot/{id}/cadrage(id=${slide.slotId})}">
+              <input type="hidden" name="section" value="hero"/>
+              <div th:replace="~{fragments/admin-cropper :: rect('3 / 2', '', ${slide.image.url}, ${slide.cropFocusX}, ${slide.cropFocusY}, ${slide.cropZoom})}"></div>
+              <button type="submit" class="hx-btn"><span class="material-symbols-outlined text-[18px]">crop</span><span>Enregistrer le cadrage</span></button>
+            </form>
+
+            <!-- Textes affichés sur la photo -->
+            <form method="post" class="mt-space-sm grid grid-cols-2 gap-space-sm" th:action="@{/admin/medias/hero/diaporama/{p}/textes(p=${slide.position})}">
+              <label>
+                <span class="hx-label">Étiquette catégorie</span>
+                <input class="hx-input" type="text" name="kicker" maxlength="60" required="" th:value="${slide.kicker}" data-hx-field="label"/>
+              </label>
+              <label>
+                <span class="hx-label">Contexte / Événement</span>
+                <input class="hx-input" type="text" name="tag" maxlength="60" required="" th:value="${slide.tag}" data-hx-field="tag"/>
+              </label>
+              <label class="col-span-2">
+                <span class="hx-label">Titre descriptif sur la photo</span>
+                <input class="hx-input" type="text" name="title" maxlength="120" required="" th:value="${slide.title}" data-hx-field="title"/>
+              </label>
+              <div class="col-span-2">
+                <button type="submit" class="hx-btn"><span class="material-symbols-outlined text-[18px]">save</span><span>Enregistrer les textes</span></button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </details>
+
+      <!-- 3. Carte sous le logo -->
+      <details class="hx-card" id="carte-logo" open>
+        <summary>
+          <span class="material-symbols-outlined text-secondary">verified</span>
+          <span>3. Carte sous le logo</span>
+          <span class="material-symbols-outlined hx-chev">expand_more</span>
+        </summary>
+        <form method="post" class="hx-body space-y-space-sm" th:action="@{/admin/medias/hero/carte}">
+          <label class="block">
+            <span class="hx-label">Titre à côté du logo</span>
+            <input class="hx-input" type="text" name="title" maxlength="60" required="" th:value="${heroCard.title}" data-hx-card="title"/>
+          </label>
+          <label class="block">
+            <span class="hx-label">Texte sous le titre</span>
+            <input class="hx-input" type="text" name="text" maxlength="160" required="" th:value="${heroCard.text}" data-hx-card="text"/>
+          </label>
+          <button type="submit" class="hx-btn"><span class="material-symbols-outlined text-[18px]">save</span><span>Enregistrer la carte</span></button>
+        </form>
+      </details>
+
+      <!-- 4. Animation d'ouverture -->
+      <details class="hx-card">
+        <summary>
+          <span class="material-symbols-outlined text-secondary">animation</span>
+          <span>4. Photos de l'animation d'ouverture</span>
+          <span class="material-symbols-outlined hx-chev">expand_more</span>
+        </summary>
+        <div class="hx-body space-y-space-md">
+          <p class="font-body-sm text-body-sm text-on-surface-variant">
+            Au chargement de la page, ces 2 photos s'arrachent de la carte et prennent tout l'écran quelques secondes.
+          </p>
+          <div th:each="anim : ${heroAnimations}" class="hx-photo">
+            <div class="flex items-center gap-space-sm">
+              <img class="w-20 h-12 rounded-lg object-cover shadow-sm" th:src="${anim.image.url}" alt=""/>
+              <div class="min-w-0 flex-1">
+                <p class="font-label-sm text-label-sm uppercase tracking-wider text-outline" th:text="'Photo d\'animation ' + ${anim.position}">Photo 1</p>
+                <p class="text-sm font-semibold truncate" th:text="${anim.fileName}">fichier.webp</p>
+                <div class="mt-1 flex gap-1 flex-wrap" th:if="${anim.slotId != null}">
+                  <button type="button" class="hx-link" th:attr="data-hx-toggle='anim-change-' + ${anim.position}">Changer</button>
+                  <button type="button" class="hx-link" th:attr="data-hx-toggle='anim-crop-' + ${anim.position}">Recadrer</button>
+                </div>
+              </div>
+            </div>
+            <div th:if="${anim.slotId != null}" th:id="'anim-change-' + ${anim.position}" hidden class="mt-space-sm grid gap-space-sm bg-white rounded-lg p-space-sm">
+              <form method="post" enctype="multipart/form-data" class="space-y-2" th:action="@{/admin/medias/{id}/remplacer(id=${anim.slotId})}">
+                <input type="hidden" name="redirectTo" value="/admin/medias/hero"/>
+                <span class="hx-label">Téléverser une nouvelle photo</span>
+                <input class="hx-input" type="file" name="file" accept="image/jpeg,image/png,image/webp,image/gif" required=""/>
+                <input class="hx-input" type="text" name="altText" placeholder="Décrivez la photo (obligatoire)" required=""/>
+                <button type="submit" class="hx-btn"><span class="material-symbols-outlined text-[18px]">upload</span><span>Remplacer la photo</span></button>
+              </form>
+              <form method="post" class="space-y-2 pt-space-sm border-t border-border-subtle" th:action="@{/admin/medias/slot/{id}/assigner(id=${anim.slotId})}">
+                <input type="hidden" name="section" value="hero"/>
+                <span class="hx-label">Ou choisir une photo de la médiathèque</span>
+                <select class="hx-input" name="mediaId" required="">
+                  <option value="">— Sélectionner —</option>
+                  <option th:each="opt : ${libraryOptions}" th:value="${opt.id}" th:text="${opt.label}">fichier.webp</option>
+                </select>
+                <button type="submit" class="hx-btn hx-btn--ghost"><span class="material-symbols-outlined text-[18px]">check</span><span>Utiliser cette photo</span></button>
+              </form>
+              <form th:if="${anim.customPhoto}" method="post" th:action="@{/admin/medias/slot/{id}/reinitialiser(id=${anim.slotId})}"
+                    onsubmit="return confirm('Rétablir la photo d\'origine du site ?')">
+                <input type="hidden" name="section" value="hero"/>
+                <button type="submit" class="text-xs font-semibold text-on-surface-variant hover:text-[#D92D20] flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[16px]">restart_alt</span>Rétablir la photo d'origine
+                </button>
+              </form>
+            </div>
+            <form th:if="${anim.slotId != null}" th:id="'anim-crop-' + ${anim.position}" hidden method="post"
+                  class="mt-space-sm bg-white rounded-lg p-space-sm space-y-2"
+                  th:action="@{/admin/medias/slot/{id}/cadrage(id=${anim.slotId})}">
+              <input type="hidden" name="section" value="hero"/>
+              <div th:replace="~{fragments/admin-cropper :: rect('16 / 9', '', ${anim.image.url}, ${anim.cropFocusX}, ${anim.cropFocusY}, ${anim.cropZoom})}"></div>
+              <button type="submit" class="hx-btn"><span class="material-symbols-outlined text-[18px]">crop</span><span>Enregistrer le cadrage</span></button>
+            </form>
+          </div>
+        </div>
+      </details>
+
+      <p class="font-label-sm text-label-sm text-outline">Emplacements : hero-accueil, hero-diaporama-2 à 4, hero-animation-1 et 2, hero-carte-logo.</p>
+    </div>
+
+    <!-- ===================== COLONNE DROITE : APERÇU EN DIRECT ===================== -->
+    <div class="sticky top-20 min-w-0">
+      <div class="flex items-center gap-2 mb-2 font-label-sm text-label-sm text-on-surface-variant">
+        <span class="w-2 h-2 rounded-full bg-certified-green"></span>
+        <span>Aperçu en direct : les textes saisis s'affichent ici avant même d'être enregistrés.</span>
+      </div>
+      <div class="rounded-2xl overflow-hidden shadow-xl border border-border-subtle/40">
+        <div class="bg-[#161b2c] px-4 py-2 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f57]"></span><span class="w-2.5 h-2.5 rounded-full bg-[#febc2e]"></span><span class="w-2.5 h-2.5 rounded-full bg-[#28c840]"></span>
+          <span class="ml-3 text-[11px] text-white/60 font-mono">jb-securite.fr</span>
+        </div>
+        <div class="hx-preview p-space-lg grid gap-space-lg items-center" style="grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)">
+          <div class="min-w-0 space-y-space-sm">
+            <h2 class="text-white font-black leading-tight text-[26px]" th:text="${hero.titleH1}">Titre</h2>
+            <p class="text-[#c6cbe0] text-[13px] leading-relaxed line-clamp-5" th:text="${hero.subtitle}">Sous-titre</p>
+            <div class="flex gap-2 flex-wrap">
+              <span class="px-3 py-2 rounded-lg bg-[#2d4add] text-white text-xs font-semibold" th:text="${hero.ctaPrimaryLabel}">CTA 1</span>
+              <span class="px-3 py-2 rounded-lg bg-white/10 text-white text-xs font-semibold" th:text="${hero.ctaSecondaryLabel}">CTA 2</span>
+            </div>
+          </div>
+          <div class="min-w-0">
+            <div class="bg-white/5 rounded-xl p-2 border border-white/10">
+              <div class="hx-slides" data-hx-slides>
+                <img th:each="slide, it : ${heroSlides}" th:src="${slide.image.url}" th:alt="${slide.image.altText}"
+                     th:style="${slide.image.cropStyle}" th:classappend="${it.first} ? 'is-active'"
+                     th:attr="data-label=${slide.kicker},data-title=${slide.title},data-tag=${slide.tag}"/>
+                <span class="hx-slides__shade"></span>
+                <div class="hx-bars" data-hx-bars>
+                  <button type="button" th:each="slide, it : ${heroSlides}" th:classappend="${it.first} ? 'is-active'"
+                          th:attr="aria-label='Afficher la photo ' + ${slide.position}"></button>
+                </div>
+                <div class="absolute left-3 right-3 bottom-3 flex items-end justify-between gap-2">
+                  <div class="min-w-0">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-[#bbc3ff]" data-hx-out="label" th:text="${heroSlides[0].kicker}">Catégorie</span>
+                    <span class="block text-white font-bold text-sm leading-tight" data-hx-out="title" th:text="${heroSlides[0].title}">Titre</span>
+                  </div>
+                  <span class="shrink-0 px-2 py-0.5 rounded bg-white/15 text-white text-[10px] font-semibold" data-hx-out="tag" th:text="${heroSlides[0].tag}">Contexte</span>
+                </div>
+              </div>
+              <div class="mt-2 bg-white rounded-lg p-2 flex items-center gap-2">
+                <img src="/assets/images/logo-jb-securite.webp" alt="" class="w-9 h-9 rounded-full object-cover"/>
+                <div class="min-w-0">
+                  <p class="text-[12px] font-bold text-[#0d1b3e] flex items-center gap-1"><span data-hx-out-card="title" th:text="${heroCard.title}">JB SÉCURITÉ PRIVÉE</span><span class="material-symbols-outlined text-[14px] text-[#2d4add]">verified</span></p>
+                  <p class="text-[11px] text-[#454652] truncate" data-hx-out-card="text" th:text="${heroCard.text}">Texte</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="mt-2 font-body-sm text-body-sm text-on-surface-variant">
+        Cliquez sur une barre de l'aperçu ou sur une vignette à gauche pour afficher la photo correspondante.
+      </p>
+    </div>
+  </div>
+
+  <!-- Conformité -->
+  <div class="mt-space-xl p-space-md rounded-2xl bg-surface-card border border-border-subtle/50 flex items-start gap-space-sm">
+    <span class="material-symbols-outlined text-primary">shield</span>
+    <div>
+      <p class="font-bold text-on-surface">Protocole Droit à l'Image &amp; Port d'Insignes</p>
+      <p class="font-body-sm text-body-sm text-on-surface-variant">Toute image publiée doit faire l'objet d'une décharge écrite de l'agent concerné, conformément aux dispositions CNAPS L612-20 et au code de déontologie de la sécurité privée.</p>
+    </div>
+  </div>
+
+</div>
+</div>
+</main>
+</div>
+
+<script>
+(function () {
+  // Ouvrir / fermer les panneaux « Changer » et « Recadrer »
+  document.querySelectorAll('[data-hx-toggle]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var panel = document.getElementById(btn.getAttribute('data-hx-toggle'));
+      if (!panel) return;
+      panel.hidden = !panel.hidden;
+      btn.classList.toggle('is-muted', !panel.hidden);
+      // Le cadre de recadrage se mesure une fois visible.
+      if (!panel.hidden) window.dispatchEvent(new Event('resize'));
+    });
+  });
+
+  // Aperçu en direct
+  var box = document.querySelector('[data-hx-slides]');
+  if (!box) return;
+  var imgs = Array.prototype.slice.call(box.querySelectorAll('img'));
+  var bars = Array.prototype.slice.call(document.querySelectorAll('[data-hx-bars] button'));
+  var out = {
+    label: document.querySelector('[data-hx-out="label"]'),
+    title: document.querySelector('[data-hx-out="title"]'),
+    tag: document.querySelector('[data-hx-out="tag"]')
+  };
+  var photos = Array.prototype.slice.call(document.querySelectorAll('[data-hx-photo]'));
+  var current = 0, timer;
+
+  function show(i, keep) {
+    current = (i + imgs.length) % imgs.length;
+    imgs.forEach(function (img, n) { img.classList.toggle('is-active', n === current); });
+    bars.forEach(function (b, n) { b.classList.toggle('is-active', n === current); });
+    photos.forEach(function (p, n) { p.classList.toggle('is-selected', n === current); });
+    var img = imgs[current];
+    out.label.textContent = img.dataset.label;
+    out.title.textContent = img.dataset.title;
+    out.tag.textContent = img.dataset.tag;
+    clearTimeout(timer);
+    if (!keep) timer = setTimeout(function () { show(current + 1); }, 5000);
+  }
+  bars.forEach(function (b, i) { b.addEventListener('click', function () { show(i, true); }); });
+
+  photos.forEach(function (p, i) {
+    var thumb = p.querySelector('[data-hx-show]');
+    if (thumb) thumb.addEventListener('click', function () { show(i, true); });
+    p.querySelectorAll('[data-hx-field]').forEach(function (input) {
+      input.addEventListener('focus', function () { show(i, true); });
+      input.addEventListener('input', function () {
+        imgs[i].dataset[input.dataset.hxField] = input.value;
+        if (current === i) out[input.dataset.hxField].textContent = input.value;
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-hx-card]').forEach(function (input) {
+    var target = document.querySelector('[data-hx-out-card="' + input.dataset.hxCard + '"]');
+    input.addEventListener('input', function () { target.textContent = input.value; });
+  });
+
+  show(0);
+})();
+</script>
+</body>
+</html>

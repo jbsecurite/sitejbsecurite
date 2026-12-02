@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/admin-head :: head('Historique des publications – JB Sécurité')}"></head>
+<body class="bg-surface-canvas font-body-md text-body-md text-on-surface antialiased">
+<div th:replace="~{fragments/admin-sidebar :: sidebar('pages')}"></div>
+<div class="pl-72">
+<div th:replace="~{fragments/admin-cms-topbar :: cmsTopbar}"></div>
+<main class="relative pt-16 bg-surface-canvas min-h-screen">
+<div class="px-margin-mobile md:px-margin py-space-xl">
+<div class="max-w-3xl mx-auto">
+
+  <a class="inline-flex items-center gap-space-xs text-on-surface-variant hover:text-secondary transition-colors font-label-md text-label-md" th:href="@{/admin/pages}">
+    <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+    <span>Retour à l'éditeur</span>
+  </a>
+  <h1 class="mt-space-xs text-3xl text-primary font-extrabold tracking-tight">Historique des publications</h1>
+  <p class="font-body-sm text-body-sm text-on-surface-variant mb-space-lg" th:text="'Page : ' + ${slug}">Page : accueil</p>
+
+  <p class="font-body-sm text-body-sm text-on-surface-variant" th:if="${#lists.isEmpty(entries)}">Aucune publication archivée pour le moment.</p>
+
+  <div class="space-y-space-sm">
+    <div class="bg-surface-card rounded-xl border border-border-subtle p-space-md flex items-center justify-between gap-space-sm flex-wrap" th:each="entry : ${entries}">
+      <div>
+        <p class="font-label-sm text-label-sm text-outline" th:text="${#temporals.format(entry.publishedAt, 'dd/MM/yyyy HH:mm')}">Date</p>
+        <p class="font-body-md text-body-md text-on-surface" th:text="${entry.h1Preview}">Aperçu</p>
+      </div>
+      <form method="post" th:action="@{/admin/pages/{slug}/historique/{id}/restaurer(slug=${slug},id=${entry.id})}">
+        <button class="bg-surface-canvas hover:bg-surface-container border border-border-subtle text-on-surface font-label-sm text-label-sm py-1.5 px-space-sm rounded-lg transition-all" type="submit">
+          Restaurer dans le brouillon
+        </button>
+      </form>
+    </div>
+  </div>
+
+</div>
+</div>
+</main>
+</div>
+</body>
+</html>
