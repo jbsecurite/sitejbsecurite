@@ -3,8 +3,10 @@ target/
 .idea/
 *.iml
 .mvn/wrapper/maven-wrapper.jar
-data/
+/data/
 .env
-config/
+# Uniquement le dossier de réglages locaux à la racine (mots de passe SMTP),
+# pas le package Java src/main/java/.../config.
+/config/
 .impeccable/
 _alt_test*.txt
