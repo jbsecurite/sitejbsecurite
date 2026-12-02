@@ -1,0 +1,61 @@
+name: Build & Deploy
+
+on:
+  push:
+    branches: [dev, staging, main]
+
+env:
+  IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/sitejbsecurite
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.vars.outputs.tag }}
+      env_dir: ${{ steps.vars.outputs.env_dir }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: vars
+        run: |
+          case "${GITHUB_REF_NAME}" in
+            main)    echo "tag=latest"  >> $GITHUB_OUTPUT; echo "env_dir=prod"    >> $GITHUB_OUTPUT ;;
+            staging) echo "tag=staging" >> $GITHUB_OUTPUT; echo "env_dir=staging" >> $GITHUB_OUTPUT ;;
+            dev)     echo "tag=dev"     >> $GITHUB_OUTPUT; echo "env_dir=dev"     >> $GITHUB_OUTPUT ;;
+          esac
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ env.IMAGE }}:${{ steps.vars.outputs.tag }}
+            ${{ env.IMAGE }}:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Déploiement SSH sur le VPS
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            set -e
+            cd /opt/jb-securite/${{ needs.build.outputs.env_dir }}
+            export DOCKER_IMAGE=${{ env.IMAGE }}:${{ needs.build.outputs.tag }}
+            echo "DOCKER_IMAGE=$DOCKER_IMAGE" > .env.image
+            docker compose --env-file .env --env-file .env.image pull front-office
+            docker compose --env-file .env --env-file .env.image up -d
+            docker image prune -f
