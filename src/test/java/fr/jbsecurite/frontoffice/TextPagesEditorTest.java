@@ -46,7 +46,7 @@ class TextPagesEditorTest {
         mockMvc.perform(get("/notre-equipe.html")).andExpect(status().isOk())
                 .andExpect(content().string(containsString("data-count=\"100\"")));
         mockMvc.perform(get("/devis-contact.html")).andExpect(status().isOk())
-                .andExpect(content().string(containsString("href=\"tel:+33762107418\"")))
+                .andExpect(content().string(containsString("href=\"tel:+33786747759\"")))
                 .andExpect(content().string(containsString("contact@jbsecurite.fr")));
     }
 

@@ -131,7 +131,7 @@ public class MediaSectionsAdminController {
                 List.of(ImageSlotSeeder.PAGE_PRESTA_EVENEMENTIEL_SLUG)),
         PRESTA_GARDIENNAGE("prestations-gardiennage", "medias-prestations-gardiennage", "Gardiennage & Surveillance",
                 "Page Nos Prestations",
-                "Les photos des cartes « Filtrage, Nuit & Établissements de Loisirs » et « Chauffeur de Sécurité & Accompagnement VIP ». La carte « Gardiennage & Surveillance Fixe » n'a pas de photo.",
+                "Les photos des cartes « Filtrage, Nuit & Établissements de Loisirs » et « Accueil Sécurisé & Contrôle des Accréditations ». La carte « Gardiennage & Surveillance Fixe » n'a pas de photo.",
                 "11 / 15",
                 TextSource.NONE,
                 List.of(

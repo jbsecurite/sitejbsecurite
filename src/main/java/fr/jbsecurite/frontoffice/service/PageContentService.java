@@ -256,7 +256,7 @@ public class PageContentService {
         Hero hero = new Hero(
                 "Votre Partenaire de Confiance pour la Sécurité Privée & le Gardiennage",
                 "Protection rigoureuse des sites sensibles, sécurisation événementielle de grande envergure et brigades cynophiles certifiées. Rigueur militaire, réactivité sous 2h et respect scrupuleux du Code de la Sécurité Intérieure.",
-                "07 62 10 74 18",
+                "07 86 74 77 59",
                 "Demander un devis immédiat", "devis-contact.html",
                 "Découvrir nos équipes", "notre-equipe.html",
                 "hero-accueil"
@@ -279,8 +279,8 @@ public class PageContentService {
                 new ServiceOffer("filtrage", "how_to_reg", "Filtrage & Palpation de Sécurité",
                         "Contrôle méthodique des entrées, vérification des badges, inspection visuelle des sacs et palpations réglementées.",
                         true, 2, ImageSlotSeeder.PRESTATION_FILTRAGE_SLUG),
-                new ServiceOffer("vip", "directions_car", "Protection & Accompagnement VIP",
-                        "Dispositifs discrets pour personnalités, délégations, réceptions de prestige et transferts sous haute surveillance.",
+                new ServiceOffer("vip", "badge", "Accueil Sécurisé & Contrôle des Accréditations",
+                        "Agents d'accueil-sécurité pour entreprises, salons et réceptions : vérification des invitations, remise des badges et tenue des listes d'accès.",
                         true, 3, ImageSlotSeeder.PRESTATION_VIP_SLUG)
         );
 

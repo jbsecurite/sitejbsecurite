@@ -58,7 +58,7 @@ class PrestationsContactMediaSectionsTest {
                         containsString("/assets/images/equipe-evenement-barnum.webp"),
                         containsString("/assets/images/maitre-chien.webp"),
                         containsString("object-position:center 20%"),
-                        containsString("/assets/images/vip-van-artiste.webp"))));
+                        containsString("/assets/images/mission-25.webp"))));
         mockMvc.perform(get("/devis-contact.html"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("/assets/images/agents-nuit-rue.webp")));

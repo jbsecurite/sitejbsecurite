@@ -49,9 +49,12 @@ public class ImageSlotSeeder implements ApplicationRunner {
     public static final String PRESTATION_FILTRAGE_FALLBACK_URL = "/assets/images/palpation-discotheque.webp";
     public static final String PRESTATION_FILTRAGE_FALLBACK_ALT = "Agent JB Sécurité réalisant un contrôle d'accès";
 
+    // 4e pôle : Accueil sécurisé & contrôle des accréditations (ancien pôle VIP,
+    // retiré faute d'agrément protection physique des personnes). Le slug
+    // « prestation-vip » est conservé pour ne pas perdre les photos déjà choisies.
     public static final String PRESTATION_VIP_SLUG = "prestation-vip";
-    public static final String PRESTATION_VIP_FALLBACK_URL = "/assets/images/vip-van-accompagnement.webp";
-    public static final String PRESTATION_VIP_FALLBACK_ALT = "Agent JB Sécurité en accompagnement VIP";
+    public static final String PRESTATION_VIP_FALLBACK_URL = "/assets/images/mission-24.webp";
+    public static final String PRESTATION_VIP_FALLBACK_ALT = "Agents JB Sécurité au poste d'accueil et de remise des badges";
 
     // Galerie Opérationnelle (« Nos Agents en Mission ») : 4 vignettes de la page
     // d'accueil. Les replis reprennent exactement les photos historiquement codées
@@ -125,7 +128,7 @@ public class ImageSlotSeeder implements ApplicationRunner {
     public static final String APROPOS_MOSAIQUE_6_FALLBACK_ALT = "Agent lors d'une inauguration";
 
     // Page Nos Prestations : photos des cartes (Sécurité Événementielle,
-    // Maître-Chien, Filtrage & nuit, Protection VIP). Distinctes des
+    // Maître-Chien, Filtrage & nuit, Accueil & accréditations). Distinctes des
     // emplacements « prestation-* » de la page d'accueil.
     public static final String PAGE_PRESTA_EVENEMENTIEL_SLUG = "nos-prestations-evenementiel";
     public static final String PAGE_PRESTA_EVENEMENTIEL_FALLBACK_URL = "/assets/images/equipe-evenement-barnum.webp";
@@ -140,8 +143,8 @@ public class ImageSlotSeeder implements ApplicationRunner {
     public static final String PAGE_PRESTA_FILTRAGE_FALLBACK_ALT = "Binôme JB Sécurité en poste à l'entrée d'un établissement de nuit";
 
     public static final String PAGE_PRESTA_VIP_SLUG = "nos-prestations-vip";
-    public static final String PAGE_PRESTA_VIP_FALLBACK_URL = "/assets/images/vip-van-artiste.webp";
-    public static final String PAGE_PRESTA_VIP_FALLBACK_ALT = "Agent JB Sécurité en accompagnement d'artiste";
+    public static final String PAGE_PRESTA_VIP_FALLBACK_URL = "/assets/images/mission-25.webp";
+    public static final String PAGE_PRESTA_VIP_FALLBACK_ALT = "Agent JB Sécurité contrôlant les accréditations d'un invité";
 
     // Page Devis & Contact : photo « Agents en Situation Réelle ».
     public static final String CONTACT_AGENTS_SLUG = "contact-agents";
@@ -167,7 +170,7 @@ public class ImageSlotSeeder implements ApplicationRunner {
         seedIfMissing(PRESTATION_EVENEMENTIEL_SLUG, "Pôle – Surveillance Événementielle");
         seedIfMissing(PRESTATION_CYNOPHILE_SLUG, "Pôle – Équipe Cynophile / Maître-Chien");
         seedIfMissing(PRESTATION_FILTRAGE_SLUG, "Pôle – Filtrage & Palpation de Sécurité");
-        seedIfMissing(PRESTATION_VIP_SLUG, "Pôle – Protection & Accompagnement VIP");
+        seedIfMissing(PRESTATION_VIP_SLUG, "Pôle – Accueil Sécurisé & Contrôle des Accréditations");
         seedIfMissing(GALERIE_OP_1_SLUG, "Galerie Opérationnelle – Filtrage en établissement de nuit");
         seedIfMissing(GALERIE_OP_2_SLUG, "Galerie Opérationnelle – Protection de véhicules d'exception");
         seedIfMissing(GALERIE_OP_3_SLUG, "Galerie Opérationnelle – Sécurisation de festival de plein air");
@@ -183,13 +186,19 @@ public class ImageSlotSeeder implements ApplicationRunner {
         seedIfMissing(APROPOS_MOSAIQUE_6_SLUG, "À propos – Mosaïque, photo 6");
         seedIfMissing(PAGE_PRESTA_EVENEMENTIEL_SLUG, "Nos Prestations – Sécurité Événementielle & Gestion de Foule");
         seedIfMissing(PAGE_PRESTA_FILTRAGE_SLUG, "Nos Prestations – Filtrage, Nuit & Établissements de Loisirs");
-        seedIfMissing(PAGE_PRESTA_VIP_SLUG, "Nos Prestations – Chauffeur de Sécurité & Accompagnement VIP");
+        seedIfMissing(PAGE_PRESTA_VIP_SLUG, "Nos Prestations – Accueil Sécurisé & Contrôle des Accréditations");
         seedIfMissing(PAGE_PRESTA_CYNOPHILE_SLUG, "Nos Prestations – Sécurité Cynophile (Maître-Chien)");
         seedIfMissing(CONTACT_AGENTS_SLUG, "Devis & Contact – Agents en situation réelle");
     }
 
     private void seedIfMissing(String slug, String label) {
-        if (repository.findBySlug(slug).isPresent()) {
+        ImageSlot existing = repository.findBySlug(slug).orElse(null);
+        if (existing != null) {
+            // Libellé renommé dans une mise à jour : on le reporte, sans toucher à la photo.
+            if (!label.equals(existing.getLabel())) {
+                existing.setLabel(label);
+                repository.save(existing);
+            }
             return;
         }
 

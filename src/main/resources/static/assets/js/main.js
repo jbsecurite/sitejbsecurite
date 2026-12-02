@@ -26,7 +26,7 @@
     { label: 'Gardiennage & surveillance fixe', url: 'nos-prestations.html?filtre=gardiennage', keywords: 'gardiennage chantier btp entrepot usine ronde surveillance ssiap incendie' },
     { label: 'Maître-chien / cynophile', url: 'nos-prestations.html?filtre=cynophile', keywords: 'chien cynophile maitre-chien binome patrouille' },
     { label: 'Filtrage & palpation', url: 'nos-prestations.html?filtre=evenementiel', keywords: 'filtrage palpation controle acces discotheque bar nuit' },
-    { label: 'Protection rapprochée & VIP', url: 'nos-prestations.html?filtre=protection', keywords: 'vip protection chauffeur escorte artiste' },
+    { label: 'Accueil sécurisé & accréditations', url: 'nos-prestations.html?filtre=protection', keywords: 'accueil hotesse badge accreditation invites liste reception salon entreprise' },
     { label: 'Méthodologie en 4 étapes', url: 'nos-prestations.html#methodologie', keywords: 'audit methode protocole etapes' },
     { label: 'Notre équipe', url: 'notre-equipe.html', keywords: 'equipe agents direction organigramme valeurs' },
     { label: 'Code de déontologie CNAPS', url: 'notre-equipe.html#deontologie', keywords: 'cnaps deontologie csi reglementation loi' },
@@ -604,7 +604,7 @@
         if (form.getAttribute('action')) {
           // Envoi réel au back-office (ex. candidature RH : enregistrement, cloche et e-mail).
           let ok = false
-          let message = 'La transmission a échoué. Merci de réessayer ou de nous appeler au 07 62 10 74 18.'
+          let message = 'La transmission a échoué. Merci de réessayer ou de nous appeler au 07 86 74 77 59.'
           try {
             const res = await fetch(form.action, {
               method: 'POST',
@@ -834,7 +834,7 @@
       setLoading(btn, true)
       // Envoi réel au back-office : enregistrement du devis, cloche et e-mail.
       let ok = false
-      let message = 'La transmission a échoué. Merci de réessayer ou de nous appeler au 07 62 10 74 18.'
+      let message = 'La transmission a échoué. Merci de réessayer ou de nous appeler au 07 86 74 77 59.'
       try {
         const res = await fetch(form.action, {
           method: 'POST',

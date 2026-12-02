@@ -7,7 +7,7 @@
   <base th:if="${previewMode}" href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>JB Sécurité – Sécurité privée &amp; gardiennage à Amiens</title>
-  <meta name="description" content="JB Sécurité : société de sécurité privée agréée CNAPS à Amiens. Gardiennage, sécurité événementielle, maître-chien, filtrage et protection VIP en Hauts-de-France et Île-de-France.">
+  <meta name="description" content="JB Sécurité : société de sécurité privée agréée CNAPS à Amiens. Gardiennage, sécurité événementielle, maître-chien, filtrage et accueil sécurisé en Hauts-de-France et Île-de-France.">
   <th:block th:replace="~{fragments/head-assets :: assets}"></th:block>
 </head>
 <body>
@@ -359,7 +359,7 @@
           <span class="ebar__icon"><span class="mi">emergency</span></span>
           <div>
             <span class="label-sm upper" style="color:var(--red-bg)">Besoin d'un déploiement d'urgence immédiat ?</span>
-            <p class="h4">Contactez le Poste Central : <span th:text="${hero.emergencyPhone}">07 62 10 74 18</span></p>
+            <p class="h4">Contactez le Poste Central : <span th:text="${hero.emergencyPhone}">07 86 74 77 59</span></p>
           </div>
         </div>
         <a th:href="|tel:+33${#strings.replace(hero.emergencyPhone,' ','').substring(1)}|" class="btn btn--red"><span class="mi">call</span>Appeler maintenant</a>

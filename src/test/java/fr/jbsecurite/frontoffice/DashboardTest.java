@@ -43,7 +43,7 @@ class DashboardTest {
                         containsString("1. Accueil"),
                         containsString("4. Devis &amp; Contact"),
                         containsString("/admin/pages?onglet=prestations"),
-                        containsString("07 62 10 74 18"),
+                        containsString("07 86 74 77 59"),
                         containsString("Médias hébergés"))));
     }
 

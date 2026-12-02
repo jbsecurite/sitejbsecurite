@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base th:if="${previewMode}" href="/">
   <title>Nos prestations – JB Sécurité</title>
-  <meta name="description" content="Sécurité événementielle, gardiennage, maître-chien, filtrage de nuit et protection VIP : les prestations de JB Sécurité, agréée CNAPS.">
+  <meta name="description" content="Sécurité événementielle, gardiennage, maître-chien, filtrage de nuit et accueil sécurisé : les prestations de JB Sécurité, agréée CNAPS.">
   <th:block th:replace="~{fragments/head-assets :: assets}"></th:block>
 </head>
 <body>
@@ -55,7 +55,7 @@
           <button type="button" class="filter" role="tab" data-filter="gardiennage">Surveillance &amp; Gardiennage</button>
           <button type="button" class="filter" role="tab" data-filter="evenementiel">Événementiel &amp; Nuit</button>
           <button type="button" class="filter" role="tab" data-filter="cynophile">Pôle Cynophile</button>
-          <button type="button" class="filter" role="tab" data-filter="protection">Protection &amp; Accès</button>
+          <button type="button" class="filter" role="tab" data-filter="protection">Accueil &amp; Accès</button>
         </div>
         <div class="row hide-until-lg label-sm c-muted nowrap"><span data-filter-count>5 Prestations Habilitées</span></div>
       </div>
@@ -135,18 +135,18 @@
 
         <article class="pcard pcard--half" data-category="protection">
           <div class="stack-md">
-            <div class="pcard__head"><span class="mi c-blue">directions_car</span></div>
-            <h2 class="h3 c-navy" th:text="${t.p5Title}">Chauffeur de Sécurité &amp; Accompagnement VIP</h2>
-            <p class="c-muted" th:text="${t.p5Text}">Transport discret et protection rapprochée.</p>
+            <div class="pcard__head"><span class="mi c-blue">badge</span></div>
+            <h2 class="h3 c-navy" th:text="${t.p5Title}">Accueil Sécurisé &amp; Contrôle des Accréditations</h2>
+            <p class="c-muted" th:text="${t.p5Text}">Agents d'accueil-sécurité pour entreprises, salons et réceptions.</p>
             <div class="pcard__split">
-              <div class="pcard__thumb zoom"><img class="cover" src="assets/images/vip-van-artiste.webp" alt="Agent JB Sécurité en accompagnement d'artiste" th:src="${prestaVipImage.url}" th:alt="${prestaVipImage.altText}" th:classappend="${prestaVipImage.cropStyle != defaultCropStyle} ? 'is-framed'" th:style="${prestaVipImage.cropStyle != defaultCropStyle} ? ${prestaVipImage.cropStyle}" loading="lazy"></div>
+              <div class="pcard__thumb zoom"><img class="cover" src="assets/images/mission-25.webp" alt="Agent JB Sécurité contrôlant les accréditations d'un invité" th:src="${prestaVipImage.url}" th:alt="${prestaVipImage.altText}" th:classappend="${prestaVipImage.cropStyle != defaultCropStyle} ? 'is-framed'" th:style="${prestaVipImage.cropStyle != defaultCropStyle} ? ${prestaVipImage.cropStyle}" loading="lazy"></div>
               <div class="stack-sm w-full">
-                <div class="minibox"><strong th:text="${t.p5Item1Title}">Conduite Défensive &amp; Antifilature</strong><span th:text="${t.p5Item1Text}">Chauffeurs entraînés à la conduite sécuritaire.</span></div>
-                <div class="minibox"><strong th:text="${t.p5Item2Title}">Discrétion &amp; Secret Professionnel</strong><span th:text="${t.p5Item2Text}">Protocole d'escorte personnalisé.</span></div>
+                <div class="minibox"><strong th:text="${t.p5Item1Title}">Listes d'Invités &amp; Badges</strong><span th:text="${t.p5Item1Text}">Pointage des listes et remise des badges.</span></div>
+                <div class="minibox"><strong th:text="${t.p5Item2Title}">Présentation &amp; Courtoisie</strong><span th:text="${t.p5Item2Text}">Agents en tenue soignée.</span></div>
               </div>
             </div>
           </div>
-          <div class="pcard__foot"><span class="label-sm upper c-muted" th:text="${t.p5Foot}">Véhicules &amp; Berlines Disponibles</span><a href="#demande-audit" class="link-arrow label"><th:block th:text="${t.p5Link}">Étude Protection VIP</th:block><span class="mi mi-14">arrow_forward</span></a></div>
+          <div class="pcard__foot"><span class="label-sm upper c-muted" th:text="${t.p5Foot}">Entreprises, Salons &amp; Réceptions</span><a href="#demande-audit" class="link-arrow label"><th:block th:text="${t.p5Link}">Devis Accueil Sécurisé</th:block><span class="mi mi-14">arrow_forward</span></a></div>
         </article>
       </div>
     </section>
@@ -222,9 +222,9 @@
             <h2 class="h2" th:text="${t.urgentTitle}">Besoin d'une Mise en Place Immédiate ?</h2>
             <p class="c-sch" th:text="${t.urgentText}">Sinistre, alarme répétée, intrusion en cours ou annulation de prestataire.</p>
           </div>
-          <a href="tel:+33762107418" class="hotline stack-sm" th:href="${urgentPhoneHref}">
+          <a href="tel:+33786747759" class="hotline stack-sm" th:href="${urgentPhoneHref}">
             <span class="label-sm upper c-variant" th:text="${t.urgentLabel}">Ligne Directe Opérationnelle (24/7)</span>
-            <span class="hotline__num"><span class="ring"><span class="mi mi-30">phone_in_talk</span></span><th:block th:text="${t.urgentPhone}">07 62 10 74 18</th:block></span>
+            <span class="hotline__num"><span class="ring"><span class="mi mi-30">phone_in_talk</span></span><th:block th:text="${t.urgentPhone}">07 86 74 77 59</th:block></span>
             <span class="small c-sch" style="display:block" th:text="${t.urgentNote}">Prise en compte immédiate par le superviseur de quart sans intermédiaire.</span>
           </a>
         </div>
@@ -246,7 +246,7 @@
                   <option value="gardiennage">Surveillance Fixe / Gardiennage Chantier</option>
                   <option value="cynophile">Binôme Maître-Chien Cynophile</option>
                   <option value="filtrage">Filtrage, Accueil &amp; Contrôle d'Accès</option>
-                  <option value="protection">Chauffeur de Sécurité &amp; Accompagnement VIP</option>
+                  <option value="protection">Accueil Sécurisé &amp; Contrôle des Accréditations</option>
                   <option value="audit">Audit de Sécurité Globale</option>
                 </select>
               </div>

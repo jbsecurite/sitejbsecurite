@@ -19,7 +19,7 @@ public class OfflineLucieAssistant implements LucieAssistant {
     private static final List<Answer> ANSWERS = List.of(
             new Answer("""
                     En cas de danger immédiat pour des personnes, appelez d'abord le 17 ou le 112. \
-                    Notre ligne d'urgence JB Sécurité est joignable 24h/24 et 7j/7 au 07 62 10 74 18 : \
+                    Notre ligne d'urgence JB Sécurité est joignable 24h/24 et 7j/7 au 07 86 74 77 59 : \
                     autour d'Amiens, nous pouvons intervenir en moins de 2 heures.""",
                     "urgen", "urgent", "vite", "immediat", "astreinte", "intrusion", "cambriol", "alarme", "maintenant"),
             new Answer("""
@@ -38,9 +38,9 @@ public class OfflineLucieAssistant implements LucieAssistant {
                     cynophile. Plus de détails sur nos-prestations.html.""",
                     "chien", "cynophile", "maitre"),
             new Answer("""
-                    Nous proposons la protection rapprochée et l'accompagnement de personnalités (VIP), \
-                    avec des agents expérimentés et discrets. Pour étudier votre besoin en toute confidentialité, \
-                    contactez notre standard au 09 80 26 55 90 ou passez par devis-contact.html.""",
+                    JB Sécurité ne réalise pas de protection rapprochée de personnes (garde du corps). \
+                    En revanche, nous assurons l'accueil sécurisé et le contrôle des accréditations de vos invités \
+                    (listes, badges, accès réservés) lors de vos réceptions et événements. Décrivez votre besoin sur devis-contact.html.""",
                     "vip", "protection rapprochee", "garde du corps", "accompagnement", "personnalite"),
             new Answer("""
                     Nos agents de sécurité incendie sont qualifiés SSIAP 1 et SSIAP 2 : prévention, rondes, \
@@ -58,13 +58,13 @@ public class OfflineLucieAssistant implements LucieAssistant {
                     "zone", "secteur", "region", "ville", "ou intervenez", "deplac", "lille", "paris", "beauvais",
                     "compiegne", "arras", "abbeville", "saint-quentin", "roissy", "ile-de-france", "hauts-de-france"),
             new Answer("""
-                    Vous pouvez nous joindre 24h/24 et 7j/7 : ligne d'urgence 07 62 10 74 18, standard 09 80 26 55 90, \
-                    WhatsApp 07 86 74 77 59 ou par e-mail à contact@jbsecurite.fr. Nos bureaux sont situés \
+                    Vous pouvez nous joindre 24h/24 et 7j/7 : ligne d'urgence et WhatsApp 07 86 74 77 59, \
+                    standard 09 80 26 55 90 ou par e-mail à contact@jbsecurite.fr. Nos bureaux sont situés \
                     53 avenue de l'Europe, Bureau 4 bis, 80080 Amiens.""",
                     "contact", "joindre", "telephone", "appeler", "numero", "mail", "adresse", "whatsapp", "horaire", "bureau"),
             new Answer("""
                     JB Sécurité propose : surveillance et gardiennage de sites, sécurité événementielle, \
-                    agents cynophiles, protection rapprochée et accompagnement VIP, ainsi que la sécurité incendie \
+                    agents cynophiles, accueil sécurisé et contrôle des accréditations, ainsi que la sécurité incendie \
                     SSIAP 1 et 2. Tout le détail est sur nos-prestations.html. Quel est votre besoin ?""",
                     "prestation", "service", "proposez", "faites", "offre", "gardiennage", "surveillance", "agent",
                     "chantier", "entrepot", "magasin", "commerce", "site"),

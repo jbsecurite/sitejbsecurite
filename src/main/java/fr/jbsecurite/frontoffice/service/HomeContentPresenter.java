@@ -39,9 +39,8 @@ public class HomeContentPresenter {
 
     // Vidéo en boucle affichée dans la carte du pôle (la photo du pôle sert d'affiche
     // pendant le chargement). Fichiers placés dans static/assets/videos/.
-    private static final Map<String, String> SERVICE_VIDEOS = Map.of(
-            ImageSlotSeeder.PRESTATION_VIP_SLUG, "/assets/videos/accompagnement-vip.mp4"
-    );
+    // (La vidéo « accompagnement-vip.mp4 » n'est plus utilisée : pôle VIP retiré.)
+    private static final Map<String, String> SERVICE_VIDEOS = Map.of();
 
     private final ImageSlotService imageSlotService;
     private final PartnerService partnerService;
