@@ -1,12 +1,20 @@
 services:
   front-office:
-    build: .
+    image: ${DOCKER_IMAGE}            # ex. jbsecurite/sitejbsecurite:latest
     restart: unless-stopped
     volumes:
-      - ./data:/app/data
+      - jb_data:/app/data
     environment:
       ADMIN_EMAIL: ${ADMIN_EMAIL}
       ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH}
+      MAIL_HOST: ${MAIL_HOST}
+      MAIL_PORT: ${MAIL_PORT}
+      MAIL_USERNAME: ${MAIL_USERNAME}
+      MAIL_PASSWORD: ${MAIL_PASSWORD}
+      MAIL_FROM: ${MAIL_FROM}
+      DEVIS_NOTIFY_EMAIL: ${DEVIS_NOTIFY_EMAIL}
+      TWO_FACTOR_EMAIL: ${TWO_FACTOR_EMAIL}
+      APP_PUBLIC_URL: ${APP_PUBLIC_URL}
     expose:
       - "8080"
 
@@ -17,12 +25,14 @@ services:
       - "80:80"
       - "443:443"
     volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
       - caddy_config:/config
     depends_on:
-      - front-office
+      front-office:
+        condition: service_healthy
 
 volumes:
+  jb_data:
   caddy_data:
   caddy_config:
