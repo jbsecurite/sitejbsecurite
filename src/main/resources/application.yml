@@ -58,12 +58,6 @@ app:
   admin:
     email: ${ADMIN_EMAIL:admin@jb-securite.fr}
     password-hash: ${ADMIN_PASSWORD_HASH:$2a$10$mKCHmy.FzhXPN8k0RusSvOOGW9jh235NNBcRrwtcGdQQdwMscEX6u}
-  # Double authentification : après le mot de passe, un code à 6 chiffres est
-  # envoyé à cette adresse (nécessite MAIL_HOST, sinon le code s'affiche dans
-  # la console du serveur). TWO_FACTOR_ENABLED=false la désactive.
-  two-factor:
-    enabled: ${TWO_FACTOR_ENABLED:true}
-    email: ${TWO_FACTOR_EMAIL:contact@jbsecurite.fr}
   # Dossier des fichiers de la médiathèque (hors classpath, monté en volume
   # Docker aux côtés de la base H2 — voir docker-compose.yml).
   media:

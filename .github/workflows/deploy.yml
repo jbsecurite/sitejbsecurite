@@ -3,6 +3,7 @@ name: Build & Deploy
 on:
   push:
     branches: [dev, staging, main]
+  workflow_dispatch:
 
 env:
   IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/sitejbsecurite
@@ -23,6 +24,16 @@ jobs:
             staging) echo "tag=staging" >> $GITHUB_OUTPUT; echo "env_dir=staging" >> $GITHUB_OUTPUT ;;
             dev)     echo "tag=dev"     >> $GITHUB_OUTPUT; echo "env_dir=dev"     >> $GITHUB_OUTPUT ;;
           esac
+
+      # Les tests passent avant toute publication d'image.
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: temurin
+          cache: maven
+
+      - name: Tests Maven
+        run: mvn -B test
 
       - uses: docker/setup-buildx-action@v3
 
@@ -51,6 +62,8 @@ jobs:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_PORT || 22 }}
+          script_stop: true
           script: |
             set -e
             cd /opt/jb-securite/${{ needs.build.outputs.env_dir }}
@@ -59,3 +72,16 @@ jobs:
             docker compose --env-file .env --env-file .env.image pull front-office
             docker compose --env-file .env --env-file .env.image up -d
             docker image prune -f
+
+            echo "Attente du demarrage..."
+            for i in $(seq 1 40); do
+              if docker compose --env-file .env --env-file .env.image exec -T front-office wget -q --spider http://localhost:8080/ 2>/dev/null; then
+                echo "Application en ligne."
+                exit 0
+              fi
+              sleep 3
+            done
+
+            echo "L'application n'a pas repondu en 2 minutes."
+            docker compose --env-file .env --env-file .env.image logs --tail=80 front-office
+            exit 1

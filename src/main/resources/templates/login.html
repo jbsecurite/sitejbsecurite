@@ -54,10 +54,6 @@
       <span class="material-symbols-outlined text-[18px]">error</span>
       <span>E-mail ou mot de passe incorrect.</span>
     </div>
-    <div th:if="${param.locked}" class="mb-space-md p-space-sm rounded-lg bg-[#FEF3F2] border border-[#D92D20]/30 flex items-center gap-2 text-[#D92D20] font-label-md text-label-md">
-      <span class="material-symbols-outlined text-[18px]">lock</span>
-      <span>Trop de codes incorrects : reconnectez-vous pour recevoir un nouveau code.</span>
-    </div>
     <div th:if="${param.logout}" class="mb-space-md p-space-sm rounded-lg bg-surface-slate border border-border-subtle flex items-center gap-2 text-on-surface-variant font-label-md text-label-md">
       <span class="material-symbols-outlined text-[18px]">check_circle</span>
       <span>Vous avez été déconnecté.</span>

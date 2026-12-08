@@ -7,8 +7,6 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.access.intercept.AuthorizationFilter;
-import fr.jbsecurite.frontoffice.service.TwoFactorService;
 
 /**
  * Le site vitrine reste public ; seul /admin/** exige une session authentifiée.
@@ -25,11 +23,8 @@ public class SecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain filterChain(HttpSecurity http, TwoFactorService twoFactor) throws Exception {
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-                // Double authentification : après le mot de passe, /admin reste
-                // fermé tant que le code reçu par e-mail n'a pas été saisi.
-                .addFilterAfter(new TwoFactorFilter(), AuthorizationFilter.class)
                 // SAMEORIGIN (au lieu du DENY par défaut) : l'éditeur de pages affiche
                 // l'aperçu du site public dans une iframe de la même origine.
                 .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))
@@ -41,14 +36,7 @@ public class SecurityConfig {
                         .loginPage("/login")
                         .usernameParameter("email")
                         .passwordParameter("password")
-                        .successHandler((request, response, authentication) -> {
-                            if (twoFactor.isEnabled()) {
-                                twoFactor.start(request.getSession());
-                                response.sendRedirect(request.getContextPath() + "/login/code");
-                            } else {
-                                response.sendRedirect(request.getContextPath() + "/admin/pages");
-                            }
-                        })
+                        .defaultSuccessUrl("/admin/pages", true)
                         .failureUrl("/login?error")
                         .permitAll()
                 )
