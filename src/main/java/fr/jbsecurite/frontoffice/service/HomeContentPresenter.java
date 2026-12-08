@@ -45,12 +45,14 @@ public class HomeContentPresenter {
     private final ImageSlotService imageSlotService;
     private final PartnerService partnerService;
     private final HeroMediaService heroMediaService;
+    private final GoogleReviewsService googleReviewsService;
 
     public HomeContentPresenter(ImageSlotService imageSlotService, PartnerService partnerService,
-                                HeroMediaService heroMediaService) {
+                                HeroMediaService heroMediaService, GoogleReviewsService googleReviewsService) {
         this.imageSlotService = imageSlotService;
         this.partnerService = partnerService;
         this.heroMediaService = heroMediaService;
+        this.googleReviewsService = googleReviewsService;
     }
 
     public void populateModel(Model model, HomeContent content) {
@@ -99,6 +101,9 @@ public class HomeContentPresenter {
                 .filter(Testimonial::published)
                 .sorted(Comparator.comparingInt(Testimonial::position))
                 .toList());
+        // Avis Google Business : prioritaires sur les témoignages de l'admin
+        // dès que l'API Places est configurée et renvoie des avis.
+        model.addAttribute("googleReviews", googleReviewsService.reviews());
     }
 
     private ServiceCard toCard(ServiceOffer offer) {

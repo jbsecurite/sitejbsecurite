@@ -96,8 +96,11 @@ public class LucieController {
                                 + "au 09 80 26 55 90 ou écrivez-nous via devis-contact.html.", session);
             }
             String reply;
+            List<String> suggestions;
             try {
-                reply = assistant.reply(conversation);
+                LucieAssistant.LucieReply answer = assistant.answer(conversation);
+                reply = answer == null ? null : answer.text();
+                suggestions = answer == null ? List.of() : answer.suggestions();
             } catch (RuntimeException e) {
                 log.warn("Lucie : l'assistant n'a pas pu répondre", e);
                 return error(HttpStatus.SERVICE_UNAVAILABLE,
@@ -111,7 +114,8 @@ public class LucieController {
             session.setAttribute(QUESTIONS_USED, used(session) + 1);
             // Alerte au gérant : conversation enregistrée (cloche) + e-mail à la 1re question.
             recorder.record(session, conversation.get(conversation.size() - 1).content(), reply.strip());
-            return ResponseEntity.ok(Map.of("reply", reply.strip(), "remaining", remaining(session)));
+            return ResponseEntity.ok(Map.of("reply", reply.strip(), "remaining", remaining(session),
+                    "suggestions", suggestions));
         }
     }
 

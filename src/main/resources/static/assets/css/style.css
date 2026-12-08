@@ -776,6 +776,9 @@ img.is-framed {
   transform: scale(var(--crop-zoom, 1));
   transform-origin: var(--crop-x, 50%) var(--crop-y, 50%);
 }
+/* Dézoom (zoom < 1) : l'image rétrécie laisse voir un fond bleu marine
+   uni plutôt que le fond de la section. */
+:has(> img.is-framed), :has(> video.is-framed) { background-color: var(--navy); }
 .cover-top { object-position: top; }
 
 .checklist li { display: flex; align-items: center; gap: 0.5rem; }
@@ -1189,7 +1192,9 @@ textarea.field { height: auto; padding: 0.75rem 1rem; resize: vertical; }
   box-shadow: var(--shadow);
 }
 .svc:hover { box-shadow: var(--shadow-xl); }
-.svc__media { position: relative; height: 13rem; }
+/* Même format 4/3 que le cadre de l'admin (section « Nos Pôles d'Intervention ») :
+   ce qui est cadré dans le back-office est exactement ce qui s'affiche ici. */
+.svc__media { position: relative; aspect-ratio: 4 / 3; }
 .svc__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(13, 27, 62, 0.5), transparent); opacity: 0; transition: opacity 0.5s; }
 .svc:hover .svc__media::after { opacity: 1; }
 .svc:hover .svc__media img { transform: scale(calc(var(--crop-zoom, 1) * 1.1)); }
@@ -1322,6 +1327,13 @@ video.is-framed {
 .is-visible .stars .mi:nth-child(4) { animation-delay: 0.54s; }
 .is-visible .stars .mi:nth-child(5) { animation-delay: 0.62s; }
 .avatar { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex: none; background: rgba(45, 74, 221, 0.1); color: var(--blue); font-weight: 700; }
+img.avatar { object-fit: cover; }
+/* Avis Google Business : note globale au-dessus des cartes. */
+.greviews__summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem; margin-bottom: 2rem; }
+.greviews__g { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #fff; box-shadow: var(--shadow); font-weight: 700; color: #4285f4; }
+.greviews__text { display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
+.tcard a { color: inherit; }
+.tcard a:hover { color: var(--blue); }
 
 /* 11. Page Prestations ---------------------------------------------------- */
 .page-intro { background: #fff; padding-block: 4rem; }

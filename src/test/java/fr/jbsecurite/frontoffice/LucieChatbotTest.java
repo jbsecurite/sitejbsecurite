@@ -103,7 +103,8 @@ class LucieChatbotTest {
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(question("Comment demander un devis ?")))
                     .andExpect(status().isOk())
-                    .andExpect(jsonPath("$.reply").value(containsString("devis-contact.html")))
+                    .andExpect(jsonPath("$.reply").value(containsString("formulaire de devis")))
+                    .andExpect(jsonPath("$.suggestions").isNotEmpty())
                     .andExpect(jsonPath("$.remaining").value(i));
         }
         mockMvc.perform(post("/api/lucie/messages").session(session).with(csrf())

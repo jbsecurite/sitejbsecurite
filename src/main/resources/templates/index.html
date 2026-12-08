@@ -297,7 +297,39 @@
           <h2 class="h2 c-navy">Ils font confiance à JB Sécurité</h2>
           <p class="c-muted">La satisfaction de nos partenaires repose sur notre tenue, notre ponctualité et notre réactivité.</p>
         </div>
-        <div class="grid md-3" data-stagger="0.15">
+        <!-- Avis Google Business (API Places), prioritaires quand ils sont disponibles. -->
+        <th:block th:if="${googleReviews != null and !googleReviews.empty}">
+          <div class="greviews__summary" data-reveal>
+            <span class="greviews__g" aria-hidden="true">G</span>
+            <strong class="c-navy" th:text="${#numbers.formatDecimal(googleReviews.rating, 1, 1, 'COMMA')} + ' / 5'">5,0 / 5</strong>
+            <span class="stars" aria-hidden="true"><span th:each="i : ${#numbers.sequence(1,5)}" th:class="${i <= googleReviews.rating + 0.5} ? 'mi mi--fill' : 'mi'">star</span></span>
+            <span class="small c-muted" th:text="${googleReviews.total} + ' avis Google'">12 avis Google</span>
+          </div>
+          <div class="grid md-3" data-stagger="0.15">
+            <div class="tcard lift stack-md" th:each="review : ${googleReviews.reviews}">
+              <span class="mi mi--fill tcard__quote">format_quote</span>
+              <div class="stars">
+                <span th:each="i : ${#numbers.sequence(1,5)}" th:class="${i <= review.rating} ? 'mi mi--fill' : 'mi'">star</span>
+              </div>
+              <p class="italic greviews__text">« <span th:text="${review.text}">Avis</span> »</p>
+              <div class="row" style="gap:.5rem;padding-top:.5rem">
+                <img th:if="${review.photoUri != null}" class="avatar" th:src="${review.photoUri}" alt="" referrerpolicy="no-referrer" loading="lazy">
+                <span th:unless="${review.photoUri != null}" class="avatar" th:text="${review.initial()}">F</span>
+                <div>
+                  <p class="title fw-700 c-navy">
+                    <a th:if="${review.authorUri != null}" th:href="${review.authorUri}" target="_blank" rel="noopener nofollow" th:text="${review.author}">Auteur</a>
+                    <span th:unless="${review.authorUri != null}" th:text="${review.author}">Auteur</span>
+                  </p>
+                  <p class="small c-muted">Avis Google<th:block th:if="${!#strings.isEmpty(review.relativeTime)}" th:text="' · ' + ${review.relativeTime}"> · il y a 7 mois</th:block></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="center mt-lg" th:if="${googleReviews.mapsUri != null}">
+            <a th:href="${googleReviews.mapsUri}" target="_blank" rel="noopener" class="link-arrow label-lg">Voir tous nos avis sur Google<span class="mi">chevron_right</span></a>
+          </div>
+        </th:block>
+        <div class="grid md-3" data-stagger="0.15" th:if="${googleReviews == null or googleReviews.empty}">
           <div class="tcard lift stack-md" th:each="testimonial : ${testimonials}">
             <span class="mi mi--fill tcard__quote">format_quote</span>
             <div class="stars">

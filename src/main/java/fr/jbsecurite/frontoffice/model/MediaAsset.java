@@ -228,7 +228,7 @@ public class MediaAsset implements MediaCrop.Croppable {
     }
 
     public double getCropZoom() {
-        return cropZoom != null ? cropZoom : MediaCrop.MIN_ZOOM;
+        return cropZoom != null ? cropZoom : MediaCrop.DEFAULT_ZOOM;
     }
 
     public void setCropZoom(Double cropZoom) {

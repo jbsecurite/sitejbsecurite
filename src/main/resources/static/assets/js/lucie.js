@@ -71,6 +71,29 @@
 
     function scrollDown() { log.scrollTop = log.scrollHeight; }
 
+    /* Questions proposées après une réponse : seules celles de la dernière
+       réponse restent affichées. */
+    function clearFollowUps() {
+      log.querySelectorAll('[data-lucie-followups]').forEach(function (el) { el.remove(); });
+    }
+
+    function followUps(list) {
+      clearFollowUps();
+      if (!list || !list.length) return;
+      var box = document.createElement('div');
+      box.className = 'lucie__chips';
+      box.setAttribute('data-lucie-followups', '');
+      list.slice(0, 5).forEach(function (q) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'lucie__chip';
+        b.textContent = q;
+        b.disabled = remaining() <= 0;
+        box.appendChild(b);
+      });
+      log.appendChild(box);
+    }
+
     function renderHistory() {
       state.messages.forEach(function (m) { bubble(m.role, m.content); });
       if (chips) chips.hidden = state.messages.length > 0;
@@ -87,7 +110,7 @@
       input.disabled = exhausted || busy;
       send.disabled = exhausted || busy;
       input.placeholder = exhausted ? 'Nombre maximal de questions atteint' : 'Écrivez votre question…';
-      if (chips) chips.querySelectorAll('button').forEach(function (b) { b.disabled = exhausted || busy; });
+      log.querySelectorAll('.lucie__chip').forEach(function (b) { b.disabled = exhausted || busy; });
     }
 
     /* ---------- Ouverture / fermeture ---------- */
@@ -131,6 +154,7 @@
       if (!question || busy || remaining() <= 0) return;
 
       if (chips) chips.hidden = true;
+      clearFollowUps();
       bubble('user', question);
       state.messages.push({ role: 'user', content: question });
       save();
@@ -168,6 +192,7 @@
           if (res.ok && res.data.reply) {
             state.messages.push({ role: 'assistant', content: res.data.reply });
             bubble('assistant', res.data.reply);
+            followUps(res.data.suggestions);
           } else {
             dropLastQuestion();
             bubble('error', res.data.error || 'Je n’ai pas pu répondre. Réessayez dans un instant ou appelez le 09 80 26 55 90.');
@@ -201,12 +226,11 @@
       if (e.key === 'Escape') { e.preventDefault(); close(); }
     });
     form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); });
-    if (chips) {
-      chips.addEventListener('click', function (e) {
-        var chip = e.target.closest('[data-lucie-suggest]');
-        if (chip) ask(chip.textContent);
-      });
-    }
+    // Suggestions d'accueil et questions proposées après chaque réponse.
+    log.addEventListener('click', function (e) {
+      var chip = e.target.closest('.lucie__chip');
+      if (chip && !chip.disabled) ask(chip.textContent);
+    });
 
     renderHistory();
     if (state.open) open(false);

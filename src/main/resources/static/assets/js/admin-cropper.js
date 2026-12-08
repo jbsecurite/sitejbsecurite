@@ -10,7 +10,9 @@
 (function () {
   'use strict';
 
-  var MIN_ZOOM = 1;
+  // Sous 1 : dézoom, l'image rétrécit et laisse voir le fond du cadre.
+  var MIN_ZOOM = 0.5;
+  var DEFAULT_ZOOM = 1;
   var MAX_ZOOM = 3;
 
   function clamp(value, min, max) {
@@ -41,7 +43,7 @@
     function reset() {
       xInput.value = '50';
       yInput.value = '50';
-      zoomInput.value = String(MIN_ZOOM);
+      zoomInput.value = String(DEFAULT_ZOOM);
       apply();
     }
 
@@ -51,7 +53,7 @@
      * convertir un glissement en points de pourcentage.
      */
     function travel(axis) {
-      var zoom = parseFloat(zoomInput.value) || MIN_ZOOM;
+      var zoom = parseFloat(zoomInput.value) || DEFAULT_ZOOM;
       var frameWidth = frame.clientWidth;
       var frameHeight = frame.clientHeight;
       var showingVideo = video && !video.hidden;
@@ -61,7 +63,12 @@
       var overflow = axis === 'x'
         ? naturalWidth * coverScale - frameWidth
         : naturalHeight * coverScale - frameHeight;
-      var zoomOverflow = (axis === 'x' ? frameWidth : frameHeight) * (zoom - 1);
+      var frameSize = axis === 'x' ? frameWidth : frameHeight;
+      var zoomOverflow = frameSize * (zoom - 1);
+      // Dézoom : la course correspond à la marge vide autour de l'image réduite.
+      if (zoom < 1) {
+        return Math.max(Math.abs(overflow * zoom + zoomOverflow), frameSize * 0.25);
+      }
       // Plancher : même quand l'image épouse le cadre, le glissement reste
       // utilisable dès qu'on a zoomé.
       return Math.max(overflow + zoomOverflow, 1);

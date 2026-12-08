@@ -1,0 +1,2303 @@
+{
+ "version": "1.0",
+ "site": "jbsecurite.fr",
+ "entries": [
+  {
+   "id": "presta.liste",
+   "cat": "prestations",
+   "q": "Quelles sont vos prestations ?",
+   "kw": "prestation service offre proposez faites metier activite catalogue",
+   "a": "JB Securite couvre le gardiennage de sites, le filtrage et la surveillance de nuit, l'accueil securise, la securite evenementielle, la securite cynophile, la palpation de securite et la securite incendie SSIAP 1 et 2.",
+   "next": [
+    "gard.def",
+    "even.def",
+    "cyno.def",
+    "ssiap.def",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "presta.resume",
+   "cat": "prestations",
+   "q": "Que faites-vous exactement ?",
+   "kw": "faites exactement concretement resume presentation qui etes vous",
+   "a": "Nous sommes une societe de securite privee basee a Amiens. Nous protegeons des sites, des evenements et des etablissements, avec des agents tous titulaires de la carte professionnelle CNAPS.",
+   "next": [
+    "presta.liste",
+    "zone.liste",
+    "agents.carte"
+   ]
+  },
+  {
+   "id": "presta.particulier",
+   "cat": "prestations",
+   "q": "Travaillez-vous pour les particuliers ?",
+   "kw": "particulier prive individuel personnel maison domicile",
+   "a": "Oui, notamment pour les soirees privees et les evenements familiaux. Decrivez votre besoin et nous vous disons tout de suite si nous pouvons intervenir. Je vous mets en relation : remplissez le formulaire de devis, ou appelez le 09 80 26 55 90.",
+   "next": [
+    "even.soiree",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "presta.entreprise",
+   "cat": "prestations",
+   "q": "Travaillez-vous pour les entreprises ?",
+   "kw": "entreprise societe professionnel b2b industriel pme",
+   "a": "Oui, c'est notre coeur de metier : chantiers, entrepots, usines, bureaux et etablissements recevant du public.",
+   "next": [
+    "gard.chantier",
+    "gard.entrepot",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "presta.collectivite",
+   "cat": "prestations",
+   "q": "Travaillez-vous avec les collectivites ?",
+   "kw": "collectivite mairie commune ville public administration marche",
+   "a": "Oui, nous intervenons pour des manifestations publiques et des sites communaux. Contactez le 09 80 26 55 90 pour etudier votre cahier des charges.",
+   "next": [
+    "even.def",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "presta.ponctuel",
+   "cat": "prestations",
+   "q": "Peut-on vous reserver pour une seule soiree ?",
+   "kw": "ponctuel une seule soiree jour unique occasionnel exceptionnel one shot",
+   "a": "Oui, nous assurons aussi bien les missions ponctuelles d'une soiree que les contrats recurrents.",
+   "next": [
+    "even.soiree",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "presta.longue",
+   "cat": "prestations",
+   "q": "Faites-vous des contrats longue duree ?",
+   "kw": "contrat longue duree annuel mensuel recurrent permanent abonnement",
+   "a": "Oui, le gardiennage de site se fait generalement dans le cadre d'un contrat recurrent, defini avec vous.",
+   "next": [
+    "gard.def",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "presta.rondes",
+   "cat": "prestations",
+   "q": "Proposez-vous des rondes de surveillance ?",
+   "kw": "ronde patrouille passage tournee itinerante circuit",
+   "a": "Oui, les rondes font partie de nos prestations de gardiennage, de jour comme de nuit.",
+   "next": [
+    "gard.nuit",
+    "gard.def"
+   ]
+  },
+  {
+   "id": "presta.telesurveillance",
+   "cat": "prestations",
+   "q": "Faites-vous de la telesurveillance ?",
+   "kw": "telesurveillance camera alarme videosurveillance distance centrale",
+   "a": "Ce n'est pas indique parmi nos prestations affichees. Appelez le 09 80 26 55 90 pour savoir ce que nous pouvons mettre en place.",
+   "next": [
+    "presta.liste",
+    "contact.tel"
+   ]
+  },
+  {
+   "id": "presta.transport",
+   "cat": "prestations",
+   "q": "Faites-vous du transport de fonds ?",
+   "kw": "transport fonds convoyage valeurs argent",
+   "a": "Ce n'est pas une prestation que nous affichons. Contactez-nous au 09 80 26 55 90 pour en parler.",
+   "next": [
+    "presta.liste",
+    "contact.tel"
+   ]
+  },
+  {
+   "id": "presta.garde.corps",
+   "cat": "prestations",
+   "q": "Proposez-vous de la protection rapprochee ?",
+   "kw": "protection rapprochee garde du corps vip personnalite escorte",
+   "a": "Nous gerons les acces VIP et les backstages dans le cadre evenementiel. Pour une protection rapprochee individuelle, appelez le 09 80 26 55 90.",
+   "next": [
+    "even.vip",
+    "contact.tel"
+   ]
+  },
+  {
+   "id": "presta.audit",
+   "cat": "prestations",
+   "q": "Faites-vous un audit de securite ?",
+   "kw": "audit diagnostic etude conseil analyse vulnerabilite",
+   "a": "Nous etudions votre site avant toute mise en place de dispositif. Demandez une visite via le formulaire de devis.",
+   "next": [
+    "devis.demander",
+    "devis.visite"
+   ]
+  },
+  {
+   "id": "presta.formation",
+   "cat": "prestations",
+   "q": "Proposez-vous des formations ?",
+   "kw": "formation former cours stage apprentissage",
+   "a": "Nos agents sont formes, mais la formation n'est pas une prestation que nous vendons. Contactez-nous pour toute question.",
+   "next": [
+    "agents.formation",
+    "contact.tel"
+   ]
+  },
+  {
+   "id": "presta.magasin",
+   "cat": "prestations",
+   "q": "Securisez-vous les magasins ?",
+   "kw": "magasin commerce boutique retail grande surface supermarche antivol",
+   "a": "Nous assurons l'accueil securise et le controle d'acces. Decrivez votre point de vente et nous vous dirons ce qui convient.",
+   "next": [
+    "accueil.def",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "presta.chantier2",
+   "cat": "prestations",
+   "q": "Securisez-vous les chantiers ?",
+   "kw": "chantier btp construction travaux site industriel",
+   "a": "Oui, le gardiennage de chantier est l'une de nos missions principales, en particulier la nuit et le week-end.",
+   "next": [
+    "gard.chantier",
+    "gard.nuit"
+   ]
+  },
+  {
+   "id": "presta.hotel",
+   "cat": "prestations",
+   "q": "Intervenez-vous dans les hotels ?",
+   "kw": "hotel hebergement residence camping",
+   "a": "Oui, via l'accueil securise et le filtrage. Appelez le 09 80 26 55 90 pour detailler votre besoin.",
+   "next": [
+    "accueil.def",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "presta.boite",
+   "cat": "prestations",
+   "q": "Faites-vous la securite des discotheques ?",
+   "kw": "discotheque boite nuit club bar videur etablissement loisirs",
+   "a": "Oui, le filtrage et la surveillance de nuit des etablissements de loisirs font partie de nos prestations.",
+   "next": [
+    "filtr.def",
+    "gard.nuit"
+   ]
+  },
+  {
+   "id": "presta.salon",
+   "cat": "prestations",
+   "q": "Securisez-vous les salons professionnels ?",
+   "kw": "salon professionnel foire exposition congres seminaire",
+   "a": "Oui, les salons professionnels font partie de nos interventions evenementielles.",
+   "next": [
+    "even.def",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "presta.concert",
+   "cat": "prestations",
+   "q": "Securisez-vous les concerts ?",
+   "kw": "concert festival spectacle scene musique",
+   "a": "Oui, festivals et concerts font partie de nos missions : gestion des foules, backstages et acces VIP.",
+   "next": [
+    "even.def",
+    "even.foule"
+   ]
+  },
+  {
+   "id": "presta.mariage",
+   "cat": "prestations",
+   "q": "Securisez-vous les mariages ?",
+   "kw": "mariage ceremonie bapteme anniversaire fete familiale",
+   "a": "Oui, nous intervenons sur les soirees privees et les evenements familiaux.",
+   "next": [
+    "even.soiree",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "presta.sportif",
+   "cat": "prestations",
+   "q": "Securisez-vous les evenements sportifs ?",
+   "kw": "sportif stade match competition course tournoi",
+   "a": "Decrivez l'evenement au 09 80 26 55 90, nous vous dirons tout de suite si nous pouvons le couvrir.",
+   "next": [
+    "even.def",
+    "contact.tel"
+   ]
+  },
+  {
+   "id": "presta.demenagement",
+   "cat": "prestations",
+   "q": "Surveillez-vous un demenagement ?",
+   "kw": "demenagement livraison dechargement logistique",
+   "a": "C'est possible dans le cadre d'une mission ponctuelle de gardiennage. Je vous mets en relation : remplissez le formulaire de devis, ou appelez le 09 80 26 55 90.",
+   "next": [
+    "gard.def",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "presta.parking",
+   "cat": "prestations",
+   "q": "Surveillez-vous les parkings ?",
+   "kw": "parking stationnement vehicule garage",
+   "a": "Oui, dans le cadre du gardiennage de site et du controle d'acces.",
+   "next": [
+    "gard.def",
+    "accueil.def"
+   ]
+  },
+  {
+   "id": "presta.inventaire",
+   "cat": "prestations",
+   "q": "Intervenez-vous pour un inventaire ?",
+   "kw": "inventaire stock entrepot nuit exceptionnelle",
+   "a": "Oui, en mission ponctuelle. Precisez les dates au 09 80 26 55 90.",
+   "next": [
+    "gard.entrepot",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "presta.greve",
+   "cat": "prestations",
+   "q": "Intervenez-vous en cas de greve ou d'occupation ?",
+   "kw": "greve occupation conflit social piquet manifestation",
+   "a": "Ce type de mission demande une etude prealable. Appelez directement le 07 86 74 77 59.",
+   "next": [
+    "contact.urgence",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "gard.def",
+   "cat": "gardiennage",
+   "q": "En quoi consiste le gardiennage de sites ?",
+   "kw": "gardiennage garde site surveillance poste fixe veille",
+   "a": "Un ou plusieurs agents assurent la presence sur votre site : controle des acces, rondes, verification des issues et alerte en cas d'incident. Nous intervenons sur chantiers, entrepots et usines.",
+   "next": [
+    "gard.chantier",
+    "gard.entrepot",
+    "gard.nuit",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "gard.chantier",
+   "cat": "gardiennage",
+   "q": "Gardiennez-vous les chantiers ?",
+   "kw": "chantier btp construction base vie engins materiel vol",
+   "a": "Oui. Le gardiennage de chantier vise surtout le vol de materiel et les intrusions, de nuit et le week-end.",
+   "next": [
+    "gard.nuit",
+    "gard.duree",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "gard.entrepot",
+   "cat": "gardiennage",
+   "q": "Gardiennez-vous les entrepots ?",
+   "kw": "entrepot usine depot logistique plateforme hangar",
+   "a": "Oui, entrepots et usines font partie de nos sites gardes.",
+   "next": [
+    "gard.def",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "gard.nuit",
+   "cat": "gardiennage",
+   "q": "Faites-vous de la surveillance de nuit ?",
+   "kw": "nuit nocturne soir nuitee veille nuit entiere",
+   "a": "Oui, la surveillance de nuit est l'une de nos specialites, notamment pour les chantiers et les etablissements de loisirs.",
+   "next": [
+    "gard.def",
+    "filtr.def"
+   ]
+  },
+  {
+   "id": "gard.weekend",
+   "cat": "gardiennage",
+   "q": "Intervenez-vous le week-end ?",
+   "kw": "week end samedi dimanche ferie jour ferie",
+   "a": "Oui, nous intervenons 24h/24, 7j/7 et 365 jours par an, week-ends et jours feries compris.",
+   "next": [
+    "dispo.247"
+   ]
+  },
+  {
+   "id": "gard.duree",
+   "cat": "gardiennage",
+   "q": "Quelle est la duree minimale d'une vacation ?",
+   "kw": "duree minimale vacation heures minimum plage horaire",
+   "a": "La duree depend du site et du dispositif retenu. Elle est fixee avec vous au moment du devis.",
+   "next": [
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "gard.nombre",
+   "cat": "gardiennage",
+   "q": "Combien d'agents prevoyez-vous ?",
+   "kw": "combien agents nombre effectif equipe dimensionnement",
+   "a": "Le nombre d'agents depend de la surface, du nombre d'acces et du niveau de risque. Nous le determinons apres etude du site.",
+   "next": [
+    "devis.visite",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "gard.chien.site",
+   "cat": "gardiennage",
+   "q": "Le gardiennage peut-il se faire avec un chien ?",
+   "kw": "chien maitre chien cynophile gardiennage renfort",
+   "a": "Oui, nous pouvons affecter un binome maitre-chien au gardiennage d'un site.",
+   "next": [
+    "cyno.def",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "gard.rapport",
+   "cat": "gardiennage",
+   "q": "Recevons-nous un rapport d'intervention ?",
+   "kw": "rapport compte rendu main courante traçabilite suivi",
+   "a": "Les modalites de compte rendu sont definies dans le contrat. Precisez vos attentes lors du devis.",
+   "next": [
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "gard.incident",
+   "cat": "gardiennage",
+   "q": "Que fait l'agent en cas d'intrusion ?",
+   "kw": "intrusion incident alerte effraction vol que fait",
+   "a": "L'agent alerte, securise et previent les forces de l'ordre ainsi que votre referent. Les agents sont formes a la desescalade.",
+   "next": [
+    "agents.formation",
+    "legal.pouvoirs"
+   ]
+  },
+  {
+   "id": "gard.cle",
+   "cat": "gardiennage",
+   "q": "Gerez-vous les cles et l'ouverture du site ?",
+   "kw": "cle ouverture fermeture acces badge serrure",
+   "a": "Oui, l'ouverture, la fermeture et le controle des acces peuvent etre integres a la mission.",
+   "next": [
+    "accueil.def",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "gard.urgence.remplacement",
+   "cat": "gardiennage",
+   "q": "Que se passe-t-il si un agent est absent ?",
+   "kw": "absence remplacement indisponible malade continuite",
+   "a": "La continuite de service est assuree par notre poste central, joignable 24/7 au 07 86 74 77 59.",
+   "next": [
+    "contact.urgence",
+    "dispo.247"
+   ]
+  },
+  {
+   "id": "gard.essai",
+   "cat": "gardiennage",
+   "q": "Peut-on faire une periode d'essai ?",
+   "kw": "essai test periode probatoire tester",
+   "a": "Parlons-en directement : appelez le 09 80 26 55 90 pour voir ce qui est envisageable.",
+   "next": [
+    "contact.tel",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "gard.zero",
+   "cat": "gardiennage",
+   "q": "Avez-vous des resultats sur le gardiennage ?",
+   "kw": "resultat efficacite zero intrusion reference preuve",
+   "a": "Un client indique zero intrusion depuis la mise en place d'un gardiennage de nuit. Les temoignages sont consultables sur la page d'accueil.",
+   "next": [
+    "ref.temoignages",
+    "ref.chiffres"
+   ]
+  },
+  {
+   "id": "gard.equipement",
+   "cat": "gardiennage",
+   "q": "Vos agents sont-ils equipes ?",
+   "kw": "equipement tenue uniforme materiel lampe radio telephone",
+   "a": "Les agents interviennent en tenue, identifiables, conformement au livre VI du Code de la securite interieure.",
+   "next": [
+    "legal.livre6",
+    "agents.carte"
+   ]
+  },
+  {
+   "id": "gard.arme",
+   "cat": "gardiennage",
+   "q": "Vos agents sont-ils armes ?",
+   "kw": "arme armement pistolet port arme",
+   "a": "Nos prestations affichees ne mentionnent pas d'agents armes. Pour toute question sur ce point, appelez le 09 80 26 55 90.",
+   "next": [
+    "legal.pouvoirs",
+    "contact.tel"
+   ]
+  },
+  {
+   "id": "gard.pme",
+   "cat": "gardiennage",
+   "q": "Intervenez-vous pour de petits sites ?",
+   "kw": "petit site local atelier petite surface tpe",
+   "a": "Oui, le dispositif est adapte a la taille du site. Je vous mets en relation : remplissez le formulaire de devis, ou appelez le 09 80 26 55 90.",
+   "next": [
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "gard.multi",
+   "cat": "gardiennage",
+   "q": "Pouvez-vous couvrir plusieurs sites ?",
+   "kw": "plusieurs sites multisite groupe reseau agences",
+   "a": "Oui, nous pouvons organiser un dispositif sur plusieurs sites. Detaillez-les dans votre demande de devis.",
+   "next": [
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "gard.saison",
+   "cat": "gardiennage",
+   "q": "Intervenez-vous en periode de fetes ?",
+   "kw": "fetes noel nouvel an ete saison vacances conges",
+   "a": "Oui, nous sommes disponibles 365 jours par an, y compris pendant les fetes.",
+   "next": [
+    "dispo.247"
+   ]
+  },
+  {
+   "id": "gard.meteo",
+   "cat": "gardiennage",
+   "q": "Les agents restent-ils dehors par mauvais temps ?",
+   "kw": "meteo pluie froid exterieur abri conditions",
+   "a": "Les conditions d'exercice sont definies avec vous lors de l'etude du site.",
+   "next": [
+    "devis.visite"
+   ]
+  },
+  {
+   "id": "even.def",
+   "cat": "evenementiel",
+   "q": "Que couvre la securite evenementielle ?",
+   "kw": "evenementiel evenement festival concert salon soiree organisation",
+   "a": "Nous securisons festivals, concerts, salons professionnels et soirees privees : filtrage des entrees, gestion des foules, backstages et acces VIP.",
+   "next": [
+    "even.foule",
+    "even.vip",
+    "filtr.def",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "even.foule",
+   "cat": "evenementiel",
+   "q": "Gerez-vous les flux de public ?",
+   "kw": "foule flux public affluence file attente mouvement circulation",
+   "a": "Oui, la gestion des foules fait partie de la surveillance evenementielle.",
+   "next": [
+    "even.def",
+    "even.capacite"
+   ]
+  },
+  {
+   "id": "even.vip",
+   "cat": "evenementiel",
+   "q": "Gerez-vous les acces VIP ?",
+   "kw": "vip backstage loge coulisse artiste acces reserve",
+   "a": "Oui, nous gerons les backstages et les acces VIP.",
+   "next": [
+    "even.def",
+    "accueil.def"
+   ]
+  },
+  {
+   "id": "even.soiree",
+   "cat": "evenementiel",
+   "q": "Securisez-vous les soirees privees ?",
+   "kw": "soiree privee prive fete reception gala",
+   "a": "Oui. Un temoignage client mentionne un gala de 450 personnes securise.",
+   "next": [
+    "ref.temoignages",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "even.capacite",
+   "cat": "evenementiel",
+   "q": "Quelle taille d'evenement pouvez-vous couvrir ?",
+   "kw": "taille capacite jauge nombre personnes gros evenement",
+   "a": "Nous avons securise plus de 250 evenements. Indiquez votre jauge dans la demande de devis et nous dimensionnons l'equipe.",
+   "next": [
+    "ref.chiffres",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "even.delai.resa",
+   "cat": "evenementiel",
+   "q": "Combien de temps a l'avance faut-il reserver ?",
+   "kw": "avance reserver reservation anticipation delai planifier",
+   "a": "Le plus tot est le mieux pour garantir les effectifs, mais nous traitons aussi les demandes urgentes. Appelez le 07 86 74 77 59 si c'est pour tres bientot.",
+   "next": [
+    "delai.urgence",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "even.exterieur",
+   "cat": "evenementiel",
+   "q": "Intervenez-vous en plein air ?",
+   "kw": "plein air exterieur chapiteau terrain parc place",
+   "a": "Oui, y compris sur les evenements en exterieur.",
+   "next": [
+    "even.def"
+   ]
+  },
+  {
+   "id": "even.billetterie",
+   "cat": "evenementiel",
+   "q": "Gerez-vous la billetterie ?",
+   "kw": "billetterie billet ticket controle entree scan",
+   "a": "Nous assurons le controle des acces et des accreditations. La billetterie elle-meme reste de votre ressort.",
+   "next": [
+    "accueil.def",
+    "filtr.def"
+   ]
+  },
+  {
+   "id": "even.secours",
+   "cat": "evenementiel",
+   "q": "Fournissez-vous les secouristes ?",
+   "kw": "secours secouriste medical poste secours croix rouge ambulance",
+   "a": "Nos agents sont formes aux premiers secours (SST). Pour un poste de secours dedie, il faut un prestataire specialise.",
+   "next": [
+    "agents.formation"
+   ]
+  },
+  {
+   "id": "even.incendie",
+   "cat": "evenementiel",
+   "q": "Fournissez-vous des agents SSIAP pour un evenement ?",
+   "kw": "ssiap incendie erp evenement agent securite incendie",
+   "a": "Oui, nous proposons la securite incendie SSIAP 1 et 2.",
+   "next": [
+    "ssiap.def",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "even.nuit",
+   "cat": "evenementiel",
+   "q": "Couvrez-vous les evenements de nuit ?",
+   "kw": "nuit nocturne tardif fin soiree apres minuit",
+   "a": "Oui, y compris jusqu'au demontage, nous sommes disponibles 24h/24.",
+   "next": [
+    "dispo.247",
+    "gard.nuit"
+   ]
+  },
+  {
+   "id": "even.demontage",
+   "cat": "evenementiel",
+   "q": "Restez-vous pour le demontage ?",
+   "kw": "demontage montage installation apres evenement fin",
+   "a": "La plage horaire couverte est definie avec vous, montage et demontage inclus si besoin.",
+   "next": [
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "even.assurance",
+   "cat": "evenementiel",
+   "q": "Etes-vous assures ?",
+   "kw": "assurance responsabilite civile rc pro couverture sinistre",
+   "a": "Pour toute question d'assurance et de responsabilite, demandez nos attestations au 09 80 26 55 90 ou par e-mail a contact@jbsecurite.fr.",
+   "next": [
+    "contact.mail",
+    "legal.autorisation"
+   ]
+  },
+  {
+   "id": "even.prefecture",
+   "cat": "evenementiel",
+   "q": "Aidez-vous pour le dossier prefecture ?",
+   "kw": "prefecture declaration dossier autorisation administratif mairie",
+   "a": "Nous vous fournissons les pieces nous concernant, notamment notre autorisation d'exercer. Le dossier reste depose par l'organisateur.",
+   "next": [
+    "legal.autorisation",
+    "contact.mail"
+   ]
+  },
+  {
+   "id": "even.450",
+   "cat": "evenementiel",
+   "q": "Avez-vous deja securise un grand gala ?",
+   "kw": "gala 450 grand evenement reference exemple",
+   "a": "Oui, un temoignage client fait etat d'un gala de 450 personnes securise.",
+   "next": [
+    "ref.temoignages"
+   ]
+  },
+  {
+   "id": "even.palpation.entree",
+   "cat": "evenementiel",
+   "q": "Palpez-vous a l'entree des evenements ?",
+   "kw": "palpation fouille controle entree sac inspection visuelle",
+   "a": "Oui, le filtrage et la palpation de securite font partie de nos prestations.",
+   "next": [
+    "filtr.palpation",
+    "legal.palpation"
+   ]
+  },
+  {
+   "id": "even.stewards",
+   "cat": "evenementiel",
+   "q": "Fournissez-vous des stewards ou des hotesses ?",
+   "kw": "steward hotesse placeur orientation accueil public",
+   "a": "Nous assurons l'accueil securise. Pour de l'accueil purement hotesse, precisez-le lors du devis.",
+   "next": [
+    "accueil.def",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "even.annulation",
+   "cat": "evenementiel",
+   "q": "Que se passe-t-il si j'annule ?",
+   "kw": "annulation annuler report reporter conditions desistement",
+   "a": "Les conditions figurent dans le contrat etabli avec vous. Posez la question lors du devis.",
+   "next": [
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "even.devis.rapide",
+   "cat": "evenementiel",
+   "q": "Puis-je avoir un devis rapidement pour un evenement ?",
+   "kw": "devis rapide vite urgent rapidement estimation",
+   "a": "Oui. Pour un evenement proche, appelez directement le 07 86 74 77 59, joignable 24/7.",
+   "next": [
+    "contact.urgence",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "even.recurrent",
+   "cat": "evenementiel",
+   "q": "Pouvez-vous couvrir une saison entiere ?",
+   "kw": "saison serie plusieurs dates programmation annee",
+   "a": "Oui, plusieurs dates peuvent etre contractualisees ensemble.",
+   "next": [
+    "presta.longue",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "cyno.def",
+   "cat": "cynophile",
+   "q": "Qu'est-ce que la securite cynophile ?",
+   "kw": "cynophile chien maitre chien binome k9 canin",
+   "a": "Un agent cynophile intervient en binome avec son chien. La presence du chien a un effet dissuasif fort et permet de couvrir de grands perimetres.",
+   "next": [
+    "cyno.quand",
+    "cyno.chien",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "cyno.quand",
+   "cat": "cynophile",
+   "q": "Quand faut-il un maitre-chien ?",
+   "kw": "quand utile pertinent besoin interet choisir cynophile",
+   "a": "Typiquement sur les grands sites, les chantiers isoles et la surveillance de nuit, quand la dissuasion compte autant que la detection.",
+   "next": [
+    "gard.chantier",
+    "gard.nuit"
+   ]
+  },
+  {
+   "id": "cyno.chien",
+   "cat": "cynophile",
+   "q": "Vos chiens sont-ils dresses ?",
+   "kw": "chien dresse formation race dangereux categorie mordant",
+   "a": "Les binomes maitre-chien sont formes pour l'intervention en securite privee. Pour le detail des qualifications, appelez le 09 80 26 55 90.",
+   "next": [
+    "agents.formation",
+    "contact.tel"
+   ]
+  },
+  {
+   "id": "cyno.danger",
+   "cat": "cynophile",
+   "q": "Le chien est-il dangereux pour le public ?",
+   "kw": "dangereux mordre public risque securite enfants",
+   "a": "Le chien reste sous le controle permanent de son maitre, conformement a la reglementation.",
+   "next": [
+    "legal.livre6"
+   ]
+  },
+  {
+   "id": "cyno.even",
+   "cat": "cynophile",
+   "q": "Peut-on avoir un maitre-chien sur un evenement ?",
+   "kw": "evenement festival maitre chien cynophile exterieur",
+   "a": "Oui, selon la configuration du site. Precisez-le dans votre demande de devis.",
+   "next": [
+    "even.def",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "cyno.detection",
+   "cat": "cynophile",
+   "q": "Vos chiens font-ils de la detection ?",
+   "kw": "detection recherche stupefiant explosif odeur",
+   "a": "Nos prestations affichees portent sur la dissuasion et la surveillance. Pour une detection specialisee, appelez le 09 80 26 55 90.",
+   "next": [
+    "contact.tel"
+   ]
+  },
+  {
+   "id": "cyno.nuit",
+   "cat": "cynophile",
+   "q": "Le maitre-chien intervient-il la nuit ?",
+   "kw": "nuit nocturne cynophile ronde nuit",
+   "a": "Oui, c'est l'un des usages les plus frequents.",
+   "next": [
+    "gard.nuit"
+   ]
+  },
+  {
+   "id": "cyno.tarif",
+   "cat": "cynophile",
+   "q": "Un maitre-chien coute-t-il plus cher ?",
+   "kw": "tarif prix cout cynophile plus cher supplement",
+   "a": "Le tarif depend du dispositif complet. Je vous mets en relation : remplissez le formulaire de devis, ou appelez le 09 80 26 55 90.",
+   "next": [
+    "tarif.general",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "cyno.nombre",
+   "cat": "cynophile",
+   "q": "Combien de binomes pouvez-vous mobiliser ?",
+   "kw": "combien binome nombre equipes cynophiles disponibles",
+   "a": "Cela depend de la date et du site. Appelez le 09 80 26 55 90 pour verifier la disponibilite.",
+   "next": [
+    "contact.tel"
+   ]
+  },
+  {
+   "id": "cyno.interieur",
+   "cat": "cynophile",
+   "q": "Le chien peut-il entrer dans un batiment ?",
+   "kw": "interieur batiment local magasin entrepot chien",
+   "a": "Oui si la configuration le permet, cela se decide lors de l'etude du site.",
+   "next": [
+    "devis.visite"
+   ]
+  },
+  {
+   "id": "cyno.ronde",
+   "cat": "cynophile",
+   "q": "Le binome fait-il des rondes ?",
+   "kw": "ronde patrouille circuit perimetre tour",
+   "a": "Oui, les rondes avec binome couvrent des perimetres etendus.",
+   "next": [
+    "presta.rondes"
+   ]
+  },
+  {
+   "id": "cyno.reglement",
+   "cat": "cynophile",
+   "q": "Le chien est-il declare ?",
+   "kw": "declare reglementation legal autorise conformite chien",
+   "a": "Nos interventions respectent le livre VI du Code de la securite interieure.",
+   "next": [
+    "legal.livre6"
+   ]
+  },
+  {
+   "id": "cyno.allergie",
+   "cat": "cynophile",
+   "q": "Et si quelqu'un est allergique ou a peur ?",
+   "kw": "allergie peur phobie public sensible enfant",
+   "a": "Signalez-le en amont, le dispositif peut etre adapte.",
+   "next": [
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "cyno.meteo",
+   "cat": "cynophile",
+   "q": "Le binome intervient-il par tout temps ?",
+   "kw": "meteo pluie froid chaleur exterieur chien",
+   "a": "Oui, dans les conditions prevues par la reglementation et definies au contrat.",
+   "next": [
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "cyno.duree",
+   "cat": "cynophile",
+   "q": "Combien de temps dure une vacation cynophile ?",
+   "kw": "duree vacation heures mission cynophile",
+   "a": "Cela se definit avec vous, selon le site et les horaires a couvrir.",
+   "next": [
+    "gard.duree",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "filtr.def",
+   "cat": "filtrage",
+   "q": "Que comprend le filtrage ?",
+   "kw": "filtrage filtrer entree controle acces selection porte",
+   "a": "Le filtrage consiste a controler les entrees d'un etablissement ou d'un evenement : verification des acces, des accreditations et, si necessaire, palpation de securite.",
+   "next": [
+    "filtr.palpation",
+    "accueil.def",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "filtr.palpation",
+   "cat": "filtrage",
+   "q": "Faites-vous la palpation de securite ?",
+   "kw": "palpation palper fouille corporelle controle physique",
+   "a": "Oui, la palpation de securite fait partie de nos prestations, dans le cadre prevu par la loi.",
+   "next": [
+    "legal.palpation",
+    "filtr.def"
+   ]
+  },
+  {
+   "id": "filtr.sac",
+   "cat": "filtrage",
+   "q": "Controlez-vous les sacs ?",
+   "kw": "sac bagage inspection visuelle contenu ouverture",
+   "a": "L'inspection visuelle des sacs se fait avec l'accord de la personne, conformement a la reglementation.",
+   "next": [
+    "legal.palpation"
+   ]
+  },
+  {
+   "id": "filtr.refus",
+   "cat": "filtrage",
+   "q": "Que faire si quelqu'un refuse le controle ?",
+   "kw": "refus refuse controle acces interdit entrer",
+   "a": "La personne peut se voir refuser l'acces. L'agent n'exerce aucune contrainte physique au-dela du cadre legal.",
+   "next": [
+    "legal.pouvoirs"
+   ]
+  },
+  {
+   "id": "filtr.nuit",
+   "cat": "filtrage",
+   "q": "Faites-vous le filtrage des etablissements de nuit ?",
+   "kw": "etablissement nuit discotheque bar club loisir filtrage",
+   "a": "Oui, le filtrage et la surveillance de nuit des etablissements de loisirs font partie de nos prestations.",
+   "next": [
+    "presta.boite",
+    "gard.nuit"
+   ]
+  },
+  {
+   "id": "filtr.liste",
+   "cat": "filtrage",
+   "q": "Gerez-vous les listes d'invites ?",
+   "kw": "liste invite nom accreditation badge contrôle identite",
+   "a": "Oui, c'est inclus dans l'accueil securise : listes d'invites, badges et controle des accreditations.",
+   "next": [
+    "accueil.def"
+   ]
+  },
+  {
+   "id": "filtr.mineur",
+   "cat": "filtrage",
+   "q": "Controlez-vous l'age a l'entree ?",
+   "kw": "age mineur majeur identite carte controle",
+   "a": "La verification releve de la politique de l'etablissement. Nos agents l'appliquent dans le cadre legal.",
+   "next": [
+    "legal.pouvoirs"
+   ]
+  },
+  {
+   "id": "filtr.femme",
+   "cat": "filtrage",
+   "q": "Avez-vous des agents femmes pour la palpation ?",
+   "kw": "femme feminine agente palpation meme sexe",
+   "a": "La palpation doit etre realisee par une personne du meme sexe. Signalez le besoin lors du devis.",
+   "next": [
+    "legal.palpation",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "filtr.portique",
+   "cat": "filtrage",
+   "q": "Utilisez-vous des portiques de detection ?",
+   "kw": "portique detecteur metaux magnetometre scanner",
+   "a": "Ce n'est pas indique parmi nos prestations affichees. Appelez le 09 80 26 55 90 pour en discuter.",
+   "next": [
+    "contact.tel"
+   ]
+  },
+  {
+   "id": "filtr.queue",
+   "cat": "filtrage",
+   "q": "Comment gerez-vous les files d'attente ?",
+   "kw": "file attente queue fluidite entree bouchon",
+   "a": "Le dimensionnement de l'equipe tient compte du flux attendu, c'est evalue lors du devis.",
+   "next": [
+    "even.foule",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "filtr.conflit",
+   "cat": "filtrage",
+   "q": "Comment vos agents gerent-ils un client agressif ?",
+   "kw": "agressif conflit bagarre altercation violence calme",
+   "a": "Les agents sont formes a la desescalade. En cas de necessite, les forces de l'ordre sont appelees.",
+   "next": [
+    "agents.formation",
+    "legal.pouvoirs"
+   ]
+  },
+  {
+   "id": "filtr.tenue",
+   "cat": "filtrage",
+   "q": "Vos agents sont-ils en tenue ou en civil ?",
+   "kw": "tenue civil uniforme discret visible habille",
+   "a": "Les agents sont identifiables conformement a la reglementation. Precisez votre contexte lors du devis.",
+   "next": [
+    "gard.equipement",
+    "legal.livre6"
+   ]
+  },
+  {
+   "id": "accueil.def",
+   "cat": "accueil",
+   "q": "Qu'est-ce que l'accueil securise ?",
+   "kw": "accueil securise reception hotesse badge accreditation visiteur",
+   "a": "L'accueil securise regroupe la gestion des listes d'invites, la remise des badges et le controle des accreditations a l'entree.",
+   "next": [
+    "filtr.liste",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "accueil.entreprise",
+   "cat": "accueil",
+   "q": "Proposez-vous un accueil en entreprise ?",
+   "kw": "entreprise bureau siege accueil poste reception standard",
+   "a": "Oui, dans le cadre de l'accueil securise et du controle des acces.",
+   "next": [
+    "accueil.def",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "accueil.horaires",
+   "cat": "accueil",
+   "q": "Sur quels horaires assurez-vous l'accueil ?",
+   "kw": "horaire journee bureau amplitude plage creneau",
+   "a": "Les horaires sont definis avec vous. Nous sommes en mesure d'intervenir 24h/24.",
+   "next": [
+    "dispo.247",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "accueil.langue",
+   "cat": "accueil",
+   "q": "Vos agents parlent-ils anglais ?",
+   "kw": "anglais langue etranger bilingue international",
+   "a": "Precisez ce besoin dans votre demande, nous verrons ce que nous pouvons affecter.",
+   "next": [
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "accueil.badge",
+   "cat": "accueil",
+   "q": "Fournissez-vous les badges ?",
+   "kw": "badge impression fournir materiel accreditation support",
+   "a": "Nous gerons la remise et le controle des badges. La fourniture se discute lors du devis.",
+   "next": [
+    "accueil.def",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "accueil.registre",
+   "cat": "accueil",
+   "q": "Tenez-vous un registre des visiteurs ?",
+   "kw": "registre visiteur journal entrees traçabilite liste",
+   "a": "Les modalites de suivi sont definies au contrat.",
+   "next": [
+    "gard.rapport"
+   ]
+  },
+  {
+   "id": "accueil.colis",
+   "cat": "accueil",
+   "q": "Receptionnez-vous les colis ?",
+   "kw": "colis courrier livraison reception paquet",
+   "a": "Cela peut etre integre a la mission d'accueil. Indiquez-le lors du devis.",
+   "next": [
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "accueil.telephone",
+   "cat": "accueil",
+   "q": "L'agent repond-il au telephone ?",
+   "kw": "telephone standard appel accueil telephonique",
+   "a": "A preciser au moment du devis, selon le poste que vous souhaitez.",
+   "next": [
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "accueil.parking2",
+   "cat": "accueil",
+   "q": "Gerez-vous l'acces du parking ?",
+   "kw": "parking barriere vehicule acces controle entree voiture",
+   "a": "Oui, le controle des acces vehicules peut etre integre.",
+   "next": [
+    "presta.parking"
+   ]
+  },
+  {
+   "id": "accueil.remplacement",
+   "cat": "accueil",
+   "q": "Pouvez-vous remplacer notre hote d'accueil ?",
+   "kw": "remplacer remplacement conges absence hote titulaire",
+   "a": "Oui, en mission ponctuelle ou recurrente. Je vous mets en relation : remplissez le formulaire de devis, ou appelez le 09 80 26 55 90.",
+   "next": [
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "ssiap.def",
+   "cat": "ssiap",
+   "q": "Faites-vous de la securite incendie ?",
+   "kw": "incendie ssiap feu securite incendie erp igh",
+   "a": "Oui, nous proposons la securite incendie SSIAP 1 et 2.",
+   "next": [
+    "ssiap.diff",
+    "ssiap.erp",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "ssiap.diff",
+   "cat": "ssiap",
+   "q": "Quelle difference entre SSIAP 1 et SSIAP 2 ?",
+   "kw": "difference ssiap1 ssiap2 niveau qualification chef equipe",
+   "a": "Le SSIAP 1 est l'agent de service de securite incendie, le SSIAP 2 est le chef d'equipe qui encadre les agents SSIAP 1.",
+   "next": [
+    "ssiap.def",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "ssiap.erp",
+   "cat": "ssiap",
+   "q": "Intervenez-vous dans les ERP ?",
+   "kw": "erp etablissement recevant public reglementation obligatoire",
+   "a": "Oui. Les besoins en agents SSIAP dependent de la categorie et du type de votre etablissement.",
+   "next": [
+    "ssiap.obligation",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "ssiap.obligation",
+   "cat": "ssiap",
+   "q": "Suis-je oblige d'avoir un agent SSIAP ?",
+   "kw": "obligation obligatoire reglementation loi exige impose",
+   "a": "Cela depend de la categorie de votre etablissement. Decrivez-le au 09 80 26 55 90 et nous vous orienterons.",
+   "next": [
+    "contact.tel",
+    "ssiap.erp"
+   ]
+  },
+  {
+   "id": "ssiap.even",
+   "cat": "ssiap",
+   "q": "Faut-il un SSIAP pour mon evenement ?",
+   "kw": "evenement ssiap necessaire obligatoire salle chapiteau",
+   "a": "Cela depend du lieu et de la jauge. Appelez le 09 80 26 55 90 avec les details.",
+   "next": [
+    "even.incendie",
+    "contact.tel"
+   ]
+  },
+  {
+   "id": "ssiap.ronde",
+   "cat": "ssiap",
+   "q": "Les agents SSIAP font-ils des rondes ?",
+   "kw": "ronde incendie verification issue secours materiel",
+   "a": "Oui, la verification des issues et du materiel fait partie de la mission.",
+   "next": [
+    "ssiap.def"
+   ]
+  },
+  {
+   "id": "ssiap.alarme",
+   "cat": "ssiap",
+   "q": "Gerez-vous le PC securite incendie ?",
+   "kw": "pc securite alarme ssi centrale incendie poste",
+   "a": "C'est une mission typique du SSIAP. Precisez votre installation lors du devis.",
+   "next": [
+    "ssiap.def",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "ssiap.evacuation",
+   "cat": "ssiap",
+   "q": "Gerez-vous les evacuations ?",
+   "kw": "evacuation exercice alerte sinistre guide file",
+   "a": "Oui, l'evacuation fait partie des missions de securite incendie.",
+   "next": [
+    "ssiap.def"
+   ]
+  },
+  {
+   "id": "ssiap.nombre",
+   "cat": "ssiap",
+   "q": "Combien d'agents SSIAP me faut-il ?",
+   "kw": "combien nombre ssiap effectif requis",
+   "a": "Cela depend de votre etablissement. Nous l'evaluons avec vous.",
+   "next": [
+    "devis.visite",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "ssiap.nuit",
+   "cat": "ssiap",
+   "q": "Proposez-vous des SSIAP de nuit ?",
+   "kw": "nuit ssiap nocturne permanence incendie",
+   "a": "Oui, nous intervenons 24h/24.",
+   "next": [
+    "dispo.247"
+   ]
+  },
+  {
+   "id": "ssiap.sst",
+   "cat": "ssiap",
+   "q": "Vos agents savent-ils secourir ?",
+   "kw": "sst secourisme premiers secours blesse malaise",
+   "a": "Oui, nos agents sont formes aux premiers secours (SST).",
+   "next": [
+    "agents.formation"
+   ]
+  },
+  {
+   "id": "ssiap.extincteur",
+   "cat": "ssiap",
+   "q": "Verifiez-vous les extincteurs ?",
+   "kw": "extincteur materiel verification maintenance controle",
+   "a": "La verification du materiel fait partie des rondes, mais la maintenance reglementaire releve d'un prestataire dedie.",
+   "next": [
+    "ssiap.ronde"
+   ]
+  },
+  {
+   "id": "zone.liste",
+   "cat": "zones",
+   "q": "Dans quelles zones intervenez-vous ?",
+   "kw": "zone secteur region intervenez territoire couverture ou",
+   "a": "Notre siege est a Amiens. Nous intervenons sur Amiens Metropole, dans les Hauts-de-France, et la page mentionne egalement l'Ile-de-France.",
+   "next": [
+    "zone.amiens",
+    "zone.hdf",
+    "zone.idf",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "zone.amiens",
+   "cat": "zones",
+   "q": "Intervenez-vous a Amiens ?",
+   "kw": "amiens metropole somme 80 local ville",
+   "a": "Oui, Amiens est notre siege : 53 avenue de l'Europe, Bureau 4 bis, 80080 Amiens.",
+   "next": [
+    "contact.adresse",
+    "zone.liste"
+   ]
+  },
+  {
+   "id": "zone.hdf",
+   "cat": "zones",
+   "q": "Couvrez-vous les Hauts-de-France ?",
+   "kw": "hauts de france region nord pas de calais picardie oise aisne",
+   "a": "Oui, nous intervenons dans les Hauts-de-France.",
+   "next": [
+    "zone.liste"
+   ]
+  },
+  {
+   "id": "zone.idf",
+   "cat": "zones",
+   "q": "Intervenez-vous en Ile-de-France ?",
+   "kw": "ile de france paris idf region parisienne 75 92 93 94",
+   "a": "La page mentionne l'Ile-de-France. Confirmez votre adresse exacte au 09 80 26 55 90.",
+   "next": [
+    "contact.tel",
+    "zone.liste"
+   ]
+  },
+  {
+   "id": "zone.lille",
+   "cat": "zones",
+   "q": "Intervenez-vous a Lille ?",
+   "kw": "lille nord 59 roubaix tourcoing",
+   "a": "Lille est dans les Hauts-de-France, donc a priori oui. Confirmez au 09 80 26 55 90.",
+   "next": [
+    "zone.hdf",
+    "contact.tel"
+   ]
+  },
+  {
+   "id": "zone.beauvais",
+   "cat": "zones",
+   "q": "Intervenez-vous a Beauvais ou dans l'Oise ?",
+   "kw": "beauvais oise 60 compiegne creil",
+   "a": "Oui, l'Oise fait partie des Hauts-de-France.",
+   "next": [
+    "zone.hdf"
+   ]
+  },
+  {
+   "id": "zone.saint.quentin",
+   "cat": "zones",
+   "q": "Intervenez-vous a Saint-Quentin ou dans l'Aisne ?",
+   "kw": "saint quentin aisne 02 laon soissons",
+   "a": "Oui, l'Aisne fait partie des Hauts-de-France.",
+   "next": [
+    "zone.hdf"
+   ]
+  },
+  {
+   "id": "zone.abbeville",
+   "cat": "zones",
+   "q": "Intervenez-vous a Abbeville ou dans la Somme ?",
+   "kw": "abbeville somme 80 peronne albert doullens",
+   "a": "Oui, la Somme est notre departement d'origine.",
+   "next": [
+    "zone.amiens"
+   ]
+  },
+  {
+   "id": "zone.arras",
+   "cat": "zones",
+   "q": "Intervenez-vous a Arras ou dans le Pas-de-Calais ?",
+   "kw": "arras pas de calais 62 lens bethune calais",
+   "a": "Oui, le Pas-de-Calais fait partie des Hauts-de-France.",
+   "next": [
+    "zone.hdf"
+   ]
+  },
+  {
+   "id": "zone.hors",
+   "cat": "zones",
+   "q": "Intervenez-vous ailleurs en France ?",
+   "kw": "ailleurs france entiere national autre region deplacement loin",
+   "a": "Hors de nos zones habituelles, cela s'etudie au cas par cas. Appelez le 09 80 26 55 90.",
+   "next": [
+    "contact.tel"
+   ]
+  },
+  {
+   "id": "zone.deplacement",
+   "cat": "zones",
+   "q": "Facturez-vous le deplacement ?",
+   "kw": "deplacement frais kilometre trajet distance",
+   "a": "Les conditions figurent dans le devis, etabli selon le lieu de la mission.",
+   "next": [
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "zone.etranger",
+   "cat": "zones",
+   "q": "Intervenez-vous a l'etranger ?",
+   "kw": "etranger belgique international hors france frontiere",
+   "a": "Ce n'est pas indique sur le site. Posez la question au 09 80 26 55 90.",
+   "next": [
+    "contact.tel"
+   ]
+  },
+  {
+   "id": "tarif.general",
+   "cat": "tarifs",
+   "q": "Quels sont vos tarifs ?",
+   "kw": "tarif prix cout combien coute facture montant budget euros",
+   "a": "Les tarifs ne sont pas publies car ils dependent du type de mission, de la duree, des horaires et du nombre d'agents. Le devis est gratuit et sans engagement.",
+   "next": [
+    "devis.demander",
+    "devis.gratuit",
+    "tarif.facteurs"
+   ]
+  },
+  {
+   "id": "tarif.facteurs",
+   "cat": "tarifs",
+   "q": "De quoi depend le prix ?",
+   "kw": "depend facteur variable calcul estimation parametre",
+   "a": "Du type de prestation, du nombre d'agents, de la duree, des horaires (nuit, week-end, feries) et du lieu.",
+   "next": [
+    "tarif.general",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "tarif.heure",
+   "cat": "tarifs",
+   "q": "Quel est votre tarif horaire ?",
+   "kw": "tarif horaire heure taux prix heure",
+   "a": "Il n'est pas publie. Demandez un devis, c'est gratuit et vous aurez un montant precis.",
+   "next": [
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "tarif.nuit",
+   "cat": "tarifs",
+   "q": "La nuit coute-t-elle plus cher ?",
+   "kw": "nuit majoration supplement plus cher tarif nocturne",
+   "a": "Les horaires entrent dans le calcul du devis. Le detail vous sera indique dans la proposition.",
+   "next": [
+    "tarif.facteurs",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "tarif.ferie",
+   "cat": "tarifs",
+   "q": "Et les jours feries ?",
+   "kw": "ferie dimanche majoration tarif special fete",
+   "a": "Comme pour la nuit, cela entre dans le calcul du devis.",
+   "next": [
+    "tarif.facteurs"
+   ]
+  },
+  {
+   "id": "tarif.minimum",
+   "cat": "tarifs",
+   "q": "Y a-t-il un minimum de facturation ?",
+   "kw": "minimum facturation seuil montant minimal plancher",
+   "a": "Cela se precise au devis, selon la mission.",
+   "next": [
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "tarif.negociable",
+   "cat": "tarifs",
+   "q": "Les tarifs sont-ils negociables ?",
+   "kw": "negociable remise reduction geste commercial moins cher",
+   "a": "Parlons-en directement au 09 80 26 55 90.",
+   "next": [
+    "contact.tel"
+   ]
+  },
+  {
+   "id": "tarif.paiement",
+   "cat": "tarifs",
+   "q": "Quels moyens de paiement acceptez-vous ?",
+   "kw": "paiement payer virement cheque carte espece facture",
+   "a": "Les modalites figurent dans le contrat. Posez la question lors du devis.",
+   "next": [
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "tarif.acompte",
+   "cat": "tarifs",
+   "q": "Faut-il verser un acompte ?",
+   "kw": "acompte avance caution arrhes reservation paiement",
+   "a": "Cela depend de la mission, c'est precise dans la proposition.",
+   "next": [
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "tarif.delai.paiement",
+   "cat": "tarifs",
+   "q": "Quel est le delai de paiement ?",
+   "kw": "delai paiement echeance 30 jours reglement facture",
+   "a": "Les conditions de reglement figurent au contrat.",
+   "next": [
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "devis.demander",
+   "cat": "devis",
+   "q": "Comment demander un devis ?",
+   "kw": "devis demander obtenir estimation proposition chiffrage demande",
+   "a": "Remplissez le formulaire de devis sur le site, ou appelez le 09 80 26 55 90. Vous pouvez aussi ecrire a contact@jbsecurite.fr.",
+   "next": [
+    "devis.gratuit",
+    "devis.delai",
+    "contact.tel"
+   ]
+  },
+  {
+   "id": "devis.gratuit",
+   "cat": "devis",
+   "q": "Le devis est-il gratuit ?",
+   "kw": "gratuit payant cout devis engagement sans frais",
+   "a": "Oui, le devis est gratuit et sans engagement.",
+   "next": [
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "devis.delai",
+   "cat": "devis",
+   "q": "En combien de temps recevrai-je le devis ?",
+   "kw": "delai reponse combien temps recevoir rapidite retour",
+   "a": "Le site annonce une reactivite sous 2 heures. Pour une urgence, appelez le 07 86 74 77 59.",
+   "next": [
+    "delai.2h",
+    "contact.urgence"
+   ]
+  },
+  {
+   "id": "devis.infos",
+   "cat": "devis",
+   "q": "Quelles informations fournir pour le devis ?",
+   "kw": "information fournir elements preciser besoin details renseignement",
+   "a": "Le type de prestation, le lieu, les dates et horaires, la duree, et si possible le nombre de personnes attendues ou la surface du site.",
+   "next": [
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "devis.visite",
+   "cat": "devis",
+   "q": "Vous deplacez-vous pour voir le site ?",
+   "kw": "visite deplacer venir voir site reperage etude terrain",
+   "a": "Une visite prealable est souvent utile pour dimensionner le dispositif. Demandez-la au 09 80 26 55 90.",
+   "next": [
+    "contact.tel",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "devis.modifier",
+   "cat": "devis",
+   "q": "Puis-je modifier ma demande apres le devis ?",
+   "kw": "modifier changer ajuster revoir adapter demande",
+   "a": "Oui, recontactez-nous et nous ajustons la proposition.",
+   "next": [
+    "contact.tel"
+   ]
+  },
+  {
+   "id": "devis.validite",
+   "cat": "devis",
+   "q": "Combien de temps le devis est-il valable ?",
+   "kw": "validite valable duree expiration delai devis",
+   "a": "La duree de validite est indiquee sur le devis lui-meme.",
+   "next": [
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "devis.urgent",
+   "cat": "devis",
+   "q": "J'ai besoin de quelqu'un tout de suite",
+   "kw": "urgent tout de suite immediat maintenant ce soir demain urgence",
+   "a": "Appelez immediatement le poste central au 07 86 74 77 59, joignable 24h/24 et aussi sur WhatsApp.",
+   "next": [
+    "contact.urgence",
+    "delai.2h"
+   ]
+  },
+  {
+   "id": "agents.carte",
+   "cat": "agents",
+   "q": "Vos agents sont-ils qualifies ?",
+   "kw": "qualifie diplome carte professionnelle cnaps agree competent",
+   "a": "Oui, 100% des agents sont diplomes et titulaires de la carte professionnelle CNAPS.",
+   "next": [
+    "agents.formation",
+    "legal.autorisation"
+   ]
+  },
+  {
+   "id": "agents.formation",
+   "cat": "agents",
+   "q": "Comment vos agents sont-ils formes ?",
+   "kw": "formation forme competence sst desescalade premiers secours",
+   "a": "Nos agents sont formes aux premiers secours (SST) et a la desescalade, en plus de leur qualification CNAPS.",
+   "next": [
+    "agents.carte",
+    "filtr.conflit"
+   ]
+  },
+  {
+   "id": "agents.verification",
+   "cat": "agents",
+   "q": "Puis-je verifier la carte d'un agent ?",
+   "kw": "verifier carte controle authenticite justificatif identite agent",
+   "a": "Oui, les agents sont identifiables. Pour toute verification, contactez le 09 80 26 55 90.",
+   "next": [
+    "contact.tel",
+    "legal.autorisation"
+   ]
+  },
+  {
+   "id": "agents.salarie",
+   "cat": "agents",
+   "q": "Vos agents sont-ils salaries ?",
+   "kw": "salarie employe sous traitance interim statut contrat",
+   "a": "Pour toute question sur le statut des intervenants, appelez le 09 80 26 55 90.",
+   "next": [
+    "contact.tel"
+   ]
+  },
+  {
+   "id": "agents.meme",
+   "cat": "agents",
+   "q": "Aurons-nous toujours les memes agents ?",
+   "kw": "meme agent fidelite regulier titulaire equipe stable",
+   "a": "La stabilite des equipes se discute au moment du contrat.",
+   "next": [
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "agents.langue2",
+   "cat": "agents",
+   "q": "Vos agents parlent-ils d'autres langues ?",
+   "kw": "langue anglais etranger traduction bilingue",
+   "a": "Indiquez votre besoin lors du devis.",
+   "next": [
+    "accueil.langue"
+   ]
+  },
+  {
+   "id": "agents.age",
+   "cat": "agents",
+   "q": "Quel est le profil de vos agents ?",
+   "kw": "profil age experience anciennete equipe qui sont",
+   "a": "Tous nos agents sont diplomes et titulaires de la carte CNAPS. La societe affiche plus de 2 ans d'experience terrain.",
+   "next": [
+    "agents.carte",
+    "ref.chiffres"
+   ]
+  },
+  {
+   "id": "legal.autorisation",
+   "cat": "legal",
+   "q": "Avez-vous une autorisation d'exercer ?",
+   "kw": "autorisation exercer agrement cnaps numero legal habilitation",
+   "a": "Oui. Autorisation d'exercer n° AUT-080-2123-10-29-20240955140 et numero d'agrement AGD-080-2029-06-21-20240556053.",
+   "next": [
+    "legal.livre6",
+    "agents.carte"
+   ]
+  },
+  {
+   "id": "legal.cnaps",
+   "cat": "legal",
+   "q": "Quel est votre numero CNAPS ?",
+   "kw": "cnaps numero aut agrement identifiant officiel",
+   "a": "Autorisation d'exercer : AUT-080-2123-10-29-20240955140. Agrement : AGD-080-2029-06-21-20240556053.",
+   "next": [
+    "legal.autorisation"
+   ]
+  },
+  {
+   "id": "legal.livre6",
+   "cat": "legal",
+   "q": "Quel cadre legal respectez-vous ?",
+   "kw": "cadre legal loi reglementation code securite interieure livre vi",
+   "a": "Nous respectons le livre VI du Code de la securite interieure, qui regit la securite privee.",
+   "next": [
+    "legal.pouvoirs",
+    "legal.autorisation"
+   ]
+  },
+  {
+   "id": "legal.pouvoirs",
+   "cat": "legal",
+   "q": "Vos agents ont-ils des pouvoirs de police ?",
+   "kw": "pouvoir police arrestation interpellation force droit",
+   "a": "Non. L'autorisation d'exercer ne confere aucune prerogative de puissance publique. Les agents alertent et font appel aux forces de l'ordre.",
+   "next": [
+    "legal.livre6",
+    "filtr.refus"
+   ]
+  },
+  {
+   "id": "legal.palpation",
+   "cat": "legal",
+   "q": "La palpation est-elle autorisee ?",
+   "kw": "palpation autorise legal droit consentement agrement loi",
+   "a": "Oui, dans le cadre prevu par la loi : avec le consentement de la personne, par un agent du meme sexe et specialement habilite.",
+   "next": [
+    "filtr.palpation",
+    "filtr.femme"
+   ]
+  },
+  {
+   "id": "legal.rgpd",
+   "cat": "legal",
+   "q": "Comment traitez-vous les donnees personnelles ?",
+   "kw": "rgpd donnees personnelles confidentialite vie privee traitement",
+   "a": "Pour toute question sur le traitement des donnees, ecrivez a contact@jbsecurite.fr.",
+   "next": [
+    "contact.mail"
+   ]
+  },
+  {
+   "id": "legal.video",
+   "cat": "legal",
+   "q": "Pouvez-vous exploiter nos cameras ?",
+   "kw": "camera videosurveillance images exploitation ecran visionnage",
+   "a": "Ce n'est pas indique parmi nos prestations affichees. Appelez le 09 80 26 55 90.",
+   "next": [
+    "presta.telesurveillance"
+   ]
+  },
+  {
+   "id": "legal.contrat",
+   "cat": "legal",
+   "q": "Y a-t-il un contrat ecrit ?",
+   "kw": "contrat ecrit document signature engagement convention",
+   "a": "Oui, la prestation est encadree par un contrat etabli avec vous.",
+   "next": [
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "legal.sous.traitance",
+   "cat": "legal",
+   "q": "Sous-traitez-vous les missions ?",
+   "kw": "sous traitance sous traitant partenaire externe confier",
+   "a": "Posez la question au 09 80 26 55 90, nous vous repondrons precisement.",
+   "next": [
+    "contact.tel"
+   ]
+  },
+  {
+   "id": "legal.reclamation",
+   "cat": "legal",
+   "q": "Comment faire une reclamation ?",
+   "kw": "reclamation plainte probleme mecontent litige insatisfait",
+   "a": "Ecrivez a contact@jbsecurite.fr ou appelez le 09 80 26 55 90. Nous traitons chaque signalement.",
+   "next": [
+    "contact.mail",
+    "contact.tel"
+   ]
+  },
+  {
+   "id": "legal.attestation",
+   "cat": "legal",
+   "q": "Pouvez-vous fournir vos attestations ?",
+   "kw": "attestation urssaf vigilance assurance document administratif justificatif",
+   "a": "Oui, demandez-les par e-mail a contact@jbsecurite.fr.",
+   "next": [
+    "contact.mail"
+   ]
+  },
+  {
+   "id": "legal.conformite",
+   "cat": "legal",
+   "q": "Etes-vous en regle ?",
+   "kw": "regle conforme legal declare officiel serieux",
+   "a": "Oui : societe declaree, autorisation d'exercer AUT-080-2123-10-29-20240955140, agents tous titulaires de la carte CNAPS.",
+   "next": [
+    "legal.autorisation",
+    "entreprise.legal"
+   ]
+  },
+  {
+   "id": "legal.penale",
+   "cat": "legal",
+   "q": "Vos agents ont-ils un casier vierge ?",
+   "kw": "casier judiciaire moralite enquete antecedent",
+   "a": "La carte professionnelle CNAPS est delivree apres enquete de moralite. Tous nos agents en sont titulaires.",
+   "next": [
+    "agents.carte"
+   ]
+  },
+  {
+   "id": "dispo.247",
+   "cat": "disponibilite",
+   "q": "Etes-vous disponibles 24h/24 ?",
+   "kw": "24 24h 7j 24/7 disponible permanence toujours jour nuit",
+   "a": "Oui, nous sommes disponibles 24h/24, 7j/7, 365 jours par an.",
+   "next": [
+    "contact.urgence",
+    "gard.weekend"
+   ]
+  },
+  {
+   "id": "delai.2h",
+   "cat": "disponibilite",
+   "q": "Quel est votre delai de reactivite ?",
+   "kw": "reactivite delai rapidite intervention combien temps 2h",
+   "a": "Le site annonce une reactivite sous 2 heures.",
+   "next": [
+    "delai.urgence",
+    "contact.urgence"
+   ]
+  },
+  {
+   "id": "delai.urgence",
+   "cat": "disponibilite",
+   "q": "Pouvez-vous intervenir en urgence ?",
+   "kw": "urgence urgent immediat rapidement tout de suite depannage",
+   "a": "Oui. Appelez le poste central au 07 86 74 77 59, joignable 24/7 et sur WhatsApp. Un temoignage fait etat d'une equipe deployee en moins de 90 minutes.",
+   "next": [
+    "contact.urgence",
+    "ref.temoignages"
+   ]
+  },
+  {
+   "id": "delai.90min",
+   "cat": "disponibilite",
+   "q": "Pouvez-vous etre la en moins de 2 heures ?",
+   "kw": "90 minutes rapide vite deploiement intervention delai court",
+   "a": "Un client indique une equipe deployee en moins de 90 minutes. Cela depend du lieu et de la disponibilite : appelez le 07 86 74 77 59.",
+   "next": [
+    "delai.urgence"
+   ]
+  },
+  {
+   "id": "dispo.nuit",
+   "cat": "disponibilite",
+   "q": "Travaillez-vous la nuit ?",
+   "kw": "nuit nocturne tard minuit soir equipe nuit",
+   "a": "Oui, la surveillance de nuit est l'une de nos specialites.",
+   "next": [
+    "gard.nuit"
+   ]
+  },
+  {
+   "id": "dispo.ferie",
+   "cat": "disponibilite",
+   "q": "Travaillez-vous les jours feries ?",
+   "kw": "ferie noel jour de l an 14 juillet paques fete",
+   "a": "Oui, 365 jours par an.",
+   "next": [
+    "dispo.247"
+   ]
+  },
+  {
+   "id": "dispo.preavis",
+   "cat": "disponibilite",
+   "q": "Quel preavis faut-il ?",
+   "kw": "preavis prevenir avance delai reservation anticiper",
+   "a": "Le plus tot possible pour garantir les effectifs, mais les urgences sont traitees au 07 86 74 77 59.",
+   "next": [
+    "even.delai.resa",
+    "delai.urgence"
+   ]
+  },
+  {
+   "id": "dispo.ete",
+   "cat": "disponibilite",
+   "q": "Etes-vous disponibles en pleine saison ?",
+   "kw": "ete saison haute juillet aout festival periode chargee",
+   "a": "La disponibilite depend des dates. Verifiez au 09 80 26 55 90.",
+   "next": [
+    "contact.tel"
+   ]
+  },
+  {
+   "id": "dispo.astreinte",
+   "cat": "disponibilite",
+   "q": "Avez-vous une astreinte ?",
+   "kw": "astreinte permanence poste central joignable nuit",
+   "a": "Oui, le poste central et l'astreinte sont joignables 24/7 au 07 86 74 77 59.",
+   "next": [
+    "contact.urgence"
+   ]
+  },
+  {
+   "id": "dispo.weekend2",
+   "cat": "disponibilite",
+   "q": "Travaillez-vous le week-end ?",
+   "kw": "week end samedi dimanche",
+   "a": "Oui, week-ends compris.",
+   "next": [
+    "dispo.247"
+   ]
+  },
+  {
+   "id": "dispo.annulation",
+   "cat": "disponibilite",
+   "q": "Peut-on decaler une mission ?",
+   "kw": "decaler reporter modifier date changement planning",
+   "a": "Contactez-nous, les modalites dependent du contrat.",
+   "next": [
+    "contact.tel"
+   ]
+  },
+  {
+   "id": "dispo.suivi",
+   "cat": "disponibilite",
+   "q": "Qui est mon interlocuteur pendant la mission ?",
+   "kw": "interlocuteur contact referent suivi responsable joindre",
+   "a": "Le poste central au 07 86 74 77 59 est joignable en permanence pendant la mission.",
+   "next": [
+    "contact.urgence"
+   ]
+  },
+  {
+   "id": "contact.tel",
+   "cat": "contact",
+   "q": "Quel est votre numero de telephone ?",
+   "kw": "telephone numero appeler joindre contact tel standard",
+   "a": "Standard : 09 80 26 55 90. Urgences et astreinte 24/7 : 07 86 74 77 59, egalement sur WhatsApp.",
+   "next": [
+    "contact.urgence",
+    "contact.mail"
+   ]
+  },
+  {
+   "id": "contact.urgence",
+   "cat": "contact",
+   "q": "Quel numero en cas d'urgence ?",
+   "kw": "urgence astreinte 24 nuit poste central whatsapp appel urgent",
+   "a": "Poste central et astreinte 24/7 : 07 86 74 77 59, joignable aussi sur WhatsApp.",
+   "next": [
+    "delai.urgence",
+    "dispo.247"
+   ]
+  },
+  {
+   "id": "contact.mail",
+   "cat": "contact",
+   "q": "Quelle est votre adresse e-mail ?",
+   "kw": "mail email courriel ecrire adresse electronique",
+   "a": "contact@jbsecurite.fr.",
+   "next": [
+    "contact.tel",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "contact.adresse",
+   "cat": "contact",
+   "q": "Ou etes-vous situes ?",
+   "kw": "adresse situe bureau locaux siege ou trouver localisation",
+   "a": "53 avenue de l'Europe, Bureau 4 bis, 80080 Amiens.",
+   "next": [
+    "zone.amiens",
+    "contact.tel"
+   ]
+  },
+  {
+   "id": "contact.horaires",
+   "cat": "contact",
+   "q": "Quels sont vos horaires ?",
+   "kw": "horaire ouverture ouvert fermeture heures bureau",
+   "a": "Nous sommes joignables 24h/24, 7j/7, 365 jours par an.",
+   "next": [
+    "dispo.247",
+    "contact.urgence"
+   ]
+  },
+  {
+   "id": "contact.whatsapp",
+   "cat": "contact",
+   "q": "Etes-vous joignables sur WhatsApp ?",
+   "kw": "whatsapp sms message texto messagerie",
+   "a": "Oui, le 07 86 74 77 59 est egalement joignable sur WhatsApp.",
+   "next": [
+    "contact.urgence"
+   ]
+  },
+  {
+   "id": "contact.rdv",
+   "cat": "contact",
+   "q": "Peut-on prendre rendez-vous ?",
+   "kw": "rendez vous rdv rencontrer visite entretien voir",
+   "a": "Oui, appelez le 09 80 26 55 90 pour convenir d'un rendez-vous.",
+   "next": [
+    "devis.visite"
+   ]
+  },
+  {
+   "id": "contact.rappel",
+   "cat": "contact",
+   "q": "Pouvez-vous me rappeler ?",
+   "kw": "rappeler rappel appel retour recontacter",
+   "a": "Laissez vos coordonnees dans le formulaire de devis, ou appelez directement le 09 80 26 55 90.",
+   "next": [
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "contact.formulaire",
+   "cat": "contact",
+   "q": "Ou est le formulaire de contact ?",
+   "kw": "formulaire contact page en ligne remplir demande",
+   "a": "Le formulaire de devis est accessible depuis la page d'accueil et la page Contact du site.",
+   "next": [
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "contact.reseaux",
+   "cat": "contact",
+   "q": "Etes-vous sur les reseaux sociaux ?",
+   "kw": "reseaux sociaux facebook instagram linkedin page",
+   "a": "Ce n'est pas indique sur la page d'accueil. Le plus sur reste le 09 80 26 55 90 ou contact@jbsecurite.fr.",
+   "next": [
+    "contact.tel"
+   ]
+  },
+  {
+   "id": "contact.devis.lien",
+   "cat": "contact",
+   "q": "Comment vous joindre le plus vite ?",
+   "kw": "vite rapide joindre plus rapide meilleur moyen",
+   "a": "Par telephone : 09 80 26 55 90 en journee, 07 86 74 77 59 a toute heure.",
+   "next": [
+    "contact.urgence"
+   ]
+  },
+  {
+   "id": "contact.langue3",
+   "cat": "contact",
+   "q": "Parlez-vous anglais au telephone ?",
+   "kw": "anglais telephone langue english parler",
+   "a": "Appelez le 09 80 26 55 90 et nous verrons avec vous.",
+   "next": [
+    "contact.tel"
+   ]
+  },
+  {
+   "id": "entreprise.qui",
+   "cat": "entreprise",
+   "q": "Qui est JB Securite ?",
+   "kw": "qui etes vous entreprise societe presentation histoire",
+   "a": "JB Securite est une societe de securite privee basee a Amiens, intervenant en gardiennage, surveillance et securite evenementielle.",
+   "next": [
+    "presta.liste",
+    "entreprise.legal"
+   ]
+  },
+  {
+   "id": "entreprise.legal",
+   "cat": "entreprise",
+   "q": "Quelles sont vos informations legales ?",
+   "kw": "legal siret siren rcs forme juridique capital mentions",
+   "a": "SASU au capital de 1 000 euros, SIREN et RCS Amiens 931 108 823, SIRET 931 108 823 00028.",
+   "next": [
+    "legal.autorisation",
+    "contact.adresse"
+   ]
+  },
+  {
+   "id": "entreprise.siret",
+   "cat": "entreprise",
+   "q": "Quel est votre SIRET ?",
+   "kw": "siret siren numero immatriculation identification",
+   "a": "SIRET 931 108 823 00028, SIREN 931 108 823.",
+   "next": [
+    "entreprise.legal"
+   ]
+  },
+  {
+   "id": "entreprise.anciennete",
+   "cat": "entreprise",
+   "q": "Depuis quand existez-vous ?",
+   "kw": "depuis quand anciennete creation experience annees",
+   "a": "Le site fait etat de plus de 2 ans d'experience terrain.",
+   "next": [
+    "ref.chiffres"
+   ]
+  },
+  {
+   "id": "entreprise.taille",
+   "cat": "entreprise",
+   "q": "Quelle est la taille de votre equipe ?",
+   "kw": "taille effectif combien employes equipe salaries",
+   "a": "Ce n'est pas indique sur le site. Appelez le 09 80 26 55 90.",
+   "next": [
+    "contact.tel"
+   ]
+  },
+  {
+   "id": "entreprise.dirigeant",
+   "cat": "entreprise",
+   "q": "Qui dirige l'entreprise ?",
+   "kw": "dirigeant gerant patron president responsable fondateur",
+   "a": "Le numero d'agrement dirigeant est AGD-080-2029-06-21-20240556053. Pour un echange direct, appelez le 09 80 26 55 90.",
+   "next": [
+    "legal.autorisation"
+   ]
+  },
+  {
+   "id": "ref.chiffres",
+   "cat": "references",
+   "q": "Quels sont vos chiffres cles ?",
+   "kw": "chiffre cle statistique reference nombre experience bilan",
+   "a": "Plus de 2 ans d'experience terrain, 100% des agents diplomes et titulaires de la carte CNAPS, plus de 250 evenements securises, reactivite annoncee sous 2 heures.",
+   "next": [
+    "ref.temoignages",
+    "agents.carte"
+   ]
+  },
+  {
+   "id": "ref.temoignages",
+   "cat": "references",
+   "q": "Avez-vous des references clients ?",
+   "kw": "reference client temoignage avis retour satisfaction exemple",
+   "a": "Oui, des temoignages figurent sur la page d'accueil : zero intrusion sur un gardiennage de nuit, un gala de 450 personnes securise, une equipe deployee en moins de 90 minutes.",
+   "next": [
+    "ref.chiffres",
+    "even.450"
+   ]
+  },
+  {
+   "id": "ref.avis",
+   "cat": "references",
+   "q": "Ou lire vos avis ?",
+   "kw": "avis google note etoile commentaire avis clients",
+   "a": "Les temoignages sont affiches sur la page d'accueil du site.",
+   "next": [
+    "ref.temoignages"
+   ]
+  },
+  {
+   "id": "ref.250",
+   "cat": "references",
+   "q": "Combien d'evenements avez-vous securises ?",
+   "kw": "250 evenements nombre combien securise experience",
+   "a": "Plus de 250 evenements securises.",
+   "next": [
+    "ref.chiffres"
+   ]
+  },
+  {
+   "id": "recrut.offre",
+   "cat": "recrutement",
+   "q": "Recrutez-vous ?",
+   "kw": "recrutement recrute emploi embauche job travail poste offre",
+   "a": "Envoyez votre candidature a contact@jbsecurite.fr en precisant votre carte professionnelle CNAPS.",
+   "next": [
+    "recrut.carte",
+    "contact.mail"
+   ]
+  },
+  {
+   "id": "recrut.carte",
+   "cat": "recrutement",
+   "q": "Faut-il la carte professionnelle ?",
+   "kw": "carte professionnelle cnaps obligatoire condition prerequis",
+   "a": "Oui, tous nos agents sont titulaires de la carte professionnelle CNAPS.",
+   "next": [
+    "agents.carte",
+    "recrut.offre"
+   ]
+  },
+  {
+   "id": "recrut.candidature",
+   "cat": "recrutement",
+   "q": "Comment postuler ?",
+   "kw": "postuler candidature cv lettre envoyer dossier",
+   "a": "Par e-mail a contact@jbsecurite.fr, avec votre CV et votre carte professionnelle.",
+   "next": [
+    "recrut.offre"
+   ]
+  },
+  {
+   "id": "recrut.ssiap",
+   "cat": "recrutement",
+   "q": "Recrutez-vous des SSIAP ?",
+   "kw": "ssiap recrutement agent incendie poste",
+   "a": "Envoyez votre candidature a contact@jbsecurite.fr en precisant votre qualification.",
+   "next": [
+    "recrut.offre"
+   ]
+  },
+  {
+   "id": "recrut.cyno",
+   "cat": "recrutement",
+   "q": "Recrutez-vous des maitres-chiens ?",
+   "kw": "maitre chien cynophile recrutement binome poste",
+   "a": "Envoyez votre candidature a contact@jbsecurite.fr.",
+   "next": [
+    "recrut.offre"
+   ]
+  },
+  {
+   "id": "recrut.debutant",
+   "cat": "recrutement",
+   "q": "Prenez-vous des debutants ?",
+   "kw": "debutant sans experience jeune premier emploi",
+   "a": "La carte professionnelle CNAPS est indispensable. Ecrivez a contact@jbsecurite.fr pour presenter votre profil.",
+   "next": [
+    "recrut.carte"
+   ]
+  },
+  {
+   "id": "recrut.stage",
+   "cat": "recrutement",
+   "q": "Proposez-vous des stages ?",
+   "kw": "stage alternance apprentissage etudiant",
+   "a": "Adressez votre demande a contact@jbsecurite.fr.",
+   "next": [
+    "contact.mail"
+   ]
+  },
+  {
+   "id": "recrut.formation2",
+   "cat": "recrutement",
+   "q": "Formez-vous a la carte CNAPS ?",
+   "kw": "formation cnaps financer titre pro apprendre metier",
+   "a": "Nous ne sommes pas organisme de formation. La carte s'obtient aupres d'un centre agree.",
+   "next": [
+    "recrut.carte"
+   ]
+  },
+  {
+   "id": "meta.bonjour",
+   "cat": "divers",
+   "q": "Bonjour",
+   "kw": "bonjour salut bonsoir coucou hello hey bjr",
+   "a": "Bonjour, je suis Lucie, l'assistante de JB Securite. Que puis-je faire pour vous ?",
+   "next": [
+    "presta.liste",
+    "devis.demander",
+    "contact.tel"
+   ]
+  },
+  {
+   "id": "meta.merci",
+   "cat": "divers",
+   "q": "Merci",
+   "kw": "merci remercie thanks super parfait nickel",
+   "a": "Avec plaisir. Autre chose ?",
+   "next": [
+    "presta.liste",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "meta.aurevoir",
+   "cat": "divers",
+   "q": "Au revoir",
+   "kw": "au revoir bye ciao bonne journee a bientot salut",
+   "a": "Bonne journee. Pour toute demande, le 09 80 26 55 90 reste joignable.",
+   "next": []
+  },
+  {
+   "id": "meta.qui",
+   "cat": "divers",
+   "q": "Qui es-tu ?",
+   "kw": "qui es tu lucie robot bot assistante humain ia",
+   "a": "Je suis Lucie, l'assistante en ligne de JB Securite. Je reponds aux questions courantes. Pour un echange avec une personne, appelez le 09 80 26 55 90.",
+   "next": [
+    "contact.tel",
+    "presta.liste"
+   ]
+  },
+  {
+   "id": "meta.humain",
+   "cat": "divers",
+   "q": "Je veux parler a quelqu'un",
+   "kw": "humain personne vrai conseiller operateur parler quelqu un agent",
+   "a": "Appelez le 09 80 26 55 90, ou le 07 86 74 77 59 a toute heure. Vous pouvez aussi ecrire a contact@jbsecurite.fr.",
+   "next": [
+    "contact.tel",
+    "contact.urgence"
+   ]
+  },
+  {
+   "id": "meta.aide",
+   "cat": "divers",
+   "q": "Que peux-tu faire ?",
+   "kw": "aide aider peux faire capacite questions sujets",
+   "a": "Je renseigne sur nos prestations, nos zones d'intervention, nos agrements, les delais et la demande de devis.",
+   "next": [
+    "presta.liste",
+    "zone.liste",
+    "devis.demander"
+   ]
+  },
+  {
+   "id": "meta.repete",
+   "cat": "divers",
+   "q": "Je n'ai pas compris",
+   "kw": "compris repete redire explique pas clair comprends pas",
+   "a": "Reformulez votre question, ou appelez le 09 80 26 55 90 pour une reponse directe.",
+   "next": [
+    "contact.tel",
+    "meta.aide"
+   ]
+  },
+  {
+   "id": "meta.police",
+   "cat": "divers",
+   "q": "Etes-vous la police ?",
+   "kw": "police gendarmerie officiel etat force ordre municipale",
+   "a": "Non, JB Securite est une societe privee. En cas d'urgence appelez le 17, ou le 112.",
+   "next": [
+    "legal.pouvoirs"
+   ]
+  },
+  {
+   "id": "meta.urgence.vitale",
+   "cat": "divers",
+   "q": "C'est une urgence vitale",
+   "kw": "blesse danger mort feu agression vitale secours immediat",
+   "a": "En cas de danger immediat, appelez le 17 (police), le 18 (pompiers) ou le 112. Notre astreinte est au 07 86 74 77 59.",
+   "next": [
+    "contact.urgence"
+   ]
+  },
+  {
+   "id": "meta.site",
+   "cat": "divers",
+   "q": "Ou trouver plus d'informations ?",
+   "kw": "site web information page internet details plus",
+   "a": "Toutes les informations sont sur jbsecurite.fr. Pour le reste, le 09 80 26 55 90 ou contact@jbsecurite.fr.",
+   "next": [
+    "contact.tel",
+    "contact.mail"
+   ]
+  }
+ ]
+}

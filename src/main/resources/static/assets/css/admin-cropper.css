@@ -55,6 +55,9 @@ img.is-framed, video.is-framed {
   transform: scale(var(--crop-zoom, 1));
   transform-origin: var(--crop-x, 50%) var(--crop-y, 50%);
 }
+/* Dézoom : même fond bleu marine que sur le site autour de l'image réduite. */
+:has(> img.is-framed), :has(> video.is-framed),
+.rcrop__frame:not(.is-empty) { background-color: #0d1b3e; }
 
 .rcrop {
   display: flex;

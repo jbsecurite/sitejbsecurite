@@ -76,3 +76,10 @@ app:
     enabled: ${LUCIE_ENABLED:true}
     max-questions: 5          # questions par visiteur et par session
     max-message-length: 500   # caractères par question
+  # Avis Google Business affichés dans « Avis & Retours Clients » (API Google
+  # Places). Tant que la clé ou l'identifiant du lieu manque, l'accueil affiche
+  # les témoignages saisis dans l'admin.
+  google-reviews:
+    api-key: ${GOOGLE_PLACES_API_KEY:}
+    place-id: ${GOOGLE_PLACE_ID:}
+    cache-hours: 6

@@ -53,6 +53,11 @@ Depose `docker-compose.yml` et `Caddyfile` du depot, puis cree `.env` :
     MAIL_FROM=adresse@gmail.com
     DEVIS_NOTIFY_EMAIL=contact@jbsecurite.fr
     APP_PUBLIC_URL=https://jbsecurite.fr
+    GOOGLE_PLACES_API_KEY=cle_api_google_places
+    GOOGLE_PLACE_ID=identifiant_du_lieu_google
+
+Les deux dernieres lignes affichent les avis Google Business sur l'accueil
+(facultatives : sans elles, ce sont les temoignages de l'admin qui s'affichent).
 
 `ADMIN_EMAIL` / `ADMIN_PASSWORD_HASH` ne servent qu'au tout premier demarrage,
 quand la base est vide. Ensuite le mot de passe se change dans l'admin.
