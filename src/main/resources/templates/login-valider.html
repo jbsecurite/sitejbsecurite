@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/admin-head :: head('Connexion Administrateur – JB Sécurité')}"></head>
+<body class="min-h-screen flex flex-col justify-between bg-surface-canvas font-body-md text-body-md text-on-surface">
+<div th:replace="~{fragments/admin-topbar :: topbar}"></div>
+<main class="w-full flex-1 flex flex-col justify-center items-center px-margin-mobile md:px-margin py-space-xl">
+<div class="w-full max-w-md mx-auto py-space-lg">
+  <div class="bg-surface-card rounded-2xl shadow-xl border border-border-subtle/50 p-space-xl text-center">
+    <div class="w-20 h-20 mx-auto rounded-full bg-surface-canvas p-1.5 shadow-sm border border-border-subtle mb-space-md flex items-center justify-center">
+      <img alt="Logo JB Sécurité" class="w-full h-full object-contain" src="/assets/images/logo-jb-securite.webp"/>
+    </div>
+
+    <th:block th:if="${invalid}">
+      <h1 class="font-headline-md text-headline-md text-primary font-bold tracking-tight">Ce lien n'est plus valable</h1>
+      <p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Il a expiré ou a déjà servi. Demandez un nouveau lien de connexion.</p>
+      <a class="mt-space-lg w-full bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg py-3.5 px-space-lg rounded-xl shadow-md transition-all duration-200 flex items-center justify-center gap-2" th:href="@{/login}"><span class="material-symbols-outlined text-[18px]">forward_to_inbox</span><span>Demander un nouveau lien</span></a>
+    </th:block>
+
+    <th:block th:unless="${invalid}">
+      <h1 class="font-headline-md text-headline-md text-primary font-bold tracking-tight">Connexion à l'espace admin</h1>
+      <p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Confirmez pour ouvrir votre session. Ce lien ne fonctionne qu'une seule fois.</p>
+      <form method="post" th:action="@{/login/valider}" class="mt-space-lg">
+        <input type="hidden" name="token" th:value="${token}"/>
+        <button class="w-full bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg py-3.5 px-space-lg rounded-xl shadow-md transition-all duration-200 flex items-center justify-center gap-2 group" id="confirm-login-button" type="submit"><span class="material-symbols-outlined text-[18px]">lock_open</span><span>Accéder à l'espace admin</span><span class="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1">arrow_forward</span></button>
+      </form>
+    </th:block>
+  </div>
+</div>
+</main>
+<div th:replace="~{fragments/admin-footer :: footer}"></div>
+</body>
+</html>

@@ -9,6 +9,8 @@ import java.time.Instant;
 
 /**
  * Compte unique du gérant JB Sécurité (id = 1, ligne unique en base).
+ * Pas de mot de passe : la connexion se fait par lien envoyé par e-mail
+ * (voir LoginLinkService).
  */
 @Entity
 @Table(name = "admin_account")
@@ -19,9 +21,6 @@ public class AdminAccount {
 
     @Column(nullable = false, unique = true, length = 190)
     private String email;
-
-    @Column(name = "password_hash", nullable = false, columnDefinition = "CHAR(60)")
-    private String passwordHash;
 
     @Column(name = "failed_attempts", nullable = false)
     private int failedAttempts = 0;
@@ -50,14 +49,6 @@ public class AdminAccount {
 
     public void setEmail(String email) {
         this.email = email;
-    }
-
-    public String getPasswordHash() {
-        return passwordHash;
-    }
-
-    public void setPasswordHash(String passwordHash) {
-        this.passwordHash = passwordHash;
     }
 
     public int getFailedAttempts() {

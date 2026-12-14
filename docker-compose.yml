@@ -6,7 +6,7 @@ services:
       - jb_data:/app/data
     environment:
       ADMIN_EMAIL: ${ADMIN_EMAIL}
-      ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
       MAIL_HOST: ${MAIL_HOST}
       MAIL_PORT: ${MAIL_PORT}
       MAIL_USERNAME: ${MAIL_USERNAME}

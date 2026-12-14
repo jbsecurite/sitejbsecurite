@@ -6,7 +6,7 @@
 #
 # Données persistantes (base H2 + médiathèque) : /app/data, à monter en volume.
 # Réglages sensibles passés par variables d'environnement, jamais dans l'image :
-#   ADMIN_EMAIL, ADMIN_PASSWORD_HASH, MAIL_HOST, MAIL_PORT, MAIL_USERNAME,
+#   ADMIN_EMAIL, RESEND_API_KEY, MAIL_HOST, MAIL_PORT, MAIL_USERNAME,
 #   MAIL_PASSWORD, MAIL_FROM, DEVIS_NOTIFY_EMAIL, APP_PUBLIC_URL
 # ---------------------------------------------------------------------------
 

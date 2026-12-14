@@ -44,13 +44,13 @@ L'utilisateur `deploy` doit pouvoir lancer docker : `sudo usermod -aG docker dep
 
 Depose `docker-compose.yml` et `Caddyfile` du depot, puis cree `.env` :
 
-    ADMIN_EMAIL=contact@jbsecurite.fr
-    ADMIN_PASSWORD_HASH=$2a$10$ton_hash_bcrypt
+    ADMIN_EMAIL=adresse_du_gerant
+    RESEND_API_KEY=re_cle_envoi_seul
     MAIL_HOST=smtp.gmail.com
     MAIL_PORT=587
     MAIL_USERNAME=adresse@gmail.com
     MAIL_PASSWORD=mot_de_passe_application
-    MAIL_FROM=adresse@gmail.com
+    MAIL_FROM=no-reply@jbsecurite.fr
     DEVIS_NOTIFY_EMAIL=contact@jbsecurite.fr
     APP_PUBLIC_URL=https://jbsecurite.fr
     GOOGLE_PLACES_API_KEY=cle_api_google_places
@@ -59,8 +59,19 @@ Depose `docker-compose.yml` et `Caddyfile` du depot, puis cree `.env` :
 Les deux dernieres lignes affichent les avis Google Business sur l'accueil
 (facultatives : sans elles, ce sont les temoignages de l'admin qui s'affichent).
 
-`ADMIN_EMAIL` / `ADMIN_PASSWORD_HASH` ne servent qu'au tout premier demarrage,
-quand la base est vide. Ensuite le mot de passe se change dans l'admin.
+Connexion a l'admin sans mot de passe : sur `/login`, le gerant saisit son
+adresse et recoit un lien valable 15 minutes, utilisable une seule fois.
+Ce lien part toujours vers `ADMIN_EMAIL`. Pour changer d'adresse, modifie
+`ADMIN_EMAIL` dans `.env`, puis relance avec `docker compose up -d`.
+
+Les e-mails de connexion passent par Resend (`RESEND_API_KEY`) :
+- cree un compte sur resend.com et verifie le domaine `jbsecurite.fr` ;
+- ajoute les enregistrements DKIM et SPF indiques par Resend dans la zone DNS (Hostinger) ;
+- cree une cle avec la seule permission « Sending access » ;
+- `MAIL_FROM` doit etre une adresse de ce domaine verifie (ex. `no-reply@jbsecurite.fr`).
+
+Les variables `MAIL_*` servent aux alertes devis, candidatures et Lucie.
+Sans `RESEND_API_KEY`, le lien de connexion passe aussi par ce serveur SMTP.
 
 Protege le fichier :
 

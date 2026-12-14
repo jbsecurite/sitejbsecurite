@@ -4,23 +4,17 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint;
 
 /**
  * Le site vitrine reste public ; seul /admin/** exige une session authentifiée.
- * Pas de CSRF désactivé, pas de JWT/OAuth : authentification par formulaire
- * classique avec session côté serveur (un seul compte, voir AdminAccount).
+ * Pas de mot de passe : la session s'ouvre par un lien envoyé par e-mail
+ * (voir LoginController). CSRF actif partout, session côté serveur.
  */
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
-
-    @Bean
-    public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
-    }
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
@@ -30,18 +24,13 @@ public class SecurityConfig {
                 .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/admin/**").authenticated()
+                        .requestMatchers("/login", "/login/lien", "/login/valider").permitAll()
                         .anyRequest().permitAll()
                 )
-                .formLogin(form -> form
-                        .loginPage("/login")
-                        .usernameParameter("email")
-                        .passwordParameter("password")
-                        .defaultSuccessUrl("/admin/pages", true)
-                        .failureUrl("/login?error")
-                        .permitAll()
-                )
+                // Sans session, /admin renvoie vers la page de connexion.
+                .exceptionHandling(e -> e.authenticationEntryPoint(new LoginUrlAuthenticationEntryPoint("/login")))
                 .logout(logout -> logout
-                        // Retour à la page de connexion, avec le message « Vous êtes déconnecté ».
+                        // Retour à la page de connexion, avec le message « Vous avez été déconnecté ».
                         .logoutSuccessUrl("/login?logout")
                         .invalidateHttpSession(true)
                         .deleteCookies("JSESSIONID")

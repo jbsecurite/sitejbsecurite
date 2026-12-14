@@ -2,7 +2,7 @@
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/admin-head :: head('Connexion Administrateur – JB Sécurité')}"></head>
 <body class="min-h-screen flex flex-col justify-between bg-surface-canvas font-body-md text-body-md text-on-surface">
-<!-- Écran d'ouverture à l'arrivée sur la connexion (pas après un mot de passe erroné). -->
+<!-- Écran d'ouverture à l'arrivée sur la connexion (pas après une demande de lien). -->
 <style>
   .login-preloader{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;background:#0d1b3e;color:#fff;clip-path:inset(0 0 0 0);transition:clip-path .8s cubic-bezier(.76,0,.24,1)}
   .login-preloader.is-done{clip-path:inset(0 0 100% 0)}
@@ -18,7 +18,7 @@
   @keyframes lpFill{from{width:0}to{width:100%}}
   @media (prefers-reduced-motion:reduce){.login-preloader,.login-preloader *{animation:none!important;transition:none!important}}
 </style>
-<div th:unless="${param.error}" class="login-preloader" aria-hidden="true">
+<div th:unless="${param.envoye != null or param.logout != null or limited == true or invalidEmail == true}" class="login-preloader" aria-hidden="true">
   <div class="login-preloader__logo"><img src="/assets/images/logo-jb-securite.webp" alt=""/></div>
   <div class="login-preloader__text">
     <p style="font-size:1.25rem;font-weight:800;letter-spacing:.04em">JB SÉCURITÉ</p>
@@ -47,36 +47,36 @@
         <img alt="Logo JB Sécurité" class="w-full h-full object-contain" src="/assets/images/logo-jb-securite.webp"/>
       </div>
       <h1 class="font-headline-md text-headline-md text-primary font-bold tracking-tight">Connexion Administrateur</h1>
-      <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Accès sécurisé au tableau de bord</p>
+      <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Recevez un lien de connexion par e-mail</p>
     </div>
 
-    <div th:if="${param.error}" class="mb-space-md p-space-sm rounded-lg bg-[#FEF3F2] border border-[#D92D20]/30 flex items-center gap-2 text-[#D92D20] font-label-md text-label-md">
+    <div th:if="${param.envoye}" class="mb-space-md p-space-sm rounded-lg bg-surface-slate border border-border-subtle flex items-start gap-2 text-on-surface-variant font-label-md text-label-md" role="status">
+      <span class="material-symbols-outlined text-[18px]">mark_email_read</span>
+      <span>Si cette adresse est celle du compte administrateur, un lien de connexion vient d'être envoyé. Il est valable <span th:text="${ttlMinutes}">15</span> minutes. Rien reçu après quelques minutes ? Vérifiez les indésirables, puis refaites une demande.</span>
+    </div>
+    <div th:if="${limited}" class="mb-space-md p-space-sm rounded-lg bg-[#FEF3F2] border border-[#D92D20]/30 flex items-start gap-2 text-[#D92D20] font-label-md text-label-md" role="alert">
+      <span class="material-symbols-outlined text-[18px]">hourglass_top</span>
+      <span>Trop de demandes depuis cette connexion. Patientez 15 minutes avant de réessayer.</span>
+    </div>
+    <div th:if="${invalidEmail}" class="mb-space-md p-space-sm rounded-lg bg-[#FEF3F2] border border-[#D92D20]/30 flex items-start gap-2 text-[#D92D20] font-label-md text-label-md" role="alert">
       <span class="material-symbols-outlined text-[18px]">error</span>
-      <span>E-mail ou mot de passe incorrect.</span>
+      <span>Adresse e-mail invalide.</span>
     </div>
     <div th:if="${param.logout}" class="mb-space-md p-space-sm rounded-lg bg-surface-slate border border-border-subtle flex items-center gap-2 text-on-surface-variant font-label-md text-label-md">
       <span class="material-symbols-outlined text-[18px]">check_circle</span>
       <span>Vous avez été déconnecté.</span>
     </div>
 
-    <form class="space-y-space-md" id="secure-login-form" method="post" th:action="@{/login}">
+    <form class="space-y-space-md" id="secure-login-form" method="post" th:action="@{/login/lien}">
       <div>
         <label class="block font-label-md text-label-md text-on-surface mb-1.5" for="identifier-input">Adresse e-mail</label>
         <div class="relative">
           <div class="absolute inset-y-0 left-0 pl-space-md flex items-center pointer-events-none text-on-surface-variant"><span class="material-symbols-outlined text-[20px]">mail</span></div>
-          <input autocomplete="email" class="w-full pl-11 pr-space-md py-3 bg-surface-canvas border border-border-subtle rounded-xl font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-card focus:border-secondary transition-all" id="identifier-input" name="email" placeholder="admin@jb-securite.fr" required="" type="email"/>
-        </div>
-      </div>
-      <div>
-        <label class="block font-label-md text-label-md text-on-surface mb-1.5" for="password-input">Mot de passe</label>
-        <div class="relative">
-          <div class="absolute inset-y-0 left-0 pl-space-md flex items-center pointer-events-none text-on-surface-variant"><span class="material-symbols-outlined text-[20px]">key</span></div>
-          <input autocomplete="current-password" class="w-full pl-11 pr-11 py-3 bg-surface-canvas border border-border-subtle rounded-xl font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-card focus:border-secondary transition-all" id="password-input" name="password" placeholder="••••••••••••" required="" type="password"/>
-          <button aria-label="Afficher ou masquer le mot de passe" class="absolute inset-y-0 right-0 pr-space-md flex items-center text-on-surface-variant hover:text-on-surface" onclick="togglePasswordVisibility()" type="button"><span class="material-symbols-outlined text-[20px]" id="password-toggle-icon">visibility</span></button>
+          <input autocomplete="email" class="w-full pl-11 pr-space-md py-3 bg-surface-canvas border border-border-subtle rounded-xl font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-card focus:border-secondary transition-all" id="identifier-input" maxlength="190" name="email" placeholder="votre adresse e-mail" required="" type="email"/>
         </div>
       </div>
       <div class="pt-2">
-        <button class="w-full bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg py-3.5 px-space-lg rounded-xl shadow-md transition-all duration-200 flex items-center justify-center gap-2 group" id="submit-login-button" type="submit"><span class="material-symbols-outlined text-[18px]">lock</span><span>Se connecter</span><span class="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1">arrow_forward</span></button>
+        <button class="w-full bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg py-3.5 px-space-lg rounded-xl shadow-md transition-all duration-200 flex items-center justify-center gap-2 group" id="submit-login-button" type="submit"><span class="material-symbols-outlined text-[18px]">forward_to_inbox</span><span>Recevoir le lien de connexion</span><span class="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1">arrow_forward</span></button>
       </div>
     </form>
     <div class="mt-space-lg pt-space-md border-t border-border-subtle/60 text-center">
@@ -85,19 +85,6 @@
   </div>
 </div>
 </div>
-<script>
-  function togglePasswordVisibility() {
-    const passwordInput = document.getElementById('password-input');
-    const toggleIcon = document.getElementById('password-toggle-icon');
-    if (passwordInput.type === 'password') {
-      passwordInput.type = 'text';
-      toggleIcon.textContent = 'visibility_off';
-    } else {
-      passwordInput.type = 'password';
-      toggleIcon.textContent = 'visibility';
-    }
-  }
-</script>
 </main>
 <div th:replace="~{fragments/admin-footer :: footer}"></div>
 </body>

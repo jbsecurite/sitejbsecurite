@@ -117,14 +117,4 @@ public class PageController {
     public String mentionsLegales(Model model) {
         return textPage(model, PageTextSchemas.INFOS);
     }
-
-    @GetMapping("/authentification")
-    public String authentification() {
-        return "authentification";
-    }
-
-    @GetMapping("/mot-de-passe-oublie")
-    public String motDePasseOublie() {
-        return "mot-de-passe-oublie";
-    }
 }

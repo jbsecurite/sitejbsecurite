@@ -10,9 +10,9 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 /**
- * Chargement du compte administrateur unique. Aucun bean UserDetailsService
- * n'est déclaré ailleurs : Spring Security détecte automatiquement ce
- * @Service comme UserDetailsService (avec le PasswordEncoder de SecurityConfig).
+ * Chargement du compte administrateur unique, utilisé à l'ouverture de session
+ * après un lien de connexion valide (voir LoginController). Le compte n'a pas
+ * de mot de passe : le champ reste vide et aucun formulaire ne l'utilise.
  */
 @Service
 public class AdminUserDetailsService implements UserDetailsService {
@@ -29,7 +29,7 @@ public class AdminUserDetailsService implements UserDetailsService {
                 .orElseThrow(() -> new UsernameNotFoundException("Compte administrateur introuvable"));
 
         return User.withUsername(account.getEmail())
-                .password(account.getPasswordHash())
+                .password("")
                 .authorities("ROLE_ADMIN")
                 .accountLocked(account.isLocked())
                 .build();

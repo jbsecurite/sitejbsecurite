@@ -6,42 +6,46 @@ import fr.jbsecurite.frontoffice.repository.AdminAccountRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
 
 /**
- * Crée le compte unique du gérant au premier démarrage, à partir de
- * app.admin.email / app.admin.password-hash. Si une ligne existe déjà en
- * base, elle n'est jamais modifiée : le mot de passe stocké est la source
- * de vérité (un changement de mot de passe se fait via /admin/mot-de-passe).
+ * Compte unique du gérant. L'adresse vient de la configuration
+ * (app.auth.admin-email / ADMIN_EMAIL) : c'est elle qui reçoit les liens de
+ * connexion. Au démarrage, la ligne est créée si besoin, ou son adresse est
+ * alignée sur la configuration.
  */
 @Component
 public class AdminAccountSeeder implements ApplicationRunner {
 
     private final AdminAccountRepository repository;
+    private final JdbcTemplate jdbc;
     private final String adminEmail;
-    private final String adminPasswordHash;
 
-    public AdminAccountSeeder(AdminAccountRepository repository,
-                               @Value("${app.admin.email}") String adminEmail,
-                               @Value("${app.admin.password-hash}") String adminPasswordHash) {
+    public AdminAccountSeeder(AdminAccountRepository repository, JdbcTemplate jdbc,
+                              @Value("${app.auth.admin-email}") String adminEmail) {
         this.repository = repository;
-        this.adminEmail = adminEmail;
-        this.adminPasswordHash = adminPasswordHash;
+        this.jdbc = jdbc;
+        this.adminEmail = adminEmail.strip();
     }
 
     @Override
     public void run(ApplicationArguments args) {
-        if (repository.count() > 0) {
+        // Les bases créées avant la connexion par lien gardaient un hash de mot de passe.
+        jdbc.execute("ALTER TABLE admin_account DROP COLUMN IF EXISTS password_hash");
+
+        AdminAccount account = repository.findById(1L).orElseGet(() -> {
+            AdminAccount created = new AdminAccount();
+            created.setId(1L);
+            created.setFailedAttempts(0);
+            return created;
+        });
+        if (adminEmail.equalsIgnoreCase(account.getEmail())) {
             return;
         }
-
-        AdminAccount account = new AdminAccount();
-        account.setId(1L);
         account.setEmail(adminEmail);
-        account.setPasswordHash(adminPasswordHash);
-        account.setFailedAttempts(0);
         account.setUpdatedAt(Instant.now());
         repository.save(account);
     }
