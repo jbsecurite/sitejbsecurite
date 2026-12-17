@@ -6,12 +6,12 @@ services:
       - jb_data:/app/data
     environment:
       ADMIN_EMAIL: ${ADMIN_EMAIL}
-      RESEND_API_KEY: ${RESEND_API_KEY:-}
       MAIL_HOST: ${MAIL_HOST}
       MAIL_PORT: ${MAIL_PORT}
       MAIL_USERNAME: ${MAIL_USERNAME}
       MAIL_PASSWORD: ${MAIL_PASSWORD}
       MAIL_FROM: ${MAIL_FROM}
+      RESEND_API_KEY: ${RESEND_API_KEY}
       DEVIS_NOTIFY_EMAIL: ${DEVIS_NOTIFY_EMAIL:-contact@jbsecurite.fr}
       APP_PUBLIC_URL: ${APP_PUBLIC_URL}
       GOOGLE_PLACES_API_KEY: ${GOOGLE_PLACES_API_KEY:-}
