@@ -69,13 +69,16 @@ jobs:
             cd /opt/jb-securite/${{ needs.build.outputs.env_dir }}
             export DOCKER_IMAGE=${{ env.IMAGE }}:${{ needs.build.outputs.tag }}
             echo "DOCKER_IMAGE=$DOCKER_IMAGE" > .env.image
-            docker compose --env-file .env --env-file .env.image pull front-office
+            docker compose --env-file .env --env-file .env.image pull
             docker compose --env-file .env --env-file .env.image up -d
             docker image prune -f
 
+            # Service applicatif du dossier : front-office en prod, staging-app en staging.
+            APP_SERVICE=$(docker compose --env-file .env --env-file .env.image config --services | grep -v '^caddy$' | head -n 1)
+
             echo "Attente du demarrage..."
             for i in $(seq 1 40); do
-              if docker compose --env-file .env --env-file .env.image exec -T front-office wget -q --spider http://localhost:8080/ 2>/dev/null; then
+              if docker compose --env-file .env --env-file .env.image exec -T "$APP_SERVICE" wget -q --spider http://localhost:8080/ 2>/dev/null; then
                 echo "Application en ligne."
                 exit 0
               fi
@@ -83,5 +86,5 @@ jobs:
             done
 
             echo "L'application n'a pas repondu en 2 minutes."
-            docker compose --env-file .env --env-file .env.image logs --tail=80 front-office
+            docker compose --env-file .env --env-file .env.image logs --tail=80 "$APP_SERVICE"
             exit 1
