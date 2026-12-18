@@ -92,7 +92,7 @@ class MagicLinkLoginTest {
         mockMvc.perform(post("/login/lien").with(csrf()).with(ip("10.0.1.1")).param("email", "intrus@example.test"))
                 .andExpect(redirectedUrl("/login?envoye"));
         assertThat(links.count()).isZero();
-        verify(mailSender, never()).sendAsync(anyString(), anyString(), anyString());
+        verify(mailSender, never()).sendAsync(anyString(), anyString(), anyString(), anyString());
 
         mockMvc.perform(post("/login/lien").with(csrf()).with(ip("10.0.1.2")).param("email", "  GERANT@example.test "))
                 .andExpect(redirectedUrl("/login?envoye"));
@@ -198,7 +198,7 @@ class MagicLinkLoginTest {
             mockMvc.perform(post("/login/lien").with(csrf()).with(ip("10.0.8." + i)).param("email", ADMIN))
                     .andExpect(redirectedUrl("/login?envoye"));
         }
-        verify(mailSender, times(3)).sendAsync(eq(ADMIN), anyString(), anyString());
+        verify(mailSender, times(3)).sendAsync(eq(ADMIN), anyString(), anyString(), anyString());
     }
 
     private String requestToken(String ip) throws Exception {
@@ -206,8 +206,11 @@ class MagicLinkLoginTest {
         mockMvc.perform(post("/login/lien").with(csrf()).with(ip(ip)).param("email", ADMIN))
                 .andExpect(redirectedUrl("/login?envoye"));
         ArgumentCaptor<String> body = ArgumentCaptor.forClass(String.class);
-        verify(mailSender).sendAsync(eq(ADMIN), anyString(), body.capture());
+        ArgumentCaptor<String> html = ArgumentCaptor.forClass(String.class);
+        verify(mailSender).sendAsync(eq(ADMIN), anyString(), body.capture(), html.capture());
         assertThat(body.getValue()).contains("https://site.example.test/login/valider?token=");
+        assertThat(html.getValue()).contains("Cliquez ici pour vous connecter")
+                .contains("href=\"https://site.example.test/login/valider?token=");
         Matcher m = TOKEN.matcher(body.getValue());
         assertThat(m.find()).isTrue();
         return m.group(1);

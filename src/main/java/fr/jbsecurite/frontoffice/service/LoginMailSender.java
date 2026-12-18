@@ -7,8 +7,9 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
-import org.springframework.mail.SimpleMailMessage;
+import jakarta.mail.internet.MimeMessage;
 import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
@@ -59,26 +60,27 @@ public class LoginMailSender {
         this.resend = RestClient.builder().baseUrl(RESEND_URL).requestFactory(factory).build();
     }
 
-    public void sendAsync(String to, String subject, String text) {
-        executor.submit(() -> send(to, subject, text));
+    /** @param html version HTML (bouton cliquable) ; {@code text} reste la version de secours. */
+    public void sendAsync(String to, String subject, String text, String html) {
+        executor.submit(() -> send(to, subject, text, html));
     }
 
-    void send(String to, String subject, String text) {
+    void send(String to, String subject, String text, String html) {
         if (!resendApiKey.isEmpty()) {
-            sendWithResend(to, subject, text);
+            sendWithResend(to, subject, text, html);
         } else if (smtpHost != null && !smtpHost.isBlank() && smtp.getIfAvailable() != null) {
-            sendWithSmtp(to, subject, text);
+            sendWithSmtp(to, subject, text, html);
         } else {
             log.warn("Lien de connexion non envoyé : ni RESEND_API_KEY ni serveur SMTP configuré.");
         }
     }
 
-    private void sendWithResend(String to, String subject, String text) {
+    private void sendWithResend(String to, String subject, String text, String html) {
         try {
             resend.post().uri("/emails")
                     .header(HttpHeaders.AUTHORIZATION, "Bearer " + resendApiKey)
                     .contentType(MediaType.APPLICATION_JSON)
-                    .body(Map.of("from", from, "to", List.of(to), "subject", subject, "text", text))
+                    .body(Map.of("from", from, "to", List.of(to), "subject", subject, "text", text, "html", html))
                     .retrieve()
                     .toBodilessEntity();
             log.info("Lien de connexion envoyé par Resend.");
@@ -91,16 +93,18 @@ public class LoginMailSender {
         }
     }
 
-    private void sendWithSmtp(String to, String subject, String text) {
+    private void sendWithSmtp(String to, String subject, String text, String html) {
         try {
-            SimpleMailMessage message = new SimpleMailMessage();
-            message.setTo(to);
+            JavaMailSender sender = smtp.getObject();
+            MimeMessage message = sender.createMimeMessage();
+            MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
+            helper.setTo(to);
             if (!from.isEmpty()) {
-                message.setFrom(from);
+                helper.setFrom(from);
             }
-            message.setSubject(subject);
-            message.setText(text);
-            smtp.getObject().send(message);
+            helper.setSubject(subject);
+            helper.setText(text, html);
+            sender.send(message);
             log.info("Lien de connexion envoyé par SMTP.");
         } catch (Exception e) {
             log.warn("Échec de l'envoi SMTP du lien de connexion : {}", e.getMessage());

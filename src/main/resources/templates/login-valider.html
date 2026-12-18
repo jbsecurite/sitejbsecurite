@@ -18,11 +18,25 @@
 
     <th:block th:unless="${invalid}">
       <h1 class="font-headline-md text-headline-md text-primary font-bold tracking-tight">Connexion à l'espace admin</h1>
-      <p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Confirmez pour ouvrir votre session. Ce lien ne fonctionne qu'une seule fois.</p>
-      <form method="post" th:action="@{/login/valider}" class="mt-space-lg">
+      <p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Connexion en cours… Si rien ne se passe, cliquez sur le bouton ci-dessous. Ce lien ne fonctionne qu'une seule fois.</p>
+      <form method="post" th:action="@{/login/valider}" class="mt-space-lg" id="magic-login-form">
         <input type="hidden" name="token" th:value="${token}"/>
         <button class="w-full bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg py-3.5 px-space-lg rounded-xl shadow-md transition-all duration-200 flex items-center justify-center gap-2 group" id="confirm-login-button" type="submit"><span class="material-symbols-outlined text-[18px]">lock_open</span><span>Accéder à l'espace admin</span><span class="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1">arrow_forward</span></button>
       </form>
+      <!-- Validation automatique : la connexion reste un POST (jamais sur le GET du lien),
+           envoyé par le navigateur de l'admin une fois la page réellement affichée. -->
+      <script>
+        (function () {
+          var sent = false;
+          function go() {
+            if (sent || document.visibilityState !== 'visible') return;
+            sent = true;
+            document.getElementById('magic-login-form').submit();
+          }
+          go();
+          document.addEventListener('visibilitychange', go);
+        })();
+      </script>
     </th:block>
   </div>
 </div>
